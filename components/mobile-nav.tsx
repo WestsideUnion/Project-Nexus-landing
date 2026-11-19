@@ -2,13 +2,12 @@
 
 import React, { useState } from "react"
 import Link from "next/link"
-import Image from "next/image"
 import { usePathname } from "next/navigation"
+import { NexusWordmark } from "@/components/nexus-icons/nexus-icons"
 
 const NAV_LINKS = [
   { label: "How Nexus Helps", href: "/#how-it-helps" },
   { label: "Industries", href: "/#industries" },
-  { label: "AI Team", href: "/#ai-team" },
   { label: "Pricing", href: "/pricing" },
   { label: "Integrations", href: "/connections" },
   { label: "For Founders", href: "/start-business-canada" },
@@ -38,11 +37,8 @@ export function MobileNav() {
           aria-label="Main Navigation"
         >
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-black/30 rounded-lg p-1">
-            <Image src="/nexus-logo.png" alt="Nexus logo" width={36} height={36} className="object-contain" />
-            <span className="font-pixel text-xs tracking-[0.25em] text-black/75 group-hover:text-black transition-colors">
-              NEXUS
-            </span>
+          <Link href="/" className="flex items-center group focus:outline-none focus-visible:ring-2 focus-visible:ring-black/30 rounded-lg p-1">
+            <NexusWordmark className="h-2.5 w-auto text-nx-ink/80 group-hover:text-nx-ink transition-colors" />
           </Link>
 
           {/* Desktop links */}

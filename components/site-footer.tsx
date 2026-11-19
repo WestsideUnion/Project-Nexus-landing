@@ -1,6 +1,7 @@
 import React from "react"
 import Link from "next/link"
 import Image from "next/image"
+import { NexusWordmark } from "@/components/nexus-icons/nexus-icons"
 
 const FOOTER_NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -27,9 +28,7 @@ export function SiteFooter() {
         <div>
           <Link href="/" className="flex items-center gap-3 group">
             <Image src="/nexus-logo.png" alt="Nexus logo" width={36} height={36} className="object-contain" />
-            <span className="font-pixel text-xs tracking-[0.25em] text-black/70 group-hover:text-black transition-colors">
-              NEXUS
-            </span>
+            <NexusWordmark className="h-2.5 w-auto text-nx-ink/75 group-hover:text-nx-ink transition-colors" />
           </Link>
           <p className="text-[11px] text-black/65 tracking-widest mt-1.5 pl-12 font-mono">
             A Westside Union product

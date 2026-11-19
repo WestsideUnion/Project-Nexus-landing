@@ -5,6 +5,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { RotateCcw, Menu, X, ArrowUpRight } from "lucide-react"
 import { trackDemoEvent } from "@/lib/demo-analytics"
+import { NexusWordmark } from "@/components/nexus-icons/nexus-icons"
 
 interface DemoTopbarProps {
   onReset: () => void
@@ -43,9 +44,7 @@ export function DemoTopbar({
               height={28}
               className="object-contain shrink-0"
             />
-            <span className="font-pixel text-xs tracking-[0.2em] text-black/80 group-hover:text-black transition-colors hidden sm:inline">
-              NEXUS
-            </span>
+            <NexusWordmark className="h-2.5 w-auto text-nx-ink/80 group-hover:text-nx-ink transition-colors hidden sm:block" />
           </Link>
 
           <div className="h-4 w-px bg-black/15 hidden sm:block" />

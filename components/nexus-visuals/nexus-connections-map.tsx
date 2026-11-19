@@ -11,6 +11,7 @@ import {
   SmsChannelIcon,
   NotionIcon,
   GithubIcon,
+  NexusWordmark,
 } from "@/components/nexus-icons/nexus-icons"
 import { HubSpotIcon, QuickBooksIcon, AppLogo } from "@/components/nexus-icons/app-logo"
 import { STATUS_META, type StackItem } from "@/lib/connections"
@@ -117,7 +118,7 @@ export function NexusConnectionsMap({
         <div className="md:col-span-3 flex flex-col items-center justify-center p-4 my-2 md:my-0">
           <div className="relative flex flex-col items-center text-center p-6 rounded-2xl bg-white text-nx-ink shadow-[0_8px_24px_rgba(0,0,0,0.08)] border border-black/8 w-full max-w-[220px]">
             <Image src="/nexus-logo.png" alt="Nexus" width={48} height={48} className="object-contain mb-3" />
-            <span className="font-pixel text-xs tracking-widest text-nx-ink font-bold">NEXUS</span>
+            <NexusWordmark className="h-2.5 w-auto text-nx-ink my-0.5" />
             <span className="text-[11px] text-black/65 mt-1">Managed Assistant Core</span>
 
             <dl className="mt-3 pt-3 border-t border-black/8 w-full space-y-1.5 text-[11px]">

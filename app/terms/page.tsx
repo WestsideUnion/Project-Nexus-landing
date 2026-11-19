@@ -1,6 +1,7 @@
 import React from "react"
 import type { Metadata } from "next"
 import Link from "next/link"
+import { NexusWordmark } from "@/components/nexus-icons/nexus-icons"
 
 export const metadata: Metadata = {
   title: "Terms of Service — Nexus",
@@ -47,9 +48,7 @@ export default function TermsPage() {
               className="w-8 h-8 object-contain"
               style={{ imageRendering: "auto" }}
             />
-            <span className="font-pixel text-xs tracking-[0.25em] text-black/70 group-hover:text-black transition-colors">
-              NEXUS
-            </span>
+            <NexusWordmark className="h-2.5 w-auto text-nx-ink/75 group-hover:text-nx-ink transition-colors" />
           </Link>
           <Link
             href="/"
