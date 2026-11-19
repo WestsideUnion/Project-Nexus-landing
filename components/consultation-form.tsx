@@ -95,13 +95,13 @@ export function ConsultationForm({
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "linear-gradient(to top, rgb(245,244,240) 0%, rgba(245,244,240,0.92) 18%, rgba(245,244,240,0.55) 35%, transparent 55%)",
+            "linear-gradient(to top, rgb(245,245,247) 0%, rgba(245,245,247,0.92) 18%, rgba(245,245,247,0.55) 35%, transparent 55%)",
         }}
       />
 
       <div className="relative z-10 max-w-2xl mx-auto">
         <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-light tracking-tight leading-[1.08] mb-4 text-[#111]">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-light tracking-tight leading-[1.08] mb-4 text-nx-ink">
             {title}
           </h2>
           <p className="text-xs sm:text-sm text-black/65 max-w-lg mx-auto leading-relaxed">
@@ -133,7 +133,7 @@ export function ConsultationForm({
                   value={form.name}
                   onChange={handleFormChange}
                   placeholder="Jane Doe"
-                  className="w-full bg-black/2 border border-black/10 rounded-xl px-4 py-3 text-sm text-[#111] placeholder:text-black/55 focus:outline-none focus:border-black/30 focus:ring-1 focus:ring-black/20 transition-all"
+                  className="w-full bg-black/2 border border-black/10 rounded-xl px-4 py-3 text-sm text-nx-ink placeholder:text-black/55 focus:outline-none focus:border-black/30 focus:ring-1 focus:ring-black/20 transition-all"
                 />
               </div>
               <div>
@@ -148,7 +148,7 @@ export function ConsultationForm({
                   value={form.business}
                   onChange={handleFormChange}
                   placeholder="Acme Cafe"
-                  className="w-full bg-black/2 border border-black/10 rounded-xl px-4 py-3 text-sm text-[#111] placeholder:text-black/55 focus:outline-none focus:border-black/30 focus:ring-1 focus:ring-black/20 transition-all"
+                  className="w-full bg-black/2 border border-black/10 rounded-xl px-4 py-3 text-sm text-nx-ink placeholder:text-black/55 focus:outline-none focus:border-black/30 focus:ring-1 focus:ring-black/20 transition-all"
                 />
               </div>
             </div>
@@ -166,7 +166,7 @@ export function ConsultationForm({
                   value={form.email}
                   onChange={handleFormChange}
                   placeholder="jane@example.com"
-                  className="w-full bg-black/2 border border-black/10 rounded-xl px-4 py-3 text-sm text-[#111] placeholder:text-black/55 focus:outline-none focus:border-black/30 focus:ring-1 focus:ring-black/20 transition-all"
+                  className="w-full bg-black/2 border border-black/10 rounded-xl px-4 py-3 text-sm text-nx-ink placeholder:text-black/55 focus:outline-none focus:border-black/30 focus:ring-1 focus:ring-black/20 transition-all"
                 />
               </div>
               <div>
@@ -180,7 +180,7 @@ export function ConsultationForm({
                   value={form.phone}
                   onChange={handleFormChange}
                   placeholder="(416) 555-0123"
-                  className="w-full bg-black/2 border border-black/10 rounded-xl px-4 py-3 text-sm text-[#111] placeholder:text-black/55 focus:outline-none focus:border-black/30 focus:ring-1 focus:ring-black/20 transition-all"
+                  className="w-full bg-black/2 border border-black/10 rounded-xl px-4 py-3 text-sm text-nx-ink placeholder:text-black/55 focus:outline-none focus:border-black/30 focus:ring-1 focus:ring-black/20 transition-all"
                 />
               </div>
             </div>
@@ -196,7 +196,7 @@ export function ConsultationForm({
                   required
                   value={form.industry}
                   onChange={handleFormChange}
-                  className="w-full bg-black/2 border border-black/10 rounded-xl px-4 py-3 text-sm text-[#111] focus:outline-none focus:border-black/30 focus:ring-1 focus:ring-black/20 transition-all"
+                  className="w-full bg-black/2 border border-black/10 rounded-xl px-4 py-3 text-sm text-nx-ink focus:outline-none focus:border-black/30 focus:ring-1 focus:ring-black/20 transition-all"
                 >
                   <option value="">Select industry</option>
                   <option>Restaurant</option>
@@ -220,7 +220,7 @@ export function ConsultationForm({
                   required
                   value={form.package}
                   onChange={handleFormChange}
-                  className="w-full bg-black/2 border border-black/10 rounded-xl px-4 py-3 text-sm text-[#111] focus:outline-none focus:border-black/30 focus:ring-1 focus:ring-black/20 transition-all"
+                  className="w-full bg-black/2 border border-black/10 rounded-xl px-4 py-3 text-sm text-nx-ink focus:outline-none focus:border-black/30 focus:ring-1 focus:ring-black/20 transition-all"
                 >
                   <option value="">Select package</option>
                   {CONSULTATION_PACKAGE_OPTIONS.map((pkg) => (
@@ -241,14 +241,14 @@ export function ConsultationForm({
                   <ul className="flex flex-wrap gap-1.5 mb-2.5" aria-label="Tools from your stack">
                     {tools.map((t) => (
                       <li key={t}>
-                        <span className="inline-flex items-center gap-1 h-8 pl-3 pr-1 rounded-lg bg-[#F5F4F0] border border-black/8 text-xs text-[#111]">
+                        <span className="inline-flex items-center gap-1 h-8 pl-3 pr-1 rounded-lg bg-nx-alt border border-black/8 text-xs text-nx-ink">
                           {t}
                           {onRemoveTool && (
                             <button
                               type="button"
                               onClick={() => onRemoveTool(t)}
                               aria-label={`Remove ${t}`}
-                              className="w-6 h-6 rounded-md flex items-center justify-center text-black/60 hover:text-black hover:bg-black/5 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#111]"
+                              className="w-6 h-6 rounded-md flex items-center justify-center text-black/60 hover:text-black hover:bg-black/5 cursor-pointer focus-visible:outline-2 focus-visible:outline-nx-ink"
                             >
                               <span aria-hidden="true" className="text-sm leading-none">×</span>
                             </button>
@@ -269,7 +269,7 @@ export function ConsultationForm({
                   value={toolsNote}
                   onChange={(e) => setToolsNote(e.target.value)}
                   placeholder="Anything else? An industry platform, a spreadsheet, an in-house system…"
-                  className="w-full bg-black/2 border border-black/10 rounded-xl px-4 py-3 text-sm text-[#111] placeholder:text-black/55 focus:outline-none focus:border-black/30 focus:ring-1 focus:ring-black/20 transition-all"
+                  className="w-full bg-black/2 border border-black/10 rounded-xl px-4 py-3 text-sm text-nx-ink placeholder:text-black/55 focus:outline-none focus:border-black/30 focus:ring-1 focus:ring-black/20 transition-all"
                 />
               </div>
             )}
@@ -285,7 +285,7 @@ export function ConsultationForm({
                 value={form.problem}
                 onChange={handleFormChange}
                 placeholder="Describe the tasks, messages, reviews, or follow-ups that take time away from running your business..."
-                className="w-full bg-black/2 border border-black/10 rounded-xl px-4 py-3 text-sm text-[#111] placeholder:text-black/55 focus:outline-none focus:border-black/30 focus:ring-1 focus:ring-black/20 transition-all resize-none"
+                className="w-full bg-black/2 border border-black/10 rounded-xl px-4 py-3 text-sm text-nx-ink placeholder:text-black/55 focus:outline-none focus:border-black/30 focus:ring-1 focus:ring-black/20 transition-all resize-none"
               />
             </div>
 
@@ -313,7 +313,7 @@ export function ConsultationForm({
             <button
               type="submit"
               disabled={formState === "loading"}
-              className="w-full py-4 bg-[#111] text-white text-xs sm:text-sm rounded-xl hover:bg-[#333] transition-colors tracking-widest uppercase font-medium disabled:opacity-60 disabled:cursor-not-allowed shadow-sm cursor-pointer"
+              className="w-full py-4 bg-nx-accent text-nx-accent-text text-xs sm:text-sm rounded-xl hover:bg-nx-accent-hover transition-colors tracking-widest uppercase font-medium disabled:opacity-60 disabled:cursor-not-allowed shadow-sm cursor-pointer"
             >
               {formState === "loading" ? "SENDING…" : "Book a free consultation"}
             </button>

@@ -213,7 +213,7 @@ export function DemoOverviewTab({
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           {/* Column 1: To Do */}
           <div
-            className={`space-y-3 p-4 rounded-2xl bg-[#FAF9F5] border border-black/7 ${
+            className={`space-y-3 p-4 rounded-2xl bg-nx-alt border border-black/7 ${
               mobileActiveCol !== "todo" ? "hidden lg:block" : "block"
             }`}
           >
@@ -241,7 +241,7 @@ export function DemoOverviewTab({
 
           {/* Column 2: In Progress */}
           <div
-            className={`space-y-3 p-4 rounded-2xl bg-[#FAF9F5] border border-black/7 ${
+            className={`space-y-3 p-4 rounded-2xl bg-nx-alt border border-black/7 ${
               mobileActiveCol !== "in_progress" ? "hidden lg:block" : "block"
             }`}
           >
@@ -269,7 +269,7 @@ export function DemoOverviewTab({
 
           {/* Column 3: Completed */}
           <div
-            className={`space-y-3 p-4 rounded-2xl bg-[#FAF9F5] border border-black/7 ${
+            className={`space-y-3 p-4 rounded-2xl bg-nx-alt border border-black/7 ${
               mobileActiveCol !== "completed" ? "hidden lg:block" : "block"
             }`}
           >
@@ -324,7 +324,7 @@ export function DemoOverviewTab({
             </div>
           </div>
 
-          <div className="sm:self-center p-3 rounded-xl bg-[#FAF9F5] border border-black/6 text-right shrink-0">
+          <div className="sm:self-center p-3 rounded-xl bg-nx-alt border border-black/6 text-right shrink-0">
             <div className="text-[10px] font-mono text-black/40 uppercase">Hardware Integration</div>
             <div className="text-xs font-semibold text-black">Nexus Sense Preview</div>
             <div className="text-[9px] font-mono text-black/45 mt-1 max-w-[200px] text-right">

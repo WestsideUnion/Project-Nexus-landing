@@ -46,7 +46,7 @@ export function DemoScheduleTab() {
             <p className="text-xs text-black/70 leading-relaxed">{item.description}</p>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-[11px] font-mono">
-              <div className="p-2.5 bg-[#FAF9F5] rounded-xl border border-black/4">
+              <div className="p-2.5 bg-nx-alt rounded-xl border border-black/4">
                 <div className="text-[9px] uppercase text-black/45 mb-0.5">Cadence</div>
                 <div className="font-semibold text-black/80 flex items-center gap-1.5">
                   <RotateCw className="w-3.5 h-3.5 text-black/50" />
@@ -54,7 +54,7 @@ export function DemoScheduleTab() {
                 </div>
               </div>
 
-              <div className="p-2.5 bg-[#FAF9F5] rounded-xl border border-black/4">
+              <div className="p-2.5 bg-nx-alt rounded-xl border border-black/4">
                 <div className="text-[9px] uppercase text-black/45 mb-0.5">Next Scheduled Execution</div>
                 <div className="font-semibold text-black/80 flex items-center gap-1.5">
                   <Clock className="w-3.5 h-3.5 text-black/50" />
@@ -62,7 +62,7 @@ export function DemoScheduleTab() {
                 </div>
               </div>
 
-              <div className="p-2.5 bg-[#FAF9F5] rounded-xl border border-black/4">
+              <div className="p-2.5 bg-nx-alt rounded-xl border border-black/4">
                 <div className="text-[9px] uppercase text-black/45 mb-0.5">Delivery Channel</div>
                 <div className="font-semibold text-black/80 flex items-center gap-1.5">
                   <Send className="w-3.5 h-3.5 text-black/50" />

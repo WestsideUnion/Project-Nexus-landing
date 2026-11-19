@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function IndustriesIndexPage() {
   return (
-    <div className="bg-[#F5F4F0] text-[#111] min-h-screen font-sans antialiased selection:bg-black selection:text-white">
+    <div className="bg-nx-alt text-nx-ink min-h-screen font-sans antialiased selection:bg-black selection:text-white">
       <MobileNav />
 
       <section className="pt-36 pb-16 px-6 md:px-12 lg:px-20 border-b border-black/6 bg-white">
@@ -23,7 +23,7 @@ export default function IndustriesIndexPage() {
           <PixelIcon type="platform" size={40} />
           <Tag>INDUSTRIES</Tag>
           <h1
-            className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight text-[#111] leading-[1.08]"
+            className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight text-nx-ink leading-[1.08]"
             style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}
           >
             Solutions that make sense for your business.
@@ -34,7 +34,7 @@ export default function IndustriesIndexPage() {
         </div>
       </section>
 
-      <section className="py-24 px-6 md:px-12 lg:px-20 bg-[#FAF9F5] border-b border-black/6">
+      <section className="py-24 px-6 md:px-12 lg:px-20 bg-nx-alt border-b border-black/6">
         <div className="max-w-6xl mx-auto">
           <IndustriesGridWithPreview />
         </div>

@@ -63,7 +63,7 @@ export function DemoApprovalModal({
         className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-black/15 overflow-hidden z-10 animate-in zoom-in-95 duration-200"
       >
         {/* Modal Top Banner */}
-        <div className="bg-[#FAF9F5] border-b border-black/8 px-6 py-4 flex items-center justify-between">
+        <div className="bg-nx-alt border-b border-black/8 px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <span className="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse" />
             <div>
@@ -222,7 +222,7 @@ export function DemoApprovalModal({
                 </span>
               )}
             </div>
-            <div className="p-3.5 rounded-xl bg-[#FAF9F5] border border-black/7 text-xs text-black/80 leading-relaxed font-sans select-all">
+            <div className="p-3.5 rounded-xl bg-nx-alt border border-black/7 text-xs text-black/80 leading-relaxed font-sans select-all">
               {captionText}
             </div>
           </div>
@@ -259,7 +259,7 @@ export function DemoApprovalModal({
         </div>
 
         {/* Modal Action Buttons */}
-        <div className="bg-[#FAF9F5] border-t border-black/8 px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="bg-nx-alt border-t border-black/8 px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="text-[11px] text-black/50 font-mono text-center sm:text-left">
             No real posts will be published. This is a demonstration.
           </div>

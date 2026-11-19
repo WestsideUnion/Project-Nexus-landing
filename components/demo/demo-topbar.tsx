@@ -18,7 +18,7 @@ export function DemoTopbar({
   setIsMobileMenuOpen,
 }: DemoTopbarProps) {
   return (
-    <header className="sticky top-0 z-40 bg-[#FAF9F5]/90 backdrop-blur-md border-b border-black/8 px-4 sm:px-6 py-3 transition-colors">
+    <header className="sticky top-0 z-40 bg-nx-alt/90 backdrop-blur-md border-b border-black/8 px-4 sm:px-6 py-3 transition-colors">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
         {/* Left Side: Mobile Menu Button + Nexus Brand + Northstar Cafe Badge */}
         <div className="flex items-center gap-3 sm:gap-4">
@@ -89,7 +89,7 @@ export function DemoTopbar({
           <a
             href="/#contact"
             onClick={() => trackDemoEvent("demo_consultation_clicked", { source: "topbar" })}
-            className="flex items-center gap-1.5 px-4 py-2 text-[11px] font-sans font-semibold tracking-wider uppercase text-white bg-[#111] hover:bg-[#333] active:scale-[0.98] rounded-xl shadow-xs transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-black/40"
+            className="flex items-center gap-1.5 px-4 py-2 text-[11px] font-sans font-semibold tracking-wider uppercase text-nx-accent-text bg-nx-accent hover:bg-nx-accent-hover active:scale-[0.98] rounded-xl shadow-xs transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-black/40"
           >
             <span>Book a Free Consultation</span>
             <ArrowUpRight className="w-3.5 h-3.5 hidden sm:inline" />

@@ -109,7 +109,7 @@ export function DemoApprovalsTab({ onOpenGuidedApproval }: DemoApprovalsTabProps
                 </div>
 
                 {/* Preview Box */}
-                <div className="p-3.5 rounded-xl bg-[#FAF9F5] border border-black/6 space-y-2">
+                <div className="p-3.5 rounded-xl bg-nx-alt border border-black/6 space-y-2">
                   <div className="flex items-center justify-between text-[10px] font-mono text-black/50 uppercase">
                     <span>Drafted Content Preview</span>
                     <span>{appr.previewContent.headline}</span>

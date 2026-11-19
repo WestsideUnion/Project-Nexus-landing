@@ -32,7 +32,7 @@ export default function HomePage() {
   }
 
   return (
-    <div className="bg-[#F5F4F0] text-[#111] min-h-screen font-sans antialiased selection:bg-black selection:text-white">
+    <div className="bg-nx-alt text-nx-ink min-h-screen font-sans antialiased selection:bg-black selection:text-white">
       {/* ── STICKY NAV ──────────────────────────────────────────────────────── */}
       <MobileNav />
 
@@ -58,7 +58,7 @@ export default function HomePage() {
           style={{
             height: "75%",
             background:
-              "linear-gradient(to top, #F5F4F0 0%, #F5F4F0 25%, rgba(245,244,240,0.85) 45%, rgba(245,244,240,0.4) 70%, transparent 100%)",
+              "linear-gradient(to top, #F5F5F7 0%, #F5F5F7 25%, rgba(245,245,247,0.85) 45%, rgba(245,245,247,0.4) 70%, transparent 100%)",
           }}
         />
         <div
@@ -86,20 +86,20 @@ export default function HomePage() {
         {/* Hero Grid: Content + Visual Flow */}
         <div className="relative z-30 max-w-6xl mx-auto w-full my-auto pt-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Hero text card (6 cols) */}
-          <div className="lg:col-span-6 p-6 sm:p-10 rounded-2xl bg-[#F5F4F0]/90 backdrop-blur-md border border-black/7 shadow-xl">
+          <div className="lg:col-span-6 p-6 sm:p-10 rounded-2xl bg-nx-alt/90 backdrop-blur-md border border-black/7 shadow-xl">
             <span className="text-[11px] tracking-[0.2em] text-black/60 uppercase mb-4 block font-sans font-medium">
               MEET NEXUS
             </span>
 
             <h1
-              className="text-3xl sm:text-4xl md:text-5xl font-light text-[#111] leading-[1.1] tracking-tight mb-5"
+              className="text-3xl sm:text-4xl md:text-5xl font-light text-nx-ink leading-[1.1] tracking-tight mb-5"
               style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}
             >
               Your business has enough to do. Let Nexus help.
             </h1>
 
             <p className="text-xs sm:text-sm text-black/75 leading-relaxed max-w-xl mb-6">
-              Meet your AI business assistant and the specialists behind it. Nexus helps simplify everyday work, keep information organized, and make it easier to focus on growing your business. Westside Union handles the setup and technology.
+              Meet your AI business assistant and the specialists behind it. Nexus answers and places customer calls, drafts follow-ups, and keeps everyday information organized so you can focus on growing your business. Westside Union handles the setup and technology.
             </p>
 
             {/* CTAs */}
@@ -107,7 +107,7 @@ export default function HomePage() {
               <div>
                 <a
                   href="#contact"
-                  className="inline-block px-7 py-3.5 bg-[#111] text-white text-[11px] font-semibold rounded-xl hover:bg-[#333] transition-all tracking-widest uppercase text-center shadow-md active:scale-[0.99]"
+                  className="inline-block px-7 py-3.5 bg-nx-accent text-nx-accent-text text-[11px] font-semibold rounded-xl hover:bg-nx-accent-hover transition-all tracking-widest uppercase text-center shadow-md active:scale-[0.99]"
                 >
                   Book a Demo
                 </a>
@@ -152,20 +152,50 @@ export default function HomePage() {
       <ClientLogosSection />
 
       {/* ── 2. PROBLEMS & OUTCOMES (HOW NEXUS HELPS) ────────────────────────── */}
-      <section id="how-it-helps" className="py-24 sm:py-28 px-6 md:px-12 lg:px-20 border-t border-black/8 bg-[#FAF9F5]">
-        <div className="max-w-6xl mx-auto space-y-10">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-2">
-            <div className="max-w-2xl">
-              <div className="flex items-center gap-3">
-                <PixelIcon type="platform" size={36} />
-                <Tag>HOW NEXUS HELPS</Tag>
-              </div>
-              <RevealText className="mt-5 text-3xl sm:text-4xl md:text-5xl font-light tracking-tight leading-[1.06] text-[#111]">
-                {"Less time chasing information. More time running your business."}
-              </RevealText>
+      <section id="how-it-helps" className="relative py-24 sm:py-28 px-6 md:px-12 lg:px-20 border-t border-black/8 bg-white overflow-hidden">
+        {/* Subtle dot-grid pattern */}
+        <div className="absolute inset-0 opacity-[0.02] pointer-events-none" aria-hidden="true">
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage: "radial-gradient(circle at 1px 1px, rgb(0,0,0) 1px, transparent 0)",
+              backgroundSize: "24px 24px",
+            }}
+          />
+        </div>
+
+        {/* Floating ambient particles */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+          {[
+            { left: "20%", top: "30%", delay: "0s", duration: "4s" },
+            { left: "35%", top: "50%", delay: "0.5s", duration: "4.5s" },
+            { left: "50%", top: "70%", delay: "1s", duration: "5s" },
+            { left: "65%", top: "30%", delay: "1.5s", duration: "5.5s" },
+            { left: "80%", top: "50%", delay: "2s", duration: "6s" },
+            { left: "95%", top: "70%", delay: "2.5s", duration: "6.5s" },
+          ].map((p, idx) => (
+            <div
+              key={idx}
+              className="absolute w-1 h-1 bg-slate-200 rounded-full animate-float"
+              style={{ left: p.left, top: p.top, animationDelay: p.delay, animationDuration: p.duration }}
+            />
+          ))}
+        </div>
+
+        <div className="max-w-6xl mx-auto relative z-10">
+          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+            <div className="inline-flex items-center justify-center gap-3 mb-5">
+              <PixelIcon type="platform" size={36} />
+              <Tag>HOW NEXUS HELPS</Tag>
             </div>
-            <p className="text-sm sm:text-base text-black/68 leading-relaxed max-w-sm lg:text-right">
-              See what needs your attention without digging through six different apps yourself.
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-light tracking-tight leading-[1.08] text-nx-ink text-balance mb-4 sm:mb-5">
+              Less time chasing information.{" "}
+              <span className="bg-gradient-to-r from-slate-600 to-slate-400 bg-clip-text text-transparent font-normal">
+                More time running your business.
+              </span>
+            </h2>
+            <p className="text-sm sm:text-base md:text-lg text-black/68 leading-relaxed max-w-2xl mx-auto">
+              Customers reach out at any hour, and a missed call or buried message can mean a lost opportunity. Nexus pulls your apps into one daily brief, answers and places voice calls, drafts follow-ups, and keeps every shift on track—while you stay in control.
             </p>
           </div>
 
@@ -182,17 +212,17 @@ export default function HomePage() {
                 <PixelIcon type="agents" size={36} />
                 <Tag>ONE NEXUS. A TEAM BEHIND IT.</Tag>
               </div>
-              <RevealText className="mt-5 text-3xl sm:text-4xl md:text-5xl font-light tracking-tight leading-[1.06] text-[#111]">
+              <RevealText className="mt-5 text-3xl sm:text-4xl md:text-5xl font-light tracking-tight leading-[1.06] text-nx-ink">
                 {"One assistant to talk to. Specialist workflows behind it."}
               </RevealText>
               <p className="mt-4 text-sm sm:text-base text-black/68 leading-relaxed max-w-xl">
-                You message a single Nexus assistant in WhatsApp, SMS, or Slack. Behind the scenes, Nexus routes each request to specialist workflows configured around your tools, plan, and approval rules.
+                You message a single Nexus assistant in WhatsApp, SMS, or Slack—while Nexus also handles inbound and outbound customer voice calls. Behind the scenes, Nexus routes each request to specialist workflows configured around your tools, plan, and approval rules.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0 self-start lg:self-auto">
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-[#111] text-white text-xs font-mono uppercase tracking-[0.14em] hover:bg-black/85 transition-colors"
+                className="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-nx-accent text-nx-accent-text text-xs font-mono uppercase tracking-[0.14em] hover:bg-nx-accent-hover transition-colors"
               >
                 Talk to Westside Union →
               </a>
@@ -205,7 +235,7 @@ export default function HomePage() {
       </section>
 
       {/* ── 4. HOW IT WORKS (VISUAL 3-STEP INFOGRAPHIC + TASK PROGRESS + MULTI-LOCATION) ─ */}
-      <section id="workflow" className="py-24 sm:py-28 px-6 md:px-12 lg:px-20 border-t border-black/8 bg-[#FAF9F5]">
+      <section id="workflow" className="py-24 sm:py-28 px-6 md:px-12 lg:px-20 border-t border-black/8 bg-nx-alt">
         <div className="max-w-6xl mx-auto space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-2">
             <div className="max-w-xl">
@@ -213,7 +243,7 @@ export default function HomePage() {
                 <PixelIcon type="workflow" size={36} />
                 <Tag>HOW IT WORKS</Tag>
               </div>
-              <RevealText className="mt-5 text-3xl sm:text-4xl md:text-5xl font-light tracking-tight leading-[1.06] text-[#111]">
+              <RevealText className="mt-5 text-3xl sm:text-4xl md:text-5xl font-light tracking-tight leading-[1.06] text-nx-ink">
                 {"Up and running in three simple steps."}
               </RevealText>
             </div>
@@ -252,7 +282,7 @@ export default function HomePage() {
           {/* Industry Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" onMouseMove={handleMouse}>
             {INDUSTRIES_DATA.map((item) => (
-              <BentoCard key={item.slug} className="flex flex-col overflow-hidden bg-[#FAF9F5]" delay={item.delay ?? 0}>
+              <BentoCard key={item.slug} className="flex flex-col overflow-hidden bg-nx-alt" delay={item.delay ?? 0}>
                 {/* Photo opens Quick Preview modal on click, with hover badge */}
                 <button
                   type="button"
@@ -268,10 +298,10 @@ export default function HomePage() {
                   <div
                     className="absolute inset-0"
                     style={{
-                      background: "linear-gradient(to bottom, transparent 40%, rgba(250,249,245,0.75) 82%, rgb(250,249,245) 100%)",
+                      background: "linear-gradient(to bottom, transparent 40%, rgba(245,245,247,0.75) 82%, rgb(245,245,247) 100%)",
                     }}
                   />
-                  <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider bg-white/90 backdrop-blur-xs text-[#111] border border-black/10 opacity-90 group-hover/img:opacity-100 transition-opacity shadow-2xs">
+                  <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider bg-white/90 backdrop-blur-xs text-nx-ink border border-black/10 opacity-90 group-hover/img:opacity-100 transition-opacity shadow-2xs">
                     Quick Preview
                   </span>
                 </button>
@@ -280,7 +310,7 @@ export default function HomePage() {
                 <div className="relative z-10 p-6 pt-3 flex flex-col flex-1 justify-between">
                   <div>
                     <Link href={`/industries/${item.slug}`} className="hover:underline underline-offset-4">
-                      <h3 className="text-lg font-medium text-[#111] mb-2">{item.name}</h3>
+                      <h3 className="text-lg font-medium text-nx-ink mb-2">{item.name}</h3>
                     </Link>
                     <p className="text-xs sm:text-sm font-normal text-black/85 leading-relaxed mb-3">
                       {item.cardHeadline}
@@ -294,7 +324,7 @@ export default function HomePage() {
                     <button
                       type="button"
                       onClick={() => setPreviewIndustry(item)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] tracking-wider font-sans text-white bg-[#111] hover:bg-black/80 transition-colors uppercase font-medium cursor-pointer shrink-0"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] tracking-wider font-sans text-nx-accent-text bg-nx-accent hover:bg-nx-accent-hover transition-colors uppercase font-medium cursor-pointer shrink-0"
                     >
                       Quick Preview →
                     </button>
@@ -311,12 +341,12 @@ export default function HomePage() {
           </div>
 
           {/* Secondary Founder Banner */}
-          <div className="mt-8 p-6 sm:p-8 rounded-2xl bg-[#FAF9F5] border border-black/7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-xs">
+          <div className="mt-8 p-6 sm:p-8 rounded-2xl bg-nx-alt border border-black/7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-xs">
             <div className="space-y-1.5 max-w-xl">
               <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-[10px] font-mono tracking-widest uppercase bg-black/4 text-black/60 font-medium">
                 Founder Launchpath
               </div>
-              <h3 className="text-lg sm:text-xl font-medium text-[#111]">
+              <h3 className="text-lg sm:text-xl font-medium text-nx-ink">
                 Starting something new in Canada?
               </h3>
               <p className="text-xs sm:text-sm text-black/65 leading-relaxed font-light">
@@ -325,7 +355,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/start-business-canada"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs font-medium tracking-wide bg-[#111] text-white hover:bg-black/80 transition-colors shrink-0 cursor-pointer shadow-xs"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs font-medium tracking-wide bg-nx-accent text-nx-accent-text hover:bg-nx-accent-hover transition-colors shrink-0 cursor-pointer shadow-xs"
             >
               Explore Nexus for Founders →
             </Link>
@@ -340,7 +370,7 @@ export default function HomePage() {
       />
 
       {/* ── 6. WORKS WITH THE TOOLS YOU ALREADY USE & PHYSICAL AI ──────────── */}
-      <section id="connections" className="py-24 px-6 md:px-12 lg:px-20 border-t border-black/6 bg-[#FAF9F5]">
+      <section id="connections" className="py-24 px-6 md:px-12 lg:px-20 border-t border-black/6 bg-nx-alt">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-14 flex flex-col items-center">
             <PixelIcon type="integrations" size={40} />
@@ -377,7 +407,7 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6" onMouseMove={handleMouse}>
             {/* 1. Cloud Card */}
-            <BentoCard className="p-7 flex flex-col justify-between bg-[#FAF9F5]" delay={0}>
+            <BentoCard className="p-7 flex flex-col justify-between bg-nx-alt" delay={0}>
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <div className="font-pixel text-[11px] tracking-widest text-black/40">NEXUS CLOUD</div>
@@ -411,7 +441,7 @@ export default function HomePage() {
               <div>
                 <Link
                   href="/pricing"
-                  className="block w-full py-3 bg-[#111] text-white text-[11px] font-medium rounded-xl hover:bg-[#333] transition-colors tracking-widest text-center uppercase shadow-sm"
+                  className="block w-full py-3 bg-nx-accent text-nx-accent-text text-[11px] font-medium rounded-xl hover:bg-nx-accent-hover transition-colors tracking-widest text-center uppercase shadow-sm"
                 >
                   Get Started →
                 </Link>
@@ -456,7 +486,7 @@ export default function HomePage() {
               <div>
                 <Link
                   href="/nexus-edge"
-                  className="block w-full py-3 bg-[#111] text-white text-[11px] font-medium rounded-xl hover:bg-[#333] transition-colors tracking-widest text-center uppercase shadow-sm"
+                  className="block w-full py-3 bg-nx-accent text-nx-accent-text text-[11px] font-medium rounded-xl hover:bg-nx-accent-hover transition-colors tracking-widest text-center uppercase shadow-sm"
                 >
                   Talk to Us →
                 </Link>
@@ -464,7 +494,7 @@ export default function HomePage() {
             </BentoCard>
 
             {/* 3. Enterprise Card */}
-            <BentoCard className="p-7 flex flex-col justify-between bg-[#FAF9F5]" delay={160}>
+            <BentoCard className="p-7 flex flex-col justify-between bg-nx-alt" delay={160}>
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <div className="font-pixel text-[11px] tracking-widest text-black/40">NEXUS ENTERPRISE</div>
@@ -504,9 +534,9 @@ export default function HomePage() {
           </div>
 
           {/* Pricing Footer */}
-          <div className="mt-10 p-6 rounded-2xl border border-black/6 bg-[#FAF9F5] flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left shadow-2xs">
+          <div className="mt-10 p-6 rounded-2xl border border-black/6 bg-nx-alt flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left shadow-2xs">
             <div>
-              <h4 className="text-sm font-medium text-[#111]">
+              <h4 className="text-sm font-medium text-nx-ink">
                 What&apos;s the difference? Compare monthly &amp; annual options, inclusions, and add-ons.
               </h4>
               <p className="text-xs text-black/55 mt-0.5">
@@ -515,7 +545,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/pricing"
-              className="shrink-0 px-5 py-2.5 bg-[#111] text-white text-xs font-medium rounded-xl hover:bg-[#333] transition-colors tracking-widest uppercase shadow-sm"
+              className="shrink-0 px-5 py-2.5 bg-nx-accent text-nx-accent-text text-xs font-medium rounded-xl hover:bg-nx-accent-hover transition-colors tracking-widest uppercase shadow-sm"
             >
               Compare Plans →
             </Link>
@@ -524,7 +554,7 @@ export default function HomePage() {
       </section>
 
       {/* ── 8. TRUST, SUPPORT & FAQ PREVIEW ─────────────────────────────────── */}
-      <section id="trust-and-faq" className="py-24 px-6 md:px-12 lg:px-20 border-t border-black/6 bg-[#FAF9F5]">
+      <section id="trust-and-faq" className="py-24 px-6 md:px-12 lg:px-20 border-t border-black/6 bg-nx-alt">
         <div className="max-w-4xl mx-auto space-y-16">
           {/* Trust Principles */}
           <div>
@@ -532,7 +562,7 @@ export default function HomePage() {
               <PixelIcon type="platform" size={40} />
               <div className="mt-4"><Tag>TRUST &amp; SUPPORT</Tag></div>
               <h2
-                className="mt-4 text-3xl sm:text-4xl font-light text-[#111] tracking-tight leading-[1.1]"
+                className="mt-4 text-3xl sm:text-4xl font-light text-nx-ink tracking-tight leading-[1.1]"
                 style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}
               >
                 You run the business. We handle the technical work.
@@ -575,10 +605,10 @@ export default function HomePage() {
                 },
               ].map((item, i) => (
                 <div key={i} className="p-6 rounded-2xl bg-white border border-black/6 shadow-2xs space-y-3">
-                  <div className="w-9 h-9 rounded-xl bg-[#FAF9F5] border border-black/6 flex items-center justify-center">
+                  <div className="w-9 h-9 rounded-xl bg-nx-alt border border-black/6 flex items-center justify-center">
                     {item.icon}
                   </div>
-                  <h3 className="text-sm font-medium text-[#111] leading-snug">{item.title}</h3>
+                  <h3 className="text-sm font-medium text-nx-ink leading-snug">{item.title}</h3>
                   <p className="text-xs text-black/60 leading-relaxed">{item.desc}</p>
                 </div>
               ))}
@@ -590,7 +620,7 @@ export default function HomePage() {
             <div className="text-center mb-8 flex flex-col items-center">
               <PixelIcon type="workflow" size={40} />
               <div className="mt-4"><Tag>QUESTIONS &amp; ANSWERS</Tag></div>
-              <h3 className="mt-3 text-2xl sm:text-3xl font-light text-[#111] tracking-tight">
+              <h3 className="mt-3 text-2xl sm:text-3xl font-light text-nx-ink tracking-tight">
                 Frequently asked questions.
               </h3>
             </div>

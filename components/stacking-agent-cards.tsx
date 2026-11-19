@@ -96,7 +96,7 @@ export function StackingAgentCards() {
                 willChange:     "transform",
               }}
             >
-              <div className="group relative bg-[#faf9f7] rounded-2xl border border-black/7 overflow-hidden cursor-pointer">
+              <div className="group relative bg-nx-alt rounded-2xl border border-black/7 overflow-hidden cursor-pointer">
 
                 {/* ── MOBILE: image top, fades out at bottom ── */}
                 {agent.img && (

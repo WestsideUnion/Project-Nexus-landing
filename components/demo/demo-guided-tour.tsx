@@ -101,7 +101,7 @@ export function DemoGuidedTour({
               <a
                 href="/#contact"
                 onClick={() => trackDemoEvent("demo_consultation_clicked", { source: "guided_tour_completed" })}
-                className="flex items-center gap-1.5 px-4 py-1.5 bg-[#111] hover:bg-[#333] text-white text-xs font-semibold rounded-lg transition-colors tracking-wide"
+                className="flex items-center gap-1.5 px-4 py-1.5 bg-nx-accent hover:bg-nx-accent-hover text-nx-accent-text text-xs font-semibold rounded-lg transition-colors tracking-wide"
               >
                 <span>Book a Consultation</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -129,7 +129,7 @@ export function DemoGuidedTour({
               ) : (
                 <button
                   onClick={onNextStep}
-                  className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[#111] hover:bg-[#333] active:scale-[0.98] text-white text-xs font-semibold rounded-xl transition-all shadow-xs uppercase tracking-wider cursor-pointer"
+                  className="flex items-center gap-1.5 px-3.5 py-1.5 bg-nx-accent hover:bg-nx-accent-hover active:scale-[0.98] text-nx-accent-text text-xs font-semibold rounded-xl transition-all shadow-xs uppercase tracking-wider cursor-pointer"
                 >
                   <span>Continue</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -176,7 +176,7 @@ export function DemoGuidedTour({
           </div>
 
           {/* Interactive State Display Card */}
-          <div className="p-4 rounded-xl bg-[#FAF9F5] border border-black/7 mt-3">
+          <div className="p-4 rounded-xl bg-nx-alt border border-black/7 mt-3">
             {/* Step 1: Owner Request Received via WhatsApp */}
             {demoState === "request_received" && (
               <div className="space-y-3 animate-in fade-in">
@@ -206,7 +206,7 @@ export function DemoGuidedTour({
                   </span>
                   <button
                     onClick={onNextStep}
-                    className="shrink-0 ml-3 px-3 py-1.5 bg-[#111] text-white text-xs font-medium rounded-lg hover:bg-[#333] transition-colors flex items-center gap-1.5 cursor-pointer"
+                    className="shrink-0 ml-3 px-3 py-1.5 bg-nx-accent text-nx-accent-text text-xs font-medium rounded-lg hover:bg-nx-accent-hover transition-colors flex items-center gap-1.5 cursor-pointer"
                   >
                     <span>Next: Add to To Do</span>
                     <ArrowRight className="w-3 h-3" />
@@ -246,7 +246,7 @@ export function DemoGuidedTour({
                   </span>
                   <button
                     onClick={onNextStep}
-                    className="shrink-0 ml-3 px-3 py-1.5 bg-[#111] text-white text-xs font-medium rounded-lg hover:bg-[#333] transition-colors flex items-center gap-1.5 cursor-pointer"
+                    className="shrink-0 ml-3 px-3 py-1.5 bg-nx-accent text-nx-accent-text text-xs font-medium rounded-lg hover:bg-nx-accent-hover transition-colors flex items-center gap-1.5 cursor-pointer"
                   >
                     <span>Next: Begin Processing</span>
                     <ArrowRight className="w-3 h-3" />
@@ -372,19 +372,19 @@ export function DemoGuidedTour({
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-1 text-[11px]">
-                    <div className="p-2.5 bg-[#FAF9F5] rounded-lg border border-black/5">
+                    <div className="p-2.5 bg-nx-alt rounded-lg border border-black/5">
                       <div className="font-semibold text-black/80">Content Prepared</div>
                       <div className="text-black/60 text-[10px]">Caption, graphic card &amp; video preview</div>
                     </div>
-                    <div className="p-2.5 bg-[#FAF9F5] rounded-lg border border-black/5">
+                    <div className="p-2.5 bg-nx-alt rounded-lg border border-black/5">
                       <div className="font-semibold text-black/80">Owner Approval</div>
                       <div className="text-black/60 text-[10px]">Received with 1 tap</div>
                     </div>
-                    <div className="p-2.5 bg-[#FAF9F5] rounded-lg border border-black/5">
+                    <div className="p-2.5 bg-nx-alt rounded-lg border border-black/5">
                       <div className="font-semibold text-black/80">Schedule Created</div>
                       <div className="text-black/60 text-[10px]">Queued for Friday 11:30 AM (Demo)</div>
                     </div>
-                    <div className="p-2.5 bg-[#FAF9F5] rounded-lg border border-black/5">
+                    <div className="p-2.5 bg-nx-alt rounded-lg border border-black/5">
                       <div className="font-semibold text-black/80">Activity Logged</div>
                       <div className="text-black/60 text-[10px]">Logged to audit report</div>
                     </div>
@@ -392,7 +392,7 @@ export function DemoGuidedTour({
                 </div>
 
                 {/* Step 8: Commercial Result and Consultation CTA */}
-                <div className="p-4 rounded-xl bg-linear-to-r from-[#1A1918] to-[#111] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="p-4 rounded-xl bg-linear-to-r from-[#1A1918] to-nx-ink text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="space-y-1">
                     <div className="text-xs sm:text-sm font-medium text-white/95">
                       This was a sample café workflow. Westside Union configures Nexus around the work your business needs handled.

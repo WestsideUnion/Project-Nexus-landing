@@ -67,7 +67,7 @@ export default function TermsPage() {
           <p className="text-[10px] tracking-[0.3em] text-black/30 uppercase mb-3">
             Legal
           </p>
-          <h1 className="text-2xl md:text-3xl font-light text-[#111] tracking-tight mb-4">
+          <h1 className="text-2xl md:text-3xl font-light text-nx-ink tracking-tight mb-4">
             Terms of Service
           </h1>
           <p className="text-xs text-black/30 tracking-widest">

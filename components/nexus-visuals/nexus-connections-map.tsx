@@ -30,7 +30,7 @@ const toRow = (s: StackItem): MapRow => ({
   key: s.key,
   name: s.name,
   icon: s.custom ? (
-    <span className="text-[11px] font-semibold text-[#111]">{s.name[0]?.toUpperCase()}</span>
+    <span className="text-[11px] font-semibold text-nx-ink">{s.name[0]?.toUpperCase()}</span>
   ) : (
     <AppLogo id={s.id} name={s.name} iconType={s.iconType} className="w-4 h-4" />
   ),
@@ -72,13 +72,13 @@ export function NexusConnectionsMap({
   const renderRow = (r: MapRow) => (
     <li
       key={r.key}
-      className="p-2.5 sm:p-3 rounded-xl bg-[#FAF9F5] border border-black/6 flex items-center justify-between gap-3"
+      className="p-2.5 sm:p-3 rounded-xl bg-nx-alt border border-black/6 flex items-center justify-between gap-3"
     >
       <div className="flex items-center gap-2.5 min-w-0">
         <div className="w-7 h-7 rounded-lg bg-white border border-black/6 flex items-center justify-center shrink-0 overflow-hidden">
           {r.icon}
         </div>
-        <span className="text-xs font-medium text-[#111] truncate">{r.name}</span>
+        <span className="text-xs font-medium text-nx-ink truncate">{r.name}</span>
       </div>
       <span
         className={`shrink-0 text-[11px] px-2 py-0.5 rounded-full border whitespace-nowrap ${
@@ -94,7 +94,7 @@ export function NexusConnectionsMap({
     <div className={`w-full rounded-2xl bg-white border border-black/8 p-6 sm:p-8 shadow-[0_4px_20px_rgba(0,0,0,0.05)] overflow-hidden ${isCompact ? "max-w-4xl mx-auto" : ""}`}>
       {/* Top Header */}
       <div className="flex flex-wrap items-center justify-between gap-3 pb-6 mb-6 border-b border-black/6">
-        <h3 className="text-sm font-medium text-[#111]">
+        <h3 className="text-sm font-medium text-nx-ink">
           {usingStack ? "How Nexus connects your stack" : "How Nexus works with your business tools"}
         </h3>
         <span className="text-xs text-black/60">
@@ -115,9 +115,9 @@ export function NexusConnectionsMap({
 
         {/* Center Column: Nexus Core (3 cols) */}
         <div className="md:col-span-3 flex flex-col items-center justify-center p-4 my-2 md:my-0">
-          <div className="relative flex flex-col items-center text-center p-6 rounded-2xl bg-white text-[#111] shadow-[0_8px_24px_rgba(0,0,0,0.08)] border border-black/8 w-full max-w-[220px]">
+          <div className="relative flex flex-col items-center text-center p-6 rounded-2xl bg-white text-nx-ink shadow-[0_8px_24px_rgba(0,0,0,0.08)] border border-black/8 w-full max-w-[220px]">
             <Image src="/nexus-logo.png" alt="Nexus" width={48} height={48} className="object-contain mb-3" />
-            <span className="font-pixel text-xs tracking-widest text-[#111] font-bold">NEXUS</span>
+            <span className="font-pixel text-xs tracking-widest text-nx-ink font-bold">NEXUS</span>
             <span className="text-[11px] text-black/65 mt-1">Managed Assistant Core</span>
 
             <dl className="mt-3 pt-3 border-t border-black/8 w-full space-y-1.5 text-[11px]">

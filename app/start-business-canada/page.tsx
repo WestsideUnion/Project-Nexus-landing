@@ -14,7 +14,7 @@ export default function StartBusinessCanadaPage() {
   const founderFaqs = ALL_FAQS.filter((f) => f.category === "Start Your Business — Canada")
 
   return (
-    <div className="bg-[#F5F4F0] text-[#111] min-h-screen font-sans antialiased selection:bg-black selection:text-white">
+    <div className="bg-nx-alt text-nx-ink min-h-screen font-sans antialiased selection:bg-black selection:text-white">
       <MobileNav />
 
       {/* ── 1. HERO ─────────────────────────────────────────────────────────── */}
@@ -22,11 +22,11 @@ export default function StartBusinessCanadaPage() {
         <div className="max-w-4xl mx-auto text-center space-y-4">
           <div className="flex items-center justify-center gap-2">
             <Tag>FOR FOUNDERS</Tag>
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] tracking-widest bg-[#111] text-white font-mono uppercase">
+            <span className="px-2.5 py-0.5 rounded-full text-[10px] tracking-widest bg-nx-accent-soft text-nx-accent font-mono uppercase">
               CANADA
             </span>
           </div>
-          <RevealText className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight text-[#111] leading-[1.08]">
+          <RevealText className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight text-nx-ink leading-[1.08]">
             {"Start your business in Canada with a clearer launch roadmap."}
           </RevealText>
           <p className="text-sm sm:text-base text-black/65 max-w-2xl mx-auto leading-relaxed font-light">
@@ -35,7 +35,7 @@ export default function StartBusinessCanadaPage() {
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
               href="#contact"
-              className="px-6 py-3.5 bg-[#111] text-white text-xs font-medium rounded-xl hover:bg-[#333] transition-colors tracking-widest uppercase shadow-sm"
+              className="px-6 py-3.5 bg-nx-accent text-nx-accent-text text-xs font-medium rounded-xl hover:bg-nx-accent-hover transition-colors tracking-widest uppercase shadow-sm"
             >
               Book a Founder Consultation
             </a>
@@ -52,11 +52,11 @@ export default function StartBusinessCanadaPage() {
       </section>
 
       {/* ── 2. THE FOUNDER PROBLEM & DISCLAIMER ─────────────────────────────── */}
-      <section className="py-20 px-6 md:px-12 lg:px-20 bg-[#FAF9F5] border-b border-black/6">
+      <section className="py-20 px-6 md:px-12 lg:px-20 bg-nx-alt border-b border-black/6">
         <div className="max-w-4xl mx-auto space-y-8">
           <div className="text-center space-y-3">
             <Tag>THE CHALLENGE</Tag>
-            <h2 className="text-3xl sm:text-4xl font-light text-[#111] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-light text-nx-ink tracking-tight">
               Launching comes with a dizzying checklist.
             </h2>
             <p className="text-xs sm:text-sm text-black/65 max-w-2xl mx-auto leading-relaxed">
@@ -85,7 +85,7 @@ export default function StartBusinessCanadaPage() {
           <div className="max-w-3xl space-y-3">
             <PixelIcon type="workflow" size={40} />
             <div className="mt-4"><Tag>THE ROADMAP</Tag></div>
-            <h2 className="text-3xl sm:text-4xl font-light text-[#111] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-light text-nx-ink tracking-tight">
               How Nexus guides your Canadian launch.
             </h2>
           </div>
@@ -125,7 +125,7 @@ export default function StartBusinessCanadaPage() {
                       {pillar.tag}
                     </span>
                   </div>
-                  <h3 className="text-base font-medium text-[#111] mb-2">{pillar.title}</h3>
+                  <h3 className="text-base font-medium text-nx-ink mb-2">{pillar.title}</h3>
                   <p className="text-xs text-black/60 leading-relaxed">{pillar.desc}</p>
                 </div>
               </BentoCard>
@@ -135,11 +135,11 @@ export default function StartBusinessCanadaPage() {
       </section>
 
       {/* ── 4. DETAILED CHECKLIST & TOOLKIT BREAKDOWN ─────────────────────────── */}
-      <section className="py-24 px-6 md:px-12 lg:px-20 bg-[#FAF9F5] border-b border-black/6">
+      <section className="py-24 px-6 md:px-12 lg:px-20 bg-nx-alt border-b border-black/6">
         <div className="max-w-5xl mx-auto space-y-8">
           <div className="max-w-3xl space-y-3">
             <Tag>LAUNCH CHECKLIST</Tag>
-            <h2 className="text-3xl font-light text-[#111]">
+            <h2 className="text-3xl font-light text-nx-ink">
               Structured guidance across every milestone.
             </h2>
           </div>
@@ -172,7 +172,7 @@ export default function StartBusinessCanadaPage() {
               },
             ].map((item, idx) => (
               <div key={idx} className="p-6 rounded-2xl bg-white border border-black/6 shadow-xs space-y-2">
-                <h3 className="text-sm font-medium text-[#111]">{item.title}</h3>
+                <h3 className="text-sm font-medium text-nx-ink">{item.title}</h3>
                 <p className="text-xs text-black/60 leading-relaxed">{item.desc}</p>
               </div>
             ))}
@@ -196,12 +196,12 @@ export default function StartBusinessCanadaPage() {
         <div className="max-w-3xl mx-auto space-y-8">
           <div className="text-center">
             <Tag>FOUNDER FAQ</Tag>
-            <h2 className="text-3xl font-light text-[#111] mt-3">
+            <h2 className="text-3xl font-light text-nx-ink mt-3">
               Questions from new founders.
             </h2>
           </div>
 
-          <div className="divide-y divide-black/6 bg-[#FAF9F5] rounded-2xl border border-black/7 px-6 sm:px-8 py-2">
+          <div className="divide-y divide-black/6 bg-nx-alt rounded-2xl border border-black/7 px-6 sm:px-8 py-2">
             {founderFaqs.map((faq) => (
               <FaqAccordionItem key={faq.id} question={faq.question} answer={faq.answer} />
             ))}

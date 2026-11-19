@@ -17,7 +17,7 @@ const NAV_LINKS = [
 const NAV_STYLE = {
   backdropFilter: "blur(16px)",
   WebkitBackdropFilter: "blur(16px)",
-  background: "rgba(245,244,240,0.65)",
+  background: "rgba(245,245,247,0.65)",
   boxShadow: "0 8px 32px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04)",
 } as const
 
@@ -56,7 +56,7 @@ export function MobileNav() {
                   aria-current={isActive ? "page" : undefined}
                   className={`text-xs sm:text-sm transition-colors duration-200 tracking-wide whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-black/30 rounded-lg px-2 py-1 ${
                     isActive
-                      ? "text-[#111] font-medium bg-black/6"
+                      ? "text-nx-ink font-medium bg-black/6"
                       : "text-black/65 hover:text-black"
                   }`}
                 >
@@ -70,7 +70,7 @@ export function MobileNav() {
           <div className="flex items-center gap-3">
             <Link
               href={contactHref}
-              className="text-xs px-4 py-2 rounded-xl bg-[#111] text-white hover:bg-black/80 hover:shadow-sm active:scale-[0.98] transition-all duration-200 tracking-wider whitespace-nowrap hidden md:block uppercase font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-black/40"
+              className="text-xs px-4 py-2 rounded-xl bg-nx-accent text-nx-accent-text hover:bg-nx-accent-hover hover:shadow-sm active:scale-[0.98] transition-all duration-200 tracking-wider whitespace-nowrap hidden md:block uppercase font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-black/40"
             >
               Book a Demo
             </Link>
@@ -127,7 +127,7 @@ export function MobileNav() {
                   aria-current={isActive ? "page" : undefined}
                   className={`px-4 py-2.5 text-sm rounded-xl transition-colors tracking-wide ${
                     isActive
-                      ? "text-[#111] font-medium bg-black/6"
+                      ? "text-nx-ink font-medium bg-black/6"
                       : "text-black/70 hover:text-black hover:bg-black/4"
                   }`}
                 >
@@ -139,7 +139,7 @@ export function MobileNav() {
               <Link
                 href={contactHref}
                 onClick={close}
-                className="block w-full text-center text-xs px-4 py-3 rounded-xl bg-[#111] text-white hover:bg-black/80 active:scale-[0.98] transition-all duration-200 tracking-wider uppercase font-medium shadow-xs"
+                className="block w-full text-center text-xs px-4 py-3 rounded-xl bg-nx-accent text-nx-accent-text hover:bg-nx-accent-hover active:scale-[0.98] transition-all duration-200 tracking-wider uppercase font-medium shadow-xs"
               >
                 Book a Demo
               </Link>

@@ -104,7 +104,7 @@ export function DemoSidebar({
                 onClick={() => handleSelectTab(item.id)}
                 className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-black/30 ${
                   isActive
-                    ? "bg-[#111] text-white shadow-sm font-semibold"
+                    ? "bg-nx-accent text-nx-accent-text shadow-sm font-semibold"
                     : "text-black/70 hover:text-black hover:bg-black/4"
                 }`}
                 aria-current={isActive ? "page" : undefined}
@@ -112,7 +112,7 @@ export function DemoSidebar({
                 <div className="flex items-center gap-3">
                   <Icon
                     className={`w-4 h-4 transition-colors ${
-                      isActive ? "text-white" : "text-black/50"
+                      isActive ? "text-nx-accent-text" : "text-black/50"
                     }`}
                   />
                   <span>{item.label}</span>
@@ -170,7 +170,7 @@ export function DemoSidebar({
   return (
     <>
       {/* Desktop Sidebar (visible lg+) */}
-      <aside className="hidden lg:block w-64 shrink-0 bg-[#FAF9F5] border-r border-black/8 min-h-[calc(100vh-61px)]">
+      <aside className="hidden lg:block w-64 shrink-0 bg-nx-alt border-r border-black/8 min-h-[calc(100vh-61px)]">
         {sidebarContent}
       </aside>
 
@@ -185,7 +185,7 @@ export function DemoSidebar({
           />
 
           {/* Drawer panel */}
-          <div className="relative flex-1 flex flex-col max-w-xs w-full bg-[#FAF9F5] shadow-2xl border-r border-black/[0.1] z-50">
+          <div className="relative flex-1 flex flex-col max-w-xs w-full bg-nx-alt shadow-2xl border-r border-black/[0.1] z-50">
             {sidebarContent}
           </div>
         </div>

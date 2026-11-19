@@ -21,7 +21,7 @@ export default function FaqPage() {
       : ALL_FAQS.filter((f) => f.category === selectedCategory)
 
   return (
-    <div className="bg-[#F5F4F0] text-[#111] min-h-screen font-sans antialiased selection:bg-black selection:text-white">
+    <div className="bg-nx-alt text-nx-ink min-h-screen font-sans antialiased selection:bg-black selection:text-white">
       <MobileNav />
 
       {/* ── HERO ────────────────────────────────────────────────────────────── */}
@@ -29,7 +29,7 @@ export default function FaqPage() {
         <div className="max-w-4xl mx-auto text-center space-y-4 flex flex-col items-center">
           <PixelIcon type="workflow" size={40} />
           <Tag>HELP &amp; FAQ</Tag>
-          <RevealText className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight text-[#111] leading-[1.08]">
+          <RevealText className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight text-nx-ink leading-[1.08]">
             {"Plain-English answers for busy owners."}
           </RevealText>
           <p className="text-sm sm:text-base text-black/65 max-w-2xl mx-auto leading-relaxed font-light">
@@ -39,7 +39,7 @@ export default function FaqPage() {
       </section>
 
       {/* ── FAQ DIRECTORY ───────────────────────────────────────────────────── */}
-      <section className="py-20 px-6 md:px-12 lg:px-20 bg-[#FAF9F5]">
+      <section className="py-20 px-6 md:px-12 lg:px-20 bg-nx-alt">
         <div className="max-w-4xl mx-auto space-y-8">
           {/* Category Filter Pills */}
           <div className="flex flex-wrap items-center justify-center gap-2 pb-4">
@@ -49,7 +49,7 @@ export default function FaqPage() {
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3.5 py-1.5 rounded-full text-xs tracking-wider transition-all duration-200 cursor-pointer ${
                   selectedCategory === cat
-                    ? "bg-[#111] text-white font-medium shadow-xs"
+                    ? "bg-nx-accent text-nx-accent-text font-medium shadow-xs"
                     : "bg-white border border-black/10 text-black/60 hover:text-black hover:border-black/25"
                 }`}
               >
@@ -71,28 +71,28 @@ export default function FaqPage() {
               href="/pricing"
               className="p-4 rounded-xl bg-white border border-black/6 text-center hover:border-black/20 transition-colors shadow-xs"
             >
-              <span className="text-xs font-medium text-[#111] block">View Packages</span>
+              <span className="text-xs font-medium text-nx-ink block">View Packages</span>
               <span className="text-[10px] text-black/50">Cloud, Edge &amp; Enterprise →</span>
             </Link>
             <Link
               href="/nexus-edge"
               className="p-4 rounded-xl bg-white border border-black/6 text-center hover:border-black/20 transition-colors shadow-xs"
             >
-              <span className="text-xs font-medium text-[#111] block">Nexus Edge</span>
+              <span className="text-xs font-medium text-nx-ink block">Nexus Edge</span>
               <span className="text-[10px] text-black/50">Dedicated capacity →</span>
             </Link>
             <Link
               href="/connections"
               className="p-4 rounded-xl bg-white border border-black/6 text-center hover:border-black/20 transition-colors shadow-xs"
             >
-              <span className="text-xs font-medium text-[#111] block">Integrations</span>
+              <span className="text-xs font-medium text-nx-ink block">Integrations</span>
               <span className="text-[10px] text-black/50">Works with your tools →</span>
             </Link>
             <Link
               href="/start-business-canada"
               className="p-4 rounded-xl bg-white border border-black/6 text-center hover:border-black/20 transition-colors shadow-xs"
             >
-              <span className="text-xs font-medium text-[#111] block">For Founders</span>
+              <span className="text-xs font-medium text-nx-ink block">For Founders</span>
               <span className="text-[10px] text-black/50">Canada Launch Program →</span>
             </Link>
           </div>

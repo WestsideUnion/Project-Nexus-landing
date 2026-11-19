@@ -46,7 +46,7 @@ export function ClientLogosSection() {
   return (
     <section
       id="clients"
-      className="relative z-20 py-14 sm:py-16 px-6 md:px-12 lg:px-20 border-t border-black/6 bg-[#FAF9F5]"
+      className="relative z-20 py-14 sm:py-16 px-6 md:px-12 lg:px-20 border-t border-black/6 bg-nx-alt"
     >
       <div className="max-w-6xl mx-auto">
         {/* Header */}

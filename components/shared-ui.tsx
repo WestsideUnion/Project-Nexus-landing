@@ -49,7 +49,7 @@ export function BentoCard({
   return (
     <div
       ref={ref}
-      className={`group relative rounded-2xl border border-black/7 bg-white overflow-hidden transition-all duration-500 hover:border-black/15 hover:bg-[#fafaf8] ${className}`}
+      className={`group relative rounded-2xl border border-black/7 bg-white overflow-hidden transition-all duration-500 hover:border-black/15 hover:bg-nx-alt ${className}`}
       style={{
         opacity: inView ? 1 : 0.85,
         transform: inView ? "translateY(0)" : "translateY(12px)",
@@ -150,7 +150,7 @@ export function FaqAccordionItem({
         className="flex items-center justify-between w-full text-left gap-4 group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-black/30 rounded-lg p-1"
         aria-expanded={open}
       >
-        <span className="text-sm sm:text-base font-light text-[#111] group-hover:text-black/70 transition-colors">
+        <span className="text-sm sm:text-base font-light text-nx-ink group-hover:text-black/70 transition-colors">
           {question}
         </span>
         <span

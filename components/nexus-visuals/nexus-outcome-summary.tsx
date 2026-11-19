@@ -56,7 +56,7 @@ export function NexusOutcomeSummary() {
         {metrics.map((m, i) => (
           <div
             key={i}
-            className="p-4 rounded-xl bg-[#FAF9F5] border border-black/6 flex flex-col justify-between space-y-3 hover:border-black/20 transition-all"
+            className="p-4 rounded-xl bg-nx-alt border border-black/6 flex flex-col justify-between space-y-3 hover:border-black/20 transition-all"
           >
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-mono tracking-wider text-black/50 font-semibold">{m.label}</span>

@@ -95,7 +95,7 @@ export function NexusConnectionsAndSense() {
             </span>
           </div>
 
-          <h3 className="text-2xl font-light text-[#111] mb-2">Works with the tools you already use.</h3>
+          <h3 className="text-2xl font-light text-nx-ink mb-2">Works with the tools you already use.</h3>
           <p className="text-xs sm:text-sm text-black/65 leading-relaxed mb-6">
             You don&apos;t have to start over. Tell us which software your business uses, and we&apos;ll help identify practical ways Nexus can work with it.
           </p>
@@ -104,13 +104,13 @@ export function NexusConnectionsAndSense() {
             {businessSystems.map((item, i) => (
               <div
                 key={i}
-                className="p-3 rounded-xl bg-[#FAF9F5] border border-black/5 flex items-center gap-3 shadow-2xs"
+                className="p-3 rounded-xl bg-nx-alt border border-black/5 flex items-center gap-3 shadow-2xs"
               >
                 <div className="w-8 h-8 rounded-lg bg-white border border-black/6 flex items-center justify-center shrink-0">
                   {item.icon}
                 </div>
                 <div className="min-w-0">
-                  <div className="text-xs font-medium text-[#111] truncate">{item.name}</div>
+                  <div className="text-xs font-medium text-nx-ink truncate">{item.name}</div>
                   <div className="text-[10px] text-black/50 truncate">{item.sub}</div>
                 </div>
               </div>
@@ -144,7 +144,7 @@ export function NexusConnectionsAndSense() {
           </div>
 
           <div className="flex items-center gap-2.5 mb-2">
-            <h3 className="text-2xl font-light text-[#111]">Intelligence beyond the screen.</h3>
+            <h3 className="text-2xl font-light text-nx-ink">Intelligence beyond the screen.</h3>
           </div>
 
           <p className="text-xs sm:text-sm text-black/65 leading-relaxed mb-6">
@@ -155,14 +155,14 @@ export function NexusConnectionsAndSense() {
             {senseOutcomes.map((out, i) => (
               <div
                 key={i}
-                className="p-3.5 rounded-xl bg-[#FAF9F5] border border-black/5 flex items-start gap-3 shadow-2xs"
+                className="p-3.5 rounded-xl bg-nx-alt border border-black/5 flex items-start gap-3 shadow-2xs"
               >
                 <div className="w-8 h-8 rounded-lg bg-white border border-black/6 flex items-center justify-center shrink-0 mt-0.5">
                   {out.icon}
                 </div>
                 <div className="flex-1">
                   <div className="flex flex-wrap items-center justify-between gap-1">
-                    <div className="text-xs font-medium text-[#111] leading-snug">{out.title}</div>
+                    <div className="text-xs font-medium text-nx-ink leading-snug">{out.title}</div>
                     <span className="text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-black/4 text-black/50">
                       {out.status}
                     </span>

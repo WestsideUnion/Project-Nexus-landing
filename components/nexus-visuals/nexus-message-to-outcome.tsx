@@ -88,7 +88,7 @@ export function NexusMessageToOutcome() {
             onClick={() => setActiveStep(idx)}
             className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
               activeStep === idx
-                ? "bg-[#FAF9F5] border-black/30 shadow-xs ring-1 ring-black/10"
+                ? "bg-nx-alt border-black/30 shadow-xs ring-1 ring-black/10"
                 : "bg-white/60 border-black/5 hover:border-black/20"
             }`}
           >
@@ -110,7 +110,7 @@ export function NexusMessageToOutcome() {
       </div>
 
       {/* Interactive Visual Stage */}
-      <div className="rounded-xl border border-black/7 bg-[#FAF9F5] p-4 sm:p-6 min-h-[220px] flex flex-col justify-between">
+      <div className="rounded-xl border border-black/7 bg-nx-alt p-4 sm:p-6 min-h-[220px] flex flex-col justify-between">
         {/* Step 1: Owner Message */}
         {activeStep === 0 && (
           <div className="space-y-3 animate-fadeIn">
@@ -182,7 +182,7 @@ export function NexusMessageToOutcome() {
                 <span className="text-xs font-semibold text-purple-900">Google Review Response (Draft)</span>
                 <span className="px-2 py-0.5 rounded-full text-[10px] bg-purple-100 text-purple-800 font-medium">Needs Approval</span>
               </div>
-              <p className="text-xs text-black/75 italic bg-[#FAF9F5] p-2.5 rounded-lg border border-black/4">
+              <p className="text-xs text-black/75 italic bg-nx-alt p-2.5 rounded-lg border border-black/4">
                 &ldquo;Thank you Marcus! We’re thrilled you enjoyed the morning espresso. See you again soon! — Westside Team&rdquo;
               </p>
             </div>

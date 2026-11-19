@@ -46,7 +46,7 @@ export function DemoUsageTab({ creditPercentage }: DemoUsageTabProps) {
             </div>
           </div>
 
-          <div className="p-3 bg-[#FAF9F5] rounded-xl border border-black/6 text-right shrink-0">
+          <div className="p-3 bg-nx-alt rounded-xl border border-black/6 text-right shrink-0">
             <div className="text-[10px] font-mono uppercase text-black/45">Cycle Reset</div>
             <div className="text-xs font-semibold text-black flex items-center justify-end gap-1.5 mt-0.5">
               <Calendar className="w-3.5 h-3.5 text-black/50" />

@@ -8,7 +8,7 @@ import { StatusPill } from "@/components/shared-ui"
 import { AppLogo } from "@/components/nexus-icons/app-logo"
 
 export const FOCUS_RING =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111]"
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nx-ink"
 
 export function ConnectionCard({
   item,
@@ -29,16 +29,16 @@ export function ConnectionCard({
     <article
       className={`group relative flex flex-col gap-4 p-5 rounded-2xl border bg-white transition-[border-color,box-shadow] duration-200 ${
         inStack
-          ? "border-[#111] shadow-[0_2px_10px_rgba(0,0,0,0.06)]"
+          ? "border-nx-ink shadow-[0_2px_10px_rgba(0,0,0,0.06)]"
           : "border-black/8 hover:border-black/25 hover:shadow-[0_2px_10px_rgba(0,0,0,0.04)]"
       }`}
     >
       <div className="flex items-start gap-3">
-        <div className="w-10 h-10 rounded-xl bg-[#FAF9F5] border border-black/6 flex items-center justify-center shrink-0 overflow-hidden p-2">
+        <div className="w-10 h-10 rounded-xl bg-nx-alt border border-black/6 flex items-center justify-center shrink-0 overflow-hidden p-2">
           <AppLogo id={item.id} name={item.name} iconType={item.iconType} className="w-5 h-5" />
         </div>
         <div className="min-w-0">
-          <h3 className="text-sm font-semibold text-[#111] leading-snug">
+          <h3 className="text-sm font-semibold text-nx-ink leading-snug">
             {/* Stretched button: the whole card opens details, the stack toggle sits above it. */}
             <button
               type="button"
@@ -73,8 +73,8 @@ export function ConnectionCard({
           aria-label={inStack ? `Remove ${item.name} from your stack` : `Add ${item.name} to your stack`}
           className={`relative z-10 inline-flex items-center gap-1.5 min-h-9 px-3 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${FOCUS_RING} ${
             inStack
-              ? "bg-[#111] text-white border-[#111] hover:bg-[#333]"
-              : "bg-white text-[#111] border-black/15 hover:border-black/40"
+              ? "bg-nx-accent text-nx-accent-text border-nx-accent hover:bg-nx-accent-hover"
+              : "bg-white text-nx-ink border-black/15 hover:border-black/40"
           }`}
         >
           {inStack ? (

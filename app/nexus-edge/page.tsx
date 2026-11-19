@@ -13,7 +13,7 @@ import { NexusEdgeEmblem } from "@/components/nexus-visuals/nexus-package-emblem
 
 export default function NexusEdgePage() {
   return (
-    <div className="bg-[#F5F4F0] text-[#111] min-h-screen font-sans antialiased selection:bg-black selection:text-white">
+    <div className="bg-nx-alt text-nx-ink min-h-screen font-sans antialiased selection:bg-black selection:text-white">
       <MobileNav />
 
       {/* ── 1. HERO ─────────────────────────────────────────────────────────── */}
@@ -28,7 +28,7 @@ export default function NexusEdgePage() {
               DEDICATED CAPACITY
             </span>
           </div>
-          <RevealText className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight text-[#111] leading-[1.08]">
+          <RevealText className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight text-nx-ink leading-[1.08]">
             {"More room for the work your business depends on."}
           </RevealText>
           <p className="text-sm sm:text-base text-black/65 max-w-2xl mx-auto leading-relaxed font-light">
@@ -37,7 +37,7 @@ export default function NexusEdgePage() {
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
               href="#contact"
-              className="px-6 py-3.5 bg-[#111] text-white text-xs font-medium rounded-xl hover:bg-[#333] transition-colors tracking-widest uppercase shadow-sm"
+              className="px-6 py-3.5 bg-nx-accent text-nx-accent-text text-xs font-medium rounded-xl hover:bg-nx-accent-hover transition-colors tracking-widest uppercase shadow-sm"
             >
               Talk to Us About Edge
             </a>
@@ -52,12 +52,12 @@ export default function NexusEdgePage() {
       </section>
 
       {/* ── 2. THE CHALLENGE (Why Edge?) ─────────────────────────────────────── */}
-      <section className="py-24 px-6 md:px-12 lg:px-20 bg-[#FAF9F5] border-b border-black/6">
+      <section className="py-24 px-6 md:px-12 lg:px-20 bg-nx-alt border-b border-black/6">
         <div className="max-w-5xl mx-auto space-y-12">
           <div className="max-w-3xl space-y-3">
             <PixelIcon type="platform" size={40} />
             <div className="pt-2"><Tag>WHEN TO STEP UP</Tag></div>
-            <h2 className="text-3xl sm:text-4xl font-light text-[#111] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-light text-nx-ink tracking-tight">
               When daily operations depend on consistent workflows, you need dedicated capacity.
             </h2>
             <p className="text-xs sm:text-sm text-black/65 leading-relaxed font-light">
@@ -94,7 +94,7 @@ export default function NexusEdgePage() {
             ].map((p, i) => (
               <div key={i} className="p-6 rounded-2xl bg-white border border-black/6 shadow-xs space-y-2">
                 <div className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
-                <h3 className="text-sm font-medium text-[#111]">{p.title}</h3>
+                <h3 className="text-sm font-medium text-nx-ink">{p.title}</h3>
                 <p className="text-xs text-black/60 leading-relaxed">{p.desc}</p>
               </div>
             ))}
@@ -108,7 +108,7 @@ export default function NexusEdgePage() {
           <div className="max-w-3xl space-y-3">
             <PixelIcon type="platform" size={40} />
             <div className="mt-4"><Tag>MANAGED BY WESTSIDE UNION</Tag></div>
-            <h2 className="text-3xl sm:text-4xl font-light text-[#111] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-light text-nx-ink tracking-tight">
               Dedicated capacity and tailored workflows — hosted and managed for you.
             </h2>
             <p className="text-xs sm:text-sm text-black/65 leading-relaxed font-light">
@@ -157,7 +157,7 @@ export default function NexusEdgePage() {
                       {b.tag}
                     </span>
                   </div>
-                  <h3 className="text-base font-medium text-[#111] mb-2">{b.title}</h3>
+                  <h3 className="text-base font-medium text-nx-ink mb-2">{b.title}</h3>
                   <p className="text-xs text-black/60 leading-relaxed">{b.desc}</p>
                 </div>
               </BentoCard>
@@ -167,26 +167,26 @@ export default function NexusEdgePage() {
       </section>
 
       {/* ── 4. WHAT IS INCLUDED & 5. COMMERCIAL SUMMARY ──────────────────────── */}
-      <section className="py-24 px-6 md:px-12 lg:px-20 bg-[#FAF9F5] border-b border-black/6">
+      <section className="py-24 px-6 md:px-12 lg:px-20 bg-nx-alt border-b border-black/6">
         <div className="max-w-5xl mx-auto space-y-8">
           <div className="rounded-3xl border border-black/8 bg-white p-8 sm:p-12 shadow-sm space-y-8">
             <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
               <div>
                 <Tag>PACKAGE SPECIFICATIONS</Tag>
-                <h2 className="text-3xl font-light text-[#111] mt-2">Nexus Edge Package Inclusions</h2>
+                <h2 className="text-3xl font-light text-nx-ink mt-2">Nexus Edge Package Inclusions</h2>
                 <p className="text-xs sm:text-sm text-black/60 mt-1">Dedicated capacity and deeper workflow support for growing teams.</p>
               </div>
               <div className="text-left md:text-right">
-                <div className="text-3xl font-light text-[#111]">From CAD $499<span className="text-sm text-black/40">/mo</span></div>
+                <div className="text-3xl font-light text-nx-ink">From CAD $499<span className="text-sm text-black/40">/mo</span></div>
                 <div className="text-xs text-black/60 font-medium">One-time setup fee applies: CAD $1,499</div>
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-black/6">
               {PACKAGES.edge.fullFeatures.map((feat, i) => (
-                <div key={i} className="flex items-start gap-2.5 text-xs text-black/75 p-3 rounded-xl bg-[#FAF9F5]">
+                <div key={i} className="flex items-start gap-2.5 text-xs text-black/75 p-3 rounded-xl bg-nx-alt">
                   <div className="w-1.5 h-1.5 rounded-full bg-emerald-600 mt-1.5 shrink-0" />
-                  <span className={feat.highlight ? "font-medium text-[#111]" : ""}>{feat.text}</span>
+                  <span className={feat.highlight ? "font-medium text-nx-ink" : ""}>{feat.text}</span>
                 </div>
               ))}
             </div>
@@ -223,7 +223,7 @@ export default function NexusEdgePage() {
         <div className="max-w-5xl mx-auto space-y-12">
           <div className="max-w-3xl space-y-3">
             <Tag>HOW WE SET UP EDGE</Tag>
-            <h2 className="text-3xl sm:text-4xl font-light text-[#111] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-light text-nx-ink tracking-tight">
               From workflow review to daily operation.
             </h2>
           </div>
@@ -251,21 +251,21 @@ export default function NexusEdgePage() {
                 desc: "Westside Union monitors performance, applies updates, and supports your workflows as you grow.",
               },
             ].map((st) => (
-              <div key={st.step} className="p-5 rounded-2xl bg-[#FAF9F5] border border-black/5 space-y-2">
+              <div key={st.step} className="p-5 rounded-2xl bg-nx-alt border border-black/5 space-y-2">
                 <span className="font-mono text-xs text-black/40">{st.step}</span>
-                <h3 className="text-sm font-medium text-[#111]">{st.title}</h3>
+                <h3 className="text-sm font-medium text-nx-ink">{st.title}</h3>
                 <p className="text-xs text-black/55 leading-relaxed">{st.desc}</p>
               </div>
             ))}
           </div>
 
           {/* Upgrade Path Box */}
-          <div className="p-6 sm:p-8 rounded-2xl bg-[#FAF9F5] border border-emerald-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div className="p-6 sm:p-8 rounded-2xl bg-nx-alt border border-emerald-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div className="space-y-1">
               <span className="text-[10px] tracking-widest uppercase font-mono text-emerald-800 font-medium">
                 START WITH CLOUD · STEP UP TO EDGE ANYTIME
               </span>
-              <h3 className="text-lg font-medium text-[#111]">
+              <h3 className="text-lg font-medium text-nx-ink">
                 Already using Nexus Cloud?
               </h3>
               <p className="text-xs text-black/65 max-w-xl leading-relaxed">
@@ -274,7 +274,7 @@ export default function NexusEdgePage() {
             </div>
             <a
               href="#contact"
-              className="shrink-0 px-5 py-3 bg-[#111] text-white text-xs font-medium rounded-xl hover:bg-[#333] transition-colors uppercase tracking-wider"
+              className="shrink-0 px-5 py-3 bg-nx-accent text-nx-accent-text text-xs font-medium rounded-xl hover:bg-nx-accent-hover transition-colors uppercase tracking-wider"
             >
               Talk to Us
             </a>

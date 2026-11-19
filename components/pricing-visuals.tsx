@@ -51,7 +51,7 @@ const TIER_VISUAL_DATA = [
     accent: "text-purple-700",
     bgTint: "bg-purple-50/70",
     borderTint: "border-purple-200/70",
-    barColor: "bg-[#111]",
+    barColor: "bg-nx-accent",
     capacityPct: 100,
     nodes: ["Multi-Location Rollup", "Custom API & POS Sync", "Role-Based Governance", "Dedicated Account Team"],
     architectureLabel: "Custom Multi-Site Architecture · Managed by Westside Union",
@@ -64,7 +64,7 @@ export function PricingTierArchitectureVisual() {
   const active = TIER_VISUAL_DATA.find((t) => t.id === selectedId) || TIER_VISUAL_DATA[1]
 
   return (
-    <div className="rounded-2xl bg-[#FAF9F5] border border-black/7 p-5 sm:p-7 shadow-2xs space-y-6">
+    <div className="rounded-2xl bg-nx-alt border border-black/7 p-5 sm:p-7 shadow-2xs space-y-6">
       {/* Top selector pills */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-black/6 pb-4">
         <div>
@@ -86,7 +86,7 @@ export function PricingTierArchitectureVisual() {
                 onClick={() => setSelectedId(t.id)}
                 className={`px-3.5 py-1.5 rounded-lg text-xs transition-all cursor-pointer ${
                   isSelected
-                    ? "bg-[#111] text-white font-medium shadow-2xs"
+                    ? "bg-nx-accent text-nx-accent-text font-medium shadow-2xs"
                     : "text-black/60 hover:text-black"
                 }`}
               >
@@ -108,7 +108,7 @@ export function PricingTierArchitectureVisual() {
                 <span className={`text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full ${active.bgTint} ${active.accent} border ${active.borderTint}`}>
                   {active.badge}
                 </span>
-                <h3 className="text-lg font-medium text-[#111] mt-1">{active.name}</h3>
+                <h3 className="text-lg font-medium text-nx-ink mt-1">{active.name}</h3>
               </div>
             </div>
           </div>
@@ -116,7 +116,7 @@ export function PricingTierArchitectureVisual() {
           <div className="flex items-baseline justify-between pt-2 border-t border-black/5">
             <div>
               <div className="text-[10px] font-mono uppercase text-black/45">Subscription</div>
-              <div className="text-xl font-light text-[#111]">{active.price}</div>
+              <div className="text-xl font-light text-nx-ink">{active.price}</div>
             </div>
             <div className="text-right">
               <div className="text-[10px] font-mono uppercase text-black/45">Onboarding</div>
@@ -156,12 +156,12 @@ export function PricingTierArchitectureVisual() {
             {active.nodes.map((node, i) => (
               <div
                 key={node}
-                className="p-3 rounded-lg bg-[#FAF9F5] border border-black/6 flex items-center gap-2.5"
+                className="p-3 rounded-lg bg-nx-alt border border-black/6 flex items-center gap-2.5"
               >
                 <span className="w-6 h-6 rounded-md bg-white border border-black/8 flex items-center justify-center text-[10px] font-mono text-black/60 shrink-0">
                   0{i + 1}
                 </span>
-                <span className="text-xs font-medium text-[#111] leading-snug">{node}</span>
+                <span className="text-xs font-medium text-nx-ink leading-snug">{node}</span>
               </div>
             ))}
           </div>
@@ -185,7 +185,7 @@ function Meter({ level, dark = false }: { level: number; dark?: boolean }) {
         <span
           key={n}
           className={`h-2 w-5 sm:w-6 rounded-full ${
-            n <= level ? (dark ? "bg-[#111]" : "bg-emerald-600") : "bg-black/10"
+            n <= level ? (dark ? "bg-nx-accent" : "bg-emerald-600") : "bg-black/10"
           }`}
         />
       ))}
@@ -211,7 +211,7 @@ export function PlanComparisonVisual() {
         <span key="c" className="text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200/60">
           $0 (Included)
         </span>,
-        <span key="e" className="text-xs font-mono text-[#111]">CAD $1,499 one-time</span>,
+        <span key="e" className="text-xs font-mono text-nx-ink">CAD $1,499 one-time</span>,
         <span key="n" className="text-xs font-mono text-black/70">Custom scope</span>,
       ],
     },
@@ -248,7 +248,7 @@ export function PlanComparisonVisual() {
   return (
     <div className="overflow-x-auto rounded-2xl border border-black/7 bg-white shadow-2xs">
       <div className="min-w-[580px]">
-        <div className="grid grid-cols-4 border-b border-black/8 text-[11px] font-mono uppercase tracking-widest text-black/55 bg-[#FAF9F5]">
+        <div className="grid grid-cols-4 border-b border-black/8 text-[11px] font-mono uppercase tracking-widest text-black/55 bg-nx-alt">
           <div className="p-4">Capability</div>
           <div className="p-4">Nexus Cloud</div>
           <div className="p-4 bg-emerald-50/50 text-emerald-950 font-semibold">Nexus Edge</div>
@@ -259,7 +259,7 @@ export function PlanComparisonVisual() {
             key={r.label}
             className="grid grid-cols-4 items-center border-b border-black/5 last:border-b-0"
           >
-            <div className="p-4 text-xs font-medium text-[#111]">{r.label}</div>
+            <div className="p-4 text-xs font-medium text-nx-ink">{r.label}</div>
             {r.cells.map((c, i) => (
               <div key={i} className={`p-4 ${i === 1 ? "bg-emerald-50/25" : ""}`}>
                 {c}
@@ -349,7 +349,7 @@ export function OnboardingJourney() {
               </span>
             </div>
             <div>
-              <div className="text-sm font-medium text-[#111]">{s.t}</div>
+              <div className="text-sm font-medium text-nx-ink">{s.t}</div>
               <div className="text-xs text-black/55 mt-0.5">{s.sub}</div>
             </div>
           </div>
@@ -364,7 +364,7 @@ export function OnboardingJourney() {
           {after.map((a) => (
             <span
               key={a}
-              className="text-[11px] px-3 py-1 rounded-full bg-[#FAF9F5] border border-black/7 text-black/70"
+              className="text-[11px] px-3 py-1 rounded-full bg-nx-alt border border-black/7 text-black/70"
             >
               {a}
             </span>
@@ -405,14 +405,14 @@ export function UsageMeterVisual() {
       title: "Safety Pause ($0 Overage)",
       sub: "Pauses new AI work — zero surprise charges",
       badge: "Protected",
-      tone: "bg-black/5 text-[#111] border-black/15",
+      tone: "bg-black/5 text-nx-ink border-black/15",
     },
   ]
 
   return (
     <div className="space-y-6">
       {/* Visual Gauge Card */}
-      <div className="rounded-2xl bg-[#FAF9F5] border border-black/7 p-6 sm:p-7 space-y-6 shadow-2xs">
+      <div className="rounded-2xl bg-nx-alt border border-black/7 p-6 sm:p-7 space-y-6 shadow-2xs">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <span className="font-mono text-[10px] uppercase tracking-widest text-black/45 block">
@@ -435,13 +435,13 @@ export function UsageMeterVisual() {
               className="rounded-xl bg-white border border-black/7 p-4 flex flex-col justify-between gap-2 shadow-2xs"
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono text-sm font-semibold text-[#111]">{st.pct}</span>
+                <span className="font-mono text-sm font-semibold text-nx-ink">{st.pct}</span>
                 <span className={`text-[9px] font-mono uppercase px-2 py-0.5 rounded-full border ${st.tone}`}>
                   {st.badge}
                 </span>
               </div>
               <div>
-                <div className="text-xs font-medium text-[#111]">{st.title}</div>
+                <div className="text-xs font-medium text-nx-ink">{st.title}</div>
                 <div className="text-[11px] text-black/55 mt-0.5 leading-snug">{st.sub}</div>
               </div>
             </div>
@@ -454,13 +454,13 @@ export function UsageMeterVisual() {
         {AI_USAGE_RULES.usagePacks.map((p, i) => (
           <div
             key={p.priceCad}
-            className="rounded-2xl bg-[#FAF9F5] border border-black/7 p-5 flex items-end justify-between shadow-2xs"
+            className="rounded-2xl bg-nx-alt border border-black/7 p-5 flex items-end justify-between shadow-2xs"
           >
             <div>
               <div className="text-[10px] font-mono uppercase tracking-widest text-black/45">
                 Optional Top-Up · {["Starter", "Growth", "Expansion"][i]}
               </div>
-              <div className="text-2xl font-light text-[#111] mt-1">{p.priceDisplay}</div>
+              <div className="text-2xl font-light text-nx-ink mt-1">{p.priceDisplay}</div>
               <div className="text-[11px] text-black/55 mt-1">{p.desc}</div>
             </div>
             <div className="flex items-end gap-1 shrink-0" aria-hidden="true">
@@ -476,8 +476,8 @@ export function UsageMeterVisual() {
         ))}
       </div>
 
-      <details className="rounded-2xl bg-[#FAF9F5] border border-black/7 px-5 py-3.5 group">
-        <summary className="cursor-pointer text-xs font-medium text-[#111] list-none flex items-center justify-between">
+      <details className="rounded-2xl bg-nx-alt border border-black/7 px-5 py-3.5 group">
+        <summary className="cursor-pointer text-xs font-medium text-nx-ink list-none flex items-center justify-between">
           <span>{AI_USAGE_RULES.customerOwnedProviderInfo.title}</span>
           <span className="text-black/40 group-open:rotate-45 transition-transform text-base">+</span>
         </summary>
@@ -525,13 +525,13 @@ export function UpgradePathVisual() {
             key={s.name}
             className={`rounded-xl border p-5 flex flex-col justify-between gap-4 ${
               s.featured
-                ? "bg-[#111] text-white border-[#111]"
-                : "bg-[#FAF9F5] text-[#111] border-black/6"
+                ? "bg-nx-accent-soft text-nx-ink border-nx-accent/35 shadow-xs"
+                : "bg-nx-alt text-nx-ink border-black/6"
             }`}
           >
             <div className="flex items-center justify-between">
               <div>
-                <div className={`font-pixel text-[11px] tracking-widest ${s.featured ? "text-emerald-300" : "text-black/50"}`}>
+                <div className={`font-pixel text-[11px] tracking-widest ${s.featured ? "text-nx-accent font-semibold" : "text-black/50"}`}>
                   {s.name.toUpperCase()}
                 </div>
                 <div className="mt-1 text-xl font-light">{s.price}</div>
@@ -539,7 +539,7 @@ export function UpgradePathVisual() {
               {s.emblem}
             </div>
 
-            <p className={`text-xs leading-relaxed ${s.featured ? "text-white/75" : "text-black/60"}`}>
+            <p className={`text-xs leading-relaxed ${s.featured ? "text-black/75" : "text-black/60"}`}>
               {s.sub}
             </p>
           </div>
@@ -552,7 +552,7 @@ export function UpgradePathVisual() {
         </span>
         <Link
           href="/nexus-edge"
-          className="text-xs font-medium underline underline-offset-2 text-[#111] hover:opacity-75"
+          className="text-xs font-medium underline underline-offset-2 text-nx-ink hover:opacity-75"
         >
           Explore Nexus Edge →
         </Link>
@@ -576,7 +576,7 @@ const ADDON_VISUAL_CARDS = [
     startingPrice: "From CAD $19/mo",
     setupNote: "per extra channel",
     img: "/images/addon-channels.jpg",
-    tags: ["WhatsApp & SMS", "Email & Web Chat", "Inbound Voice"],
+    tags: ["WhatsApp & SMS", "Email & Web Chat", "Voice Calls (In & Out)"],
   },
   {
     category: "Business Expansion",
@@ -600,7 +600,7 @@ export function AddOnsVisual() {
       {ADDON_VISUAL_CARDS.map((card) => (
         <div
           key={card.category}
-          className="group rounded-2xl bg-[#FAF9F5] border border-black/7 overflow-hidden flex flex-col justify-between shadow-2xs hover:border-black/15 transition-all"
+          className="group rounded-2xl bg-nx-alt border border-black/7 overflow-hidden flex flex-col justify-between shadow-2xs hover:border-black/15 transition-all"
         >
           {/* Editorial Image Header */}
           <div className="relative h-44 overflow-hidden bg-black/5">
@@ -616,7 +616,7 @@ export function AddOnsVisual() {
                   "linear-gradient(to top, rgba(17,17,17,0.55) 0%, transparent 55%)",
               }}
             />
-            <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider bg-white/90 backdrop-blur-xs text-[#111] border border-black/10 shadow-2xs">
+            <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider bg-white/90 backdrop-blur-xs text-nx-ink border border-black/10 shadow-2xs">
               {card.startingPrice}
             </span>
             <span className="absolute bottom-2.5 left-3.5 text-[10px] font-mono uppercase tracking-widest text-white/90">
@@ -626,7 +626,7 @@ export function AddOnsVisual() {
 
           {/* Minimal Scannable Body */}
           <div className="p-5 space-y-3">
-            <h3 className="text-base font-medium text-[#111]">{card.category}</h3>
+            <h3 className="text-base font-medium text-nx-ink">{card.category}</h3>
             <div className="flex flex-wrap gap-1.5">
               {card.tags.map((t) => (
                 <span

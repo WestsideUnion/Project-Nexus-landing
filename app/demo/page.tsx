@@ -165,7 +165,7 @@ export default function DemoPage() {
   }
 
   return (
-    <div className="bg-[#FAF9F5] min-h-screen text-[#111] font-sans antialiased selection:bg-black selection:text-white flex flex-col">
+    <div className="bg-nx-alt min-h-screen text-nx-ink font-sans antialiased selection:bg-black selection:text-white flex flex-col">
       {/* ── Top Bar ────────────────────────────────────────────────────────── */}
       <DemoTopbar
         onReset={handleResetDemo}

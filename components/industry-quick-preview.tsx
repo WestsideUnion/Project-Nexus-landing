@@ -31,7 +31,7 @@ export function IndustriesGridWithPreview() {
                     "linear-gradient(to bottom, transparent 40%, rgba(255,255,255,0.7) 80%, rgb(255,255,255) 100%)",
                 }}
               />
-              <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider bg-white/90 backdrop-blur-xs text-[#111] border border-black/10 opacity-90 group-hover/img:opacity-100 transition-opacity shadow-2xs">
+              <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider bg-white/90 backdrop-blur-xs text-nx-ink border border-black/10 opacity-90 group-hover/img:opacity-100 transition-opacity shadow-2xs">
                 Quick Preview
               </span>
             </button>
@@ -39,7 +39,7 @@ export function IndustriesGridWithPreview() {
             <div className="relative z-10 p-6 pt-3 flex flex-col flex-1 justify-between">
               <div>
                 <Link href={`/industries/${item.slug}`} className="hover:underline underline-offset-4">
-                  <h2 className="text-lg font-medium text-[#111] mb-2">{item.name}</h2>
+                  <h2 className="text-lg font-medium text-nx-ink mb-2">{item.name}</h2>
                 </Link>
                 <p className="text-xs sm:text-sm font-normal text-black/85 leading-relaxed mb-3">
                   {item.cardHeadline}
@@ -53,7 +53,7 @@ export function IndustriesGridWithPreview() {
                 <button
                   type="button"
                   onClick={() => setPreviewIndustry(item)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] tracking-wider font-sans text-white bg-[#111] hover:bg-black/80 transition-colors uppercase font-medium cursor-pointer shrink-0"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] tracking-wider font-sans text-nx-accent-text bg-nx-accent hover:bg-nx-accent-hover transition-colors uppercase font-medium cursor-pointer shrink-0"
                 >
                   Quick Preview →
                 </button>
@@ -111,7 +111,7 @@ export function IndustryQuickPreviewModal({
       onClick={onClose}
     >
       <div
-        className="relative w-full sm:max-w-3xl max-h-[90dvh] overflow-y-auto rounded-t-3xl sm:rounded-2xl bg-[#F5F4F0] shadow-2xl border border-black/10"
+        className="relative w-full sm:max-w-3xl max-h-[90dvh] overflow-y-auto rounded-t-3xl sm:rounded-2xl bg-nx-alt shadow-2xl border border-black/10"
         style={{
           animation: "fade-up 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards",
         }}
@@ -131,14 +131,14 @@ export function IndustryQuickPreviewModal({
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(to top, rgba(245,244,240,1) 0%, rgba(245,244,240,0.35) 60%, transparent 100%)",
+                "linear-gradient(to top, rgba(245,245,247,1) 0%, rgba(245,245,247,0.35) 60%, transparent 100%)",
             }}
           />
           <div className="absolute bottom-4 left-6 right-14">
             <Tag>QUICK PREVIEW · USE CASES</Tag>
             <h2
               id="modal-industry-title"
-              className="mt-2 text-2xl sm:text-3xl font-light tracking-tight text-[#111]"
+              className="mt-2 text-2xl sm:text-3xl font-light tracking-tight text-nx-ink"
             >
               {industry.name}
             </h2>
@@ -185,12 +185,12 @@ export function IndustryQuickPreviewModal({
                     <span className="text-[10px] tracking-widest text-black/45 uppercase font-mono font-semibold">
                       {c.timeLabel || `Case 0${i + 1}`}
                     </span>
-                    <span className="text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FAF9F5] border border-black/6 text-black/55">
+                    <span className="text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-nx-alt border border-black/6 text-black/55">
                       Example Workflow
                     </span>
                   </div>
 
-                  <h3 className="text-base font-medium text-[#111]">{c.title}</h3>
+                  <h3 className="text-base font-medium text-nx-ink">{c.title}</h3>
                   <p className="text-xs text-black/65 leading-relaxed">{c.problem}</p>
 
                   <div className="pt-1 flex gap-2 items-start">
@@ -224,11 +224,11 @@ export function IndustryQuickPreviewModal({
 
           {/* Illustrative Exchange Preview */}
           <div className="rounded-xl bg-white border border-black/7 p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 shadow-2xs">
-            <div className="p-3 rounded-lg bg-[#FAF9F5] border border-black/5">
+            <div className="p-3 rounded-lg bg-nx-alt border border-black/5">
               <span className="text-[9px] font-mono uppercase tracking-widest text-black/45 block mb-1">
                 Owner Question (Illustrative)
               </span>
-              <p className="text-xs font-medium text-[#111]">
+              <p className="text-xs font-medium text-nx-ink">
                 &ldquo;{industry.illustrativeExchange.owner}&rdquo;
               </p>
             </div>
@@ -248,7 +248,7 @@ export function IndustryQuickPreviewModal({
           <Link
             href={`/industries/${industry.slug}`}
             onClick={onClose}
-            className="flex-1 py-3.5 bg-[#111] text-white text-[11px] font-medium rounded-xl hover:bg-[#333] transition-colors tracking-widest text-center uppercase shadow-xs cursor-pointer"
+            className="flex-1 py-3.5 bg-nx-accent text-nx-accent-text text-[11px] font-medium rounded-xl hover:bg-nx-accent-hover transition-colors tracking-widest text-center uppercase shadow-xs cursor-pointer"
           >
             Open Full {industry.shortName} Page →
           </Link>

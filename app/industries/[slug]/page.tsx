@@ -53,7 +53,7 @@ export default async function IndustryDetailPage({
   const relatedIndustries = INDUSTRIES_DATA.filter((i) => i.slug !== industry.slug).slice(0, 4)
 
   return (
-    <div className="bg-[#F5F4F0] text-[#111] min-h-screen font-sans antialiased selection:bg-black selection:text-white">
+    <div className="bg-nx-alt text-nx-ink min-h-screen font-sans antialiased selection:bg-black selection:text-white">
       <MobileNav />
 
       {/* ── 1. INDUSTRY HERO ────────────────────────────────────────────────── */}
@@ -78,7 +78,7 @@ export default async function IndustryDetailPage({
               </div>
 
               <h1
-                className="text-3xl sm:text-4xl md:text-5xl font-light tracking-tight text-[#111] leading-[1.1]"
+                className="text-3xl sm:text-4xl md:text-5xl font-light tracking-tight text-nx-ink leading-[1.1]"
                 style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}
               >
                 {industry.heroH1}
@@ -91,7 +91,7 @@ export default async function IndustryDetailPage({
               <div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center gap-4">
                 <a
                   href="#contact"
-                  className="px-6 py-3.5 bg-[#111] text-white text-xs font-medium rounded-xl hover:bg-[#333] transition-colors tracking-widest uppercase shadow-sm"
+                  className="px-6 py-3.5 bg-nx-accent text-nx-accent-text text-xs font-medium rounded-xl hover:bg-nx-accent-hover transition-colors tracking-widest uppercase shadow-sm"
                 >
                   {industry.ctaLabel}
                 </a>
@@ -131,13 +131,13 @@ export default async function IndustryDetailPage({
       </section>
 
       {/* ── 2. THREE REAL-WORLD CASES (PROBLEM → HELP → BENEFIT) ────────────── */}
-      <section id="cases" className="py-24 px-6 md:px-12 lg:px-20 bg-[#FAF9F5] border-b border-black/6">
+      <section id="cases" className="py-24 px-6 md:px-12 lg:px-20 bg-nx-alt border-b border-black/6">
         <div className="max-w-6xl mx-auto space-y-12">
           <div className="max-w-3xl space-y-3">
             <PixelIcon type="workflow" size={40} />
             <div className="pt-2"><Tag>REAL-WORLD WORKFLOWS</Tag></div>
             <h2
-              className="text-3xl sm:text-4xl font-light text-[#111] tracking-tight leading-[1.1]"
+              className="text-3xl sm:text-4xl font-light text-nx-ink tracking-tight leading-[1.1]"
               style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}
             >
               How Nexus can help in {industry.shortName.toLowerCase()}.
@@ -171,17 +171,17 @@ export default async function IndustryDetailPage({
                       </span>
                     </div>
 
-                    <h3 className="text-xl sm:text-2xl font-light text-[#111]">{c.title}</h3>
+                    <h3 className="text-xl sm:text-2xl font-light text-nx-ink">{c.title}</h3>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
-                      <div className="p-4 rounded-xl bg-[#FAF9F5] border border-black/5 space-y-1.5">
+                      <div className="p-4 rounded-xl bg-nx-alt border border-black/5 space-y-1.5">
                         <span className="text-[10px] font-mono uppercase tracking-wider text-amber-800 font-semibold block">
                           The Challenge
                         </span>
                         <p className="text-xs text-black/75 leading-relaxed">{c.problem}</p>
                       </div>
 
-                      <div className="p-4 rounded-xl bg-[#FAF9F5] border border-black/5 space-y-1.5">
+                      <div className="p-4 rounded-xl bg-nx-alt border border-black/5 space-y-1.5">
                         <span className="text-[10px] font-mono uppercase tracking-wider text-blue-800 font-semibold block">
                           How Nexus Helps
                         </span>
@@ -225,7 +225,7 @@ export default async function IndustryDetailPage({
       <section className="py-24 px-6 md:px-12 lg:px-20 bg-white border-b border-black/6">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Left: Illustrative Exchange */}
-          <div className="lg:col-span-6 p-7 sm:p-9 rounded-2xl bg-[#FAF9F5] border border-black/7 flex flex-col justify-between space-y-6">
+          <div className="lg:col-span-6 p-7 sm:p-9 rounded-2xl bg-nx-alt border border-black/7 flex flex-col justify-between space-y-6">
             <div className="space-y-4">
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <Tag>EXAMPLE INTERACTION</Tag>
@@ -234,7 +234,7 @@ export default async function IndustryDetailPage({
                 </span>
               </div>
 
-              <h3 className="text-2xl font-light text-[#111]">
+              <h3 className="text-2xl font-light text-nx-ink">
                 Talk to Nexus like a capable assistant.
               </h3>
 
@@ -265,10 +265,10 @@ export default async function IndustryDetailPage({
           </div>
 
           {/* Right: Works With Your Existing Systems */}
-          <div className="lg:col-span-6 p-7 sm:p-9 rounded-2xl bg-[#FAF9F5] border border-black/7 flex flex-col justify-between space-y-6">
+          <div className="lg:col-span-6 p-7 sm:p-9 rounded-2xl bg-nx-alt border border-black/7 flex flex-col justify-between space-y-6">
             <div className="space-y-4">
               <Tag>HOW IT STARTS</Tag>
-              <h3 className="text-2xl font-light text-[#111]">
+              <h3 className="text-2xl font-light text-nx-ink">
                 Works with your existing systems.
               </h3>
               <p className="text-xs sm:text-sm text-black/70 leading-relaxed">
@@ -305,12 +305,12 @@ export default async function IndustryDetailPage({
       </section>
 
       {/* ── 4. RELATED INDUSTRIES ────────────────────────────────────────────── */}
-      <section className="py-20 px-6 md:px-12 lg:px-20 bg-[#FAF9F5] border-b border-black/6">
+      <section className="py-20 px-6 md:px-12 lg:px-20 bg-nx-alt border-b border-black/6">
         <div className="max-w-6xl mx-auto space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <Tag>EXPLORE MORE</Tag>
-              <h2 className="text-2xl sm:text-3xl font-light text-[#111] mt-2">
+              <h2 className="text-2xl sm:text-3xl font-light text-nx-ink mt-2">
                 Other businesses Nexus supports
               </h2>
             </div>
@@ -326,7 +326,7 @@ export default async function IndustryDetailPage({
             {relatedIndustries.map((rel) => (
               <BentoCard key={rel.slug} className="p-5 flex flex-col justify-between">
                 <div>
-                  <h3 className="text-sm font-medium text-[#111] mb-1.5">{rel.name}</h3>
+                  <h3 className="text-sm font-medium text-nx-ink mb-1.5">{rel.name}</h3>
                   <p className="text-xs text-black/60 leading-relaxed mb-4 line-clamp-3">
                     {rel.cardHeadline}
                   </p>

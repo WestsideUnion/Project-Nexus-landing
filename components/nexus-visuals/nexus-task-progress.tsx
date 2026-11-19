@@ -107,12 +107,12 @@ export function NexusTaskProgress() {
   return (
     <div className="rounded-2xl border border-black/10 bg-white overflow-hidden">
       {/* Compact Header + Scenario Pills */}
-      <div className="px-6 py-4 bg-[#FAF9F5] border-b border-black/8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="px-6 py-4 bg-nx-alt border-b border-black/8 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <span className="font-mono text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white border border-black/10 text-black/70">
+          <span className="font-mono text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white border border-black/10 text-black/70 shrink-0">
             Live Example
           </span>
-          <h3 className="text-sm sm:text-base font-medium text-[#111]">
+          <h3 className="text-sm sm:text-base font-medium text-nx-ink">
             How a single task moves from start to finish
           </h3>
         </div>
@@ -130,10 +130,10 @@ export function NexusTaskProgress() {
                 type="button"
                 onClick={() => setActiveId(scenario.id)}
                 aria-pressed={isSelected}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111] ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nx-ink ${
                   isSelected
-                    ? "bg-[#111] text-white"
-                    : "text-black/70 hover:text-black hover:bg-[#FAF9F5]"
+                    ? "bg-nx-accent text-nx-accent-text"
+                    : "text-black/70 hover:text-black hover:bg-nx-alt"
                 }`}
               >
                 {scenario.label}
@@ -164,7 +164,7 @@ export function NexusTaskProgress() {
 
               <div className="flex items-center justify-between gap-3">
                 <div className="space-y-0.5 min-w-0">
-                  <p className="text-base font-medium text-[#111] tracking-tight truncate">
+                  <p className="text-base font-medium text-nx-ink tracking-tight truncate">
                     {item.title}
                   </p>
                   <p className="text-xs sm:text-sm text-black/65">

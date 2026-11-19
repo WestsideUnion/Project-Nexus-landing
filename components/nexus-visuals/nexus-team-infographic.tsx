@@ -54,7 +54,7 @@ const SPECIALIST_VISUALS: Record<string, SpecialistVisual> = {
     ownerPrompt: "Did any customer inquiries come in after closing last night?",
     nexusReply: "4 routine questions were answered with approved hours and booking links; 1 group request is held for your review.",
     artifactTitle: "After-Hours Inquiry Triage",
-    artifactSubtitle: "WhatsApp, Instagram DM & Website Chat",
+    artifactSubtitle: "Voice Calls, WhatsApp, Instagram DM & Web Chat",
     artifactBadge: "24/7 Coverage",
     approvalNote: "Custom quotes and non-standard requests always pause for owner approval.",
     artifactMetrics: [
@@ -187,7 +187,7 @@ const SPECIALIST_VISUALS: Record<string, SpecialistVisual> = {
 const TONE_BADGE: Record<"emerald" | "amber" | "ink", string> = {
   emerald: "bg-emerald-50 text-emerald-800 border-emerald-200/80",
   amber: "bg-amber-50 text-amber-800 border-amber-200/80",
-  ink: "bg-[#F5F4F0] text-black/75 border-black/10",
+  ink: "bg-nx-alt text-black/75 border-black/10",
 }
 
 export function NexusTeamInfographic() {
@@ -214,31 +214,31 @@ export function NexusTeamInfographic() {
 
   return (
     <div
-      className="rounded-3xl border border-black/8 bg-[#FAF9F5] overflow-hidden shadow-[0_12px_40px_rgba(0,0,0,0.04)]"
+      className="rounded-3xl border border-black/8 bg-nx-alt overflow-hidden shadow-[0_12px_40px_rgba(0,0,0,0.04)]"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onFocusCapture={() => setIsPaused(true)}
       onBlurCapture={() => setIsPaused(false)}
     >
-      {/* ── TOP ARCHITECTURAL ROUTING BAR (SINGLE-LINE ON DESKTOP) ────────── */}
-      <div className="px-5 py-3.5 sm:px-7 bg-white border-b border-black/7 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 lg:gap-4">
-        <div className="flex flex-wrap lg:flex-nowrap items-center gap-2 min-w-0">
+      {/* ── TOP ARCHITECTURAL ROUTING BAR ────────────────────────────────────── */}
+      <div className="px-5 py-3.5 sm:px-7 bg-white border-b border-black/7 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2">
           {/* Step 1: Owner */}
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#FAF9F5] border border-black/8 whitespace-nowrap shrink-0">
-            <span className="w-5 h-5 rounded-full bg-[#111] text-white text-[11px] font-medium flex items-center justify-center shrink-0">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-nx-alt border border-black/8 whitespace-nowrap shrink-0">
+            <span className="w-5 h-5 rounded-full bg-nx-accent text-nx-accent-text text-[11px] font-medium flex items-center justify-center shrink-0">
               1
             </span>
-            <span className="text-xs font-medium text-[#111]">You message Nexus</span>
-            <span className="text-[11px] text-black/60 hidden sm:inline">· WhatsApp, SMS, Email</span>
+            <span className="text-xs font-medium text-nx-ink">You message Nexus</span>
+            <span className="text-[11px] text-black/60 hidden sm:inline">· WhatsApp, SMS, Voice, Email</span>
           </div>
 
           <ArrowRight className="w-3.5 h-3.5 text-black/40 shrink-0" aria-hidden="true" />
 
           {/* Step 2: Nexus Core */}
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#111] text-white whitespace-nowrap shrink-0">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-nx-accent-soft border border-blue-200/80 text-nx-ink whitespace-nowrap shrink-0">
             <Image src="/nexus-logo.png" alt="" width={16} height={16} className="object-contain shrink-0" />
             <span className="font-pixel text-[11px] tracking-widest">NEXUS CORE</span>
-            <span className="text-[11px] text-white/75 hidden md:inline">· Coordinates specialists</span>
+            <span className="text-[11px] text-black/60 hidden xl:inline">· Coordinates specialists</span>
           </div>
 
           <ArrowRight className="w-3.5 h-3.5 text-black/40 shrink-0" aria-hidden="true" />
@@ -251,8 +251,8 @@ export function NexusTeamInfographic() {
         </div>
 
         <div className="flex items-center justify-between lg:justify-end gap-2.5 text-xs text-black/65 whitespace-nowrap shrink-0">
-          <span className="truncate">Select a specialist role to preview its workflow</span>
-          <span className="font-mono text-[11px] px-2.5 py-1 rounded-full bg-[#FAF9F5] border border-black/8 text-[#111] whitespace-nowrap shrink-0 tabular-nums">
+          <span className="hidden sm:inline">Select a role to preview</span>
+          <span className="font-mono text-[11px] px-2.5 py-1 rounded-full bg-nx-alt border border-black/8 text-nx-ink whitespace-nowrap shrink-0 tabular-nums">
             {activeVisual.index} / 07
           </span>
         </div>
@@ -261,7 +261,7 @@ export function NexusTeamInfographic() {
       {/* ── MAIN SPLIT CONSOLE: LEFT SPECIALIST RAIL (5 COLS) + RIGHT LIVE STAGE (7 COLS) ─ */}
       <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-black/7">
         {/* LEFT (5 COLS): Architectural Specialist Switcher */}
-        <div className="lg:col-span-5 p-5 sm:p-7 flex flex-col justify-between bg-[#FAF9F5]">
+        <div className="lg:col-span-5 p-5 sm:p-7 flex flex-col justify-between bg-nx-alt">
           <div className="space-y-1.5" role="tablist" aria-label="Nexus specialist workflows">
             {AI_TEAM_ROLES.map((role) => {
               const vis = SPECIALIST_VISUALS[role.id] || SPECIALIST_VISUALS["executive-support"]
@@ -276,10 +276,10 @@ export function NexusTeamInfographic() {
                   aria-controls={`specialist-panel-${role.id}`}
                   id={`specialist-tab-${role.id}`}
                   onClick={() => setActiveId(role.id)}
-                  className={`w-full text-left rounded-2xl px-4 py-3.5 transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111] ${
+                  className={`w-full text-left rounded-2xl px-4 py-3.5 transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nx-accent ${
                     isSelected
-                      ? "bg-[#111] text-white shadow-[0_6px_20px_rgba(17,17,17,0.14)]"
-                      : "bg-transparent hover:bg-white/80 text-[#111]"
+                      ? "bg-white text-nx-ink shadow-[0_6px_20px_rgba(0,113,227,0.10)] border border-nx-accent/35"
+                      : "bg-transparent border border-transparent hover:bg-white/80 text-nx-ink"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-3">
@@ -287,7 +287,7 @@ export function NexusTeamInfographic() {
                       <span
                         className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
                           isSelected
-                            ? "bg-white/12 text-emerald-300"
+                            ? "bg-nx-accent text-nx-accent-text"
                             : "bg-white border border-black/8 text-black/75"
                         }`}
                       >
@@ -297,7 +297,7 @@ export function NexusTeamInfographic() {
                         <div className="flex items-center gap-2">
                           <span
                             className={`font-mono text-[11px] ${
-                              isSelected ? "text-white/65" : "text-black/55"
+                              isSelected ? "text-nx-accent font-semibold" : "text-black/55"
                             }`}
                           >
                             {vis.index}
@@ -310,7 +310,7 @@ export function NexusTeamInfographic() {
                     <span
                       className={`shrink-0 text-[11px] px-2.5 py-0.5 rounded-full border ${
                         isSelected
-                          ? "bg-white/10 text-white/90 border-white/15"
+                          ? "bg-nx-accent-soft text-nx-accent border-blue-200/80 font-medium"
                           : "bg-white text-black/65 border-black/8"
                       }`}
                     >
@@ -319,7 +319,7 @@ export function NexusTeamInfographic() {
                   </div>
 
                   {isSelected && (
-                    <p className="mt-2.5 pl-11 text-xs text-white/80 leading-relaxed">
+                    <p className="mt-2.5 pl-11 text-xs text-black/65 leading-relaxed">
                       {role.summary}
                     </p>
                   )}
@@ -331,7 +331,7 @@ export function NexusTeamInfographic() {
           {/* Bottom Custom Workflow Footnote */}
           <div className="mt-6 pt-5 border-t border-black/8 flex items-center justify-between gap-4 px-2">
             <div className="space-y-0.5">
-              <p className="text-xs font-medium text-[#111]">
+              <p className="text-xs font-medium text-nx-ink">
                 Tailored to your business &amp; permissions
               </p>
               <p className="text-xs text-black/65">
@@ -340,7 +340,7 @@ export function NexusTeamInfographic() {
             </div>
             <a
               href="#contact"
-              className="shrink-0 inline-flex items-center gap-1.5 min-h-10 px-3.5 py-2 rounded-xl bg-white border border-black/15 text-xs font-medium text-[#111] hover:border-black/40 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111]"
+              className="shrink-0 inline-flex items-center gap-1.5 min-h-10 px-3.5 py-2 rounded-xl bg-white border border-black/15 text-xs font-medium text-nx-ink hover:border-black/40 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nx-ink"
             >
               Configure yours
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -369,10 +369,10 @@ export function NexusTeamInfographic() {
 
             {/* Owner Bubble */}
             <div className="flex justify-end">
-              <div className="max-w-md rounded-2xl rounded-br-sm bg-[#111] text-white px-4 py-3 shadow-xs">
+              <div className="max-w-md rounded-2xl rounded-br-sm bg-nx-accent text-nx-accent-text px-4 py-3 shadow-xs">
                 <div className="flex items-center justify-between gap-4 mb-1">
-                  <span className="text-[11px] font-medium text-white/75">You</span>
-                  <span className="font-mono text-[11px] text-white/65">Sent</span>
+                  <span className="text-[11px] font-medium text-white/80">You</span>
+                  <span className="font-mono text-[11px] text-white/70">Sent</span>
                 </div>
                 <p className="text-sm font-light leading-relaxed">
                   &ldquo;{activeVisual.ownerPrompt}&rdquo;
@@ -382,12 +382,12 @@ export function NexusTeamInfographic() {
 
             {/* Nexus Reply Bubble */}
             <div className="flex items-start gap-3">
-              <div className="w-8 h-8 rounded-xl bg-[#FAF9F5] border border-black/10 flex items-center justify-center shrink-0 mt-0.5">
+              <div className="w-8 h-8 rounded-xl bg-nx-alt border border-black/10 flex items-center justify-center shrink-0 mt-0.5">
                 <Image src="/nexus-logo.png" alt="" width={18} height={18} className="object-contain" />
               </div>
-              <div className="flex-1 rounded-2xl rounded-tl-sm bg-[#FAF9F5] border border-black/8 px-4 py-3 space-y-1">
+              <div className="flex-1 rounded-2xl rounded-tl-sm bg-nx-alt border border-black/8 px-4 py-3 space-y-1">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-medium text-[#111]">
+                  <span className="text-xs font-medium text-nx-ink">
                     Nexus · <span className="text-black/65 font-normal">{activeRole.name}</span>
                   </span>
                   <span className="font-mono text-[11px] text-black/60">{activeVisual.promptTime}</span>
@@ -400,15 +400,15 @@ export function NexusTeamInfographic() {
           </div>
 
           {/* 2. Prepared Deliverable / Output Sheet */}
-          <div className="rounded-2xl border border-black/10 bg-[#FAF9F5]/60 overflow-hidden">
+          <div className="rounded-2xl border border-black/10 bg-nx-alt/60 overflow-hidden">
             {/* Sheet Header */}
             <div className="px-5 py-3.5 bg-white border-b border-black/7 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <span className="w-9 h-9 rounded-xl bg-[#FAF9F5] border border-black/8 flex items-center justify-center text-[#111]">
+                <span className="w-9 h-9 rounded-xl bg-nx-alt border border-black/8 flex items-center justify-center text-nx-ink">
                   {activeVisual.icon}
                 </span>
                 <div>
-                  <h3 className="text-sm font-semibold text-[#111] leading-tight">
+                  <h3 className="text-sm font-semibold text-nx-ink leading-tight">
                     {activeVisual.artifactTitle}
                   </h3>
                   <p className="text-xs text-black/65 mt-0.5">
@@ -426,14 +426,14 @@ export function NexusTeamInfographic() {
               {activeVisual.artifactMetrics.map((m) => (
                 <li
                   key={m.label}
-                  className="px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-[#FAF9F5]/60 transition-colors"
+                  className="px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-nx-alt/60 transition-colors"
                 >
                   <div className="min-w-0">
-                    <p className="text-xs sm:text-sm font-medium text-[#111] truncate">{m.label}</p>
+                    <p className="text-xs sm:text-sm font-medium text-nx-ink truncate">{m.label}</p>
                     <p className="text-xs text-black/65 truncate">{m.detail}</p>
                   </div>
                   <div className="flex items-center gap-2.5 shrink-0">
-                    <span className="font-mono text-xs font-medium text-[#111] tabular-nums">
+                    <span className="font-mono text-xs font-medium text-nx-ink tabular-nums">
                       {m.value}
                     </span>
                     <span
@@ -447,7 +447,7 @@ export function NexusTeamInfographic() {
             </ul>
 
             {/* Sheet Footer: Approval Guard + Capabilities */}
-            <div className="px-5 py-3 bg-[#FAF9F5] border-t border-black/7 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="px-5 py-3 bg-nx-alt border-t border-black/7 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-2 text-xs text-black/70">
                 <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" aria-hidden="true" />
                 <span>{activeVisual.approvalNote}</span>
@@ -461,7 +461,7 @@ export function NexusTeamInfographic() {
               {activeRole.examples.map((ex) => (
                 <span
                   key={ex}
-                  className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full bg-[#FAF9F5] border border-black/8 text-black/75"
+                  className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full bg-nx-alt border border-black/8 text-black/75"
                 >
                   <Check className="w-3 h-3 text-emerald-700 shrink-0" aria-hidden="true" />
                   {ex}

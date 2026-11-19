@@ -100,7 +100,7 @@ export default function PricingPage() {
   const pricingFaqs = ALL_FAQS.filter((f) => f.category === "Plans & Billing")
 
   return (
-    <div className="bg-[#F5F4F0] text-[#111] min-h-screen font-sans antialiased selection:bg-black selection:text-white">
+    <div className="bg-nx-alt text-nx-ink min-h-screen font-sans antialiased selection:bg-black selection:text-white">
       <MobileNav />
 
       {/* ── 1. PRICING HERO ─────────────────────────────────────────────────── */}
@@ -108,7 +108,7 @@ export default function PricingPage() {
         <div className="max-w-4xl mx-auto text-center space-y-4 flex flex-col items-center">
           <PixelIcon type="pricing" size={40} />
           <Tag>PRICING &amp; PLANS</Tag>
-          <RevealText className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight text-[#111] leading-[1.08]">
+          <RevealText className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight text-nx-ink leading-[1.08]">
             {"Simple plans for the way\nyour business works."}
           </RevealText>
           <p className="text-sm sm:text-base text-black/65 max-w-2xl mx-auto leading-relaxed font-light">
@@ -124,14 +124,14 @@ export default function PricingPage() {
       </section>
 
       {/* ── 2. THREE COMPACT PACKAGE CARDS ──────────────────────────────────── */}
-      <section className="py-20 px-6 md:px-12 lg:px-20 bg-[#FAF9F5]">
+      <section className="py-20 px-6 md:px-12 lg:px-20 bg-nx-alt">
         <div className="max-w-6xl mx-auto">
           <div className="flex justify-center mb-10">
             <div className="inline-flex items-center rounded-full border border-black/10 p-1 gap-1 bg-white shadow-xs">
               <button
                 onClick={() => setBillingCycle("monthly")}
                 className={`px-5 py-2 rounded-full text-xs tracking-wider transition-all duration-200 cursor-pointer ${
-                  billingCycle === "monthly" ? "bg-[#111] text-white font-medium shadow-xs" : "text-black/60 hover:text-black"
+                  billingCycle === "monthly" ? "bg-nx-accent text-nx-accent-text font-medium shadow-xs" : "text-black/60 hover:text-black"
                 }`}
               >
                 Monthly
@@ -139,7 +139,7 @@ export default function PricingPage() {
               <button
                 onClick={() => setBillingCycle("annual")}
                 className={`px-5 py-2 rounded-full text-xs tracking-wider transition-all duration-200 cursor-pointer ${
-                  billingCycle === "annual" ? "bg-[#111] text-white font-medium shadow-xs" : "text-black/60 hover:text-black"
+                  billingCycle === "annual" ? "bg-nx-accent text-nx-accent-text font-medium shadow-xs" : "text-black/60 hover:text-black"
                 }`}
               >
                 Annual
@@ -174,13 +174,13 @@ export default function PricingPage() {
                   ))}
                 </ul>
               </div>
-              <a href="#contact" className="block w-full py-3.5 bg-[#111] text-white text-xs font-medium rounded-xl hover:bg-[#333] transition-colors tracking-widest text-center uppercase shadow-sm">
+              <a href="#contact" className="block w-full py-3.5 bg-nx-accent text-nx-accent-text text-xs font-medium rounded-xl hover:bg-nx-accent-hover transition-colors tracking-widest text-center uppercase shadow-sm">
                 {PACKAGES.cloud.ctaText}
               </a>
             </BentoCard>
 
             {/* Edge */}
-            <BentoCard className="p-8 flex flex-col justify-between border-black/20 bg-[#FAF9F5]" delay={80}>
+            <BentoCard className="p-8 flex flex-col justify-between border-black/20 bg-nx-alt" delay={80}>
               <div>
                 <div className="flex items-center justify-between mb-5">
                   <div>
@@ -209,7 +209,7 @@ export default function PricingPage() {
                 </ul>
               </div>
               <div className="flex flex-col gap-2">
-                <a href="#contact" className="block w-full py-3.5 bg-[#111] text-white text-xs font-medium rounded-xl hover:bg-[#333] transition-colors tracking-widest text-center uppercase shadow-sm">
+                <a href="#contact" className="block w-full py-3.5 bg-nx-accent text-nx-accent-text text-xs font-medium rounded-xl hover:bg-nx-accent-hover transition-colors tracking-widest text-center uppercase shadow-sm">
                   {PACKAGES.edge.ctaText}
                 </a>
                 <Link href="/nexus-edge" className="block text-[11px] text-black/60 hover:text-black text-center transition-colors">
@@ -253,23 +253,23 @@ export default function PricingPage() {
           <div className="text-center flex flex-col items-center">
             <PixelIcon type="platform" size={40} />
             <div className="mt-4"><Tag>COMPARE</Tag></div>
-            <h2 className="text-3xl sm:text-4xl font-light text-[#111] mt-3 tracking-tight">At a glance.</h2>
+            <h2 className="text-3xl sm:text-4xl font-light text-nx-ink mt-3 tracking-tight">At a glance.</h2>
           </div>
           <PlanComparisonVisual />
         </div>
       </section>
 
       {/* ── 4. ONBOARDING JOURNEY ───────────────────────────────────────────── */}
-      <section id="pilot" className="py-20 px-6 md:px-12 lg:px-20 border-t border-black/[0.06] bg-[#FAF9F5]">
+      <section id="pilot" className="py-20 px-6 md:px-12 lg:px-20 border-t border-black/[0.06] bg-nx-alt">
         <div className="max-w-5xl mx-auto space-y-8">
           <div className="text-center flex flex-col items-center">
             <PixelIcon type="workflow" size={40} />
             <div className="mt-4"><Tag>GUIDED ONBOARDING</Tag></div>
-            <h2 className="text-3xl sm:text-4xl font-light text-[#111] mt-3 tracking-tight">{PILOT_TERMS.headline}</h2>
+            <h2 className="text-3xl sm:text-4xl font-light text-nx-ink mt-3 tracking-tight">{PILOT_TERMS.headline}</h2>
           </div>
           <OnboardingJourney />
           <div className="text-center">
-            <a href="#contact" className="inline-block px-6 py-3.5 bg-[#111] text-white text-xs font-medium rounded-xl hover:bg-[#333] transition-colors tracking-widest uppercase shadow-sm">
+            <a href="#contact" className="inline-block px-6 py-3.5 bg-nx-accent text-nx-accent-text text-xs font-medium rounded-xl hover:bg-nx-accent-hover transition-colors tracking-widest uppercase shadow-sm">
               Start with Nexus Cloud
             </a>
           </div>
@@ -282,18 +282,18 @@ export default function PricingPage() {
           <div className="text-center flex flex-col items-center">
             <PixelIcon type="agents" size={40} />
             <div className="mt-4"><Tag>AI USAGE CONTROLS</Tag></div>
-            <h2 className="text-3xl sm:text-4xl font-light text-[#111] mt-3 tracking-tight">Credits included. Never a surprise bill.</h2>
+            <h2 className="text-3xl sm:text-4xl font-light text-nx-ink mt-3 tracking-tight">Credits included. Never a surprise bill.</h2>
           </div>
           <UsageMeterVisual />
         </div>
       </section>
 
       {/* ── 6. UPGRADE PATH ─────────────────────────────────────────────────── */}
-      <section className="py-20 px-6 md:px-12 lg:px-20 border-t border-black/[0.06] bg-[#FAF9F5]">
+      <section className="py-20 px-6 md:px-12 lg:px-20 border-t border-black/[0.06] bg-nx-alt">
         <div className="max-w-5xl mx-auto space-y-8">
           <div className="text-center">
             <Tag>GROW WITH NEXUS</Tag>
-            <h2 className="text-3xl sm:text-4xl font-light text-[#111] mt-3 tracking-tight">Your business changes. Nexus grows with it.</h2>
+            <h2 className="text-3xl sm:text-4xl font-light text-nx-ink mt-3 tracking-tight">Your business changes. Nexus grows with it.</h2>
           </div>
           <UpgradePathVisual />
         </div>
@@ -305,14 +305,14 @@ export default function PricingPage() {
           <div className="text-center flex flex-col items-center">
             <PixelIcon type="integrations" size={40} />
             <div className="mt-4"><Tag>ADD-ONS</Tag></div>
-            <h2 className="text-3xl sm:text-4xl font-light text-[#111] mt-3 tracking-tight">Add more when you&apos;re ready.</h2>
+            <h2 className="text-3xl sm:text-4xl font-light text-nx-ink mt-3 tracking-tight">Add more when you&apos;re ready.</h2>
           </div>
           <AddOnsVisual />
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl bg-[#FAF9F5] border border-black/7 p-5">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl bg-nx-alt border border-black/7 p-5">
             <p className="text-[11px] text-black/55">
               One-time fees cover setup &amp; testing · Monthly fees cover maintenance &amp; support · Third-party usage is separate.
             </p>
-            <Link href="/connections" className="shrink-0 px-4 py-2.5 bg-[#111] text-white text-xs font-medium rounded-xl hover:bg-[#333] transition-colors uppercase tracking-wider">
+            <Link href="/connections" className="shrink-0 px-4 py-2.5 bg-nx-accent text-nx-accent-text text-xs font-medium rounded-xl hover:bg-nx-accent-hover transition-colors uppercase tracking-wider">
               Explore Integrations
             </Link>
           </div>
@@ -320,11 +320,11 @@ export default function PricingPage() {
       </section>
 
       {/* ── 11. ROI CALCULATOR & WAGE BENCHMARK TABLE ─────────────────────────── */}
-      <section id="calculator" className="py-24 px-6 md:px-12 lg:px-20 border-t border-black/[0.06] bg-[#FAF9F5]">
+      <section id="calculator" className="py-24 px-6 md:px-12 lg:px-20 border-t border-black/[0.06] bg-nx-alt">
         <div className="max-w-6xl mx-auto space-y-12">
           <div className="max-w-3xl space-y-3">
             <Tag>CAPACITY ESTIMATOR</Tag>
-            <h2 className="text-3xl sm:text-4xl font-light text-[#111] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-light text-nx-ink tracking-tight">
               What is repetitive work costing your business?
             </h2>
             <p className="text-xs sm:text-sm text-black/65 leading-relaxed font-light">
@@ -406,7 +406,7 @@ export default function PricingPage() {
                     name="hourlyRole"
                     value={roi.hourlyRole}
                     onChange={handleRoiChange}
-                    className="w-full bg-black/[0.02] border border-black/10 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-[#111] focus:outline-none focus:border-black/30"
+                    className="w-full bg-black/[0.02] border border-black/10 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-nx-ink focus:outline-none focus:border-black/30"
                   >
                     <option value="receptionist">Receptionist — CAD $20.00/hr (Job Bank Toronto)</option>
                     <option value="administrative">Administrative assistant — CAD $26.50/hr (Job Bank Toronto)</option>
@@ -429,7 +429,7 @@ export default function PricingPage() {
                       step={0.5}
                       value={roi.customRate}
                       onChange={handleRoiChange}
-                      className="w-full bg-black/[0.02] border border-black/10 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-[#111]"
+                      className="w-full bg-black/[0.02] border border-black/10 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-nx-ink"
                     />
                   </div>
                 )}
@@ -463,7 +463,7 @@ export default function PricingPage() {
                     name="plan"
                     value={roi.plan}
                     onChange={handleRoiChange}
-                    className="w-full bg-black/[0.02] border border-black/10 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-[#111]"
+                    className="w-full bg-black/[0.02] border border-black/10 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-nx-ink"
                   >
                     <option value="cloud">Nexus Cloud (No mandatory setup fee)</option>
                     <option value="edge">Nexus Edge (Dedicated capacity · +CAD $1,499 one-time setup)</option>
@@ -473,13 +473,13 @@ export default function PricingPage() {
               </div>
 
               {/* Outputs */}
-              <div className="p-6 rounded-2xl bg-[#FAF9F5] border border-black/[0.06] space-y-4">
+              <div className="p-6 rounded-2xl bg-nx-alt border border-black/[0.06] space-y-4">
                 <div className="text-xs text-black/40 tracking-widest uppercase font-mono">Estimated Result</div>
 
                 <div className="space-y-2 text-xs sm:text-sm">
                   <div className="flex justify-between text-black/60">
                     <span>Monthly work value ({roi.hoursPerWeek}h × 52/12 × CAD ${roiHourlyRate.toFixed(2)})</span>
-                    <span className="font-medium text-[#111] tabular-nums">CAD ${roiMonthlyWorkValue.toFixed(0)}</span>
+                    <span className="font-medium text-nx-ink tabular-nums">CAD ${roiMonthlyWorkValue.toFixed(0)}</span>
                   </div>
                   <div className="flex justify-between text-black/60">
                     <span>Estimated offset ({roi.offsetPercent}%)</span>
@@ -508,7 +508,7 @@ export default function PricingPage() {
 
                 <a
                   href="#contact"
-                  className="block w-full py-3 bg-[#111] text-white text-xs font-medium rounded-xl hover:bg-[#333] transition-colors tracking-widest text-center uppercase shadow-sm"
+                  className="block w-full py-3 bg-nx-accent text-nx-accent-text text-xs font-medium rounded-xl hover:bg-nx-accent-hover transition-colors tracking-widest text-center uppercase shadow-sm"
                 >
                   Book a Consultation
                 </a>
@@ -523,12 +523,12 @@ export default function PricingPage() {
         <div className="max-w-3xl mx-auto space-y-8">
           <div className="text-center">
             <Tag>PRICING FAQ</Tag>
-            <h2 className="text-3xl sm:text-4xl font-light text-[#111] mt-3 tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-light text-nx-ink mt-3 tracking-tight">
               Package &amp; billing questions.
             </h2>
           </div>
 
-          <div className="divide-y divide-black/[0.06] bg-[#FAF9F5] rounded-2xl border border-black/[0.07] px-6 sm:px-8 py-2">
+          <div className="divide-y divide-black/[0.06] bg-nx-alt rounded-2xl border border-black/[0.07] px-6 sm:px-8 py-2">
             {pricingFaqs.map((faq) => (
               <FaqAccordionItem key={faq.id} question={faq.question} answer={faq.answer} />
             ))}

@@ -22,7 +22,7 @@ const LEGAL_LINKS = [
 
 export function SiteFooter() {
   return (
-    <footer className="py-12 px-6 md:px-12 lg:px-20 border-t border-black/6 bg-[#F5F4F0] text-[#111]">
+    <footer className="py-12 px-6 md:px-12 lg:px-20 border-t border-black/6 bg-nx-alt text-nx-ink">
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
         <div>
           <Link href="/" className="flex items-center gap-3 group">

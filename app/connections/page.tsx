@@ -222,14 +222,14 @@ export default function ConnectionsPage() {
       : "Every integration is set up and tested with you during onboarding — from 1-click sign-ins to custom engineer-built connectors."
 
   return (
-    <div className="bg-[#F5F4F0] text-[#111] min-h-screen font-sans antialiased selection:bg-black selection:text-white">
+    <div className="bg-nx-alt text-nx-ink min-h-screen font-sans antialiased selection:bg-black selection:text-white">
       <MobileNav />
 
       {/* ── 1. HERO + IMMEDIATE SEARCH & STACK PICKER ─────────────────────── */}
       <section className="pt-32 sm:pt-36 pb-14 px-6 md:px-12 lg:px-20 border-b border-black/6 bg-white">
         <div className="max-w-4xl mx-auto">
           <div className="text-center space-y-4">
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight text-[#111] leading-[1.08] text-balance">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight text-nx-ink leading-[1.08] text-balance">
               Works with the tools you already use.
             </h1>
 
@@ -254,14 +254,14 @@ export default function ConnectionsPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search 276+ tools (e.g. Square, QuickBooks, WhatsApp, Gmail, Fresha)…"
-                className="w-full pl-12 pr-28 py-4 bg-[#FAF9F5] border border-black/15 rounded-2xl text-sm sm:text-base text-[#111] placeholder:text-black/55 focus:bg-white focus:outline-none focus:border-[#111] focus:ring-2 focus:ring-black/10 shadow-[0_2px_12px_rgba(0,0,0,0.04)] transition-all"
+                className="w-full pl-12 pr-28 py-4 bg-nx-alt border border-black/15 rounded-2xl text-sm sm:text-base text-nx-ink placeholder:text-black/55 focus:bg-white focus:outline-none focus:border-nx-ink focus:ring-2 focus:ring-black/10 shadow-[0_2px_12px_rgba(0,0,0,0.04)] transition-all"
               />
               {searchQuery ? (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
                   aria-label="Clear search"
-                  className={`absolute right-3 inline-flex items-center gap-1 min-h-9 px-3 rounded-xl bg-black/6 hover:bg-black/10 text-xs font-medium text-[#111] cursor-pointer ${FOCUS_RING}`}
+                  className={`absolute right-3 inline-flex items-center gap-1 min-h-9 px-3 rounded-xl bg-black/6 hover:bg-black/10 text-xs font-medium text-nx-ink cursor-pointer ${FOCUS_RING}`}
                 >
                   <X className="w-3.5 h-3.5" aria-hidden="true" />
                   Clear
@@ -269,7 +269,7 @@ export default function ConnectionsPage() {
               ) : (
                 <a
                   href="#directory"
-                  className={`hidden sm:inline-flex items-center gap-1 absolute right-3 min-h-9 px-3.5 rounded-xl bg-[#111] text-white text-xs font-medium hover:bg-[#333] transition-colors ${FOCUS_RING}`}
+                  className={`hidden sm:inline-flex items-center gap-1 absolute right-3 min-h-9 px-3.5 rounded-xl bg-nx-accent text-nx-accent-text text-xs font-medium hover:bg-nx-accent-hover transition-colors ${FOCUS_RING}`}
                 >
                   Browse all
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -292,8 +292,8 @@ export default function ConnectionsPage() {
                     onClick={() => toggleStackItem(item)}
                     aria-pressed={inStack}
                     className={`inline-flex items-center gap-1.5 min-h-9 px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${FOCUS_RING} ${inStack
-                        ? "bg-[#111] text-white border-[#111]"
-                        : "bg-[#FAF9F5] text-[#111] border-black/10 hover:border-black/30 hover:bg-white"
+                        ? "bg-nx-accent text-nx-accent-text border-nx-accent"
+                        : "bg-nx-alt text-nx-ink border-black/10 hover:border-black/30 hover:bg-white"
                       }`}
                   >
                     <span className="w-4 h-4 rounded-xs flex items-center justify-center overflow-hidden shrink-0">
@@ -301,7 +301,7 @@ export default function ConnectionsPage() {
                     </span>
                     <span>{label}</span>
                     {inStack ? (
-                      <Check className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
+                      <Check className="w-3.5 h-3.5 text-white" aria-hidden="true" />
                     ) : (
                       <Plus className="w-3.5 h-3.5 text-black/55" aria-hidden="true" />
                     )}
@@ -314,7 +314,7 @@ export default function ConnectionsPage() {
           {/* Compact 3-pillar editorial strip (replaces the old 9 pre-directory cards) */}
           <dl className="mt-12 pt-8 border-t border-black/8 grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
             <div className="space-y-1">
-              <dt className="text-sm font-medium text-[#111] flex items-center gap-2">
+              <dt className="text-sm font-medium text-nx-ink flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" aria-hidden="true" />
                 Keep what already works
               </dt>
@@ -323,7 +323,7 @@ export default function ConnectionsPage() {
               </dd>
             </div>
             <div className="space-y-1">
-              <dt className="text-sm font-medium text-[#111] flex items-center gap-2">
+              <dt className="text-sm font-medium text-nx-ink flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" aria-hidden="true" />
                 Custom connectors built by our engineers
               </dt>
@@ -332,7 +332,7 @@ export default function ConnectionsPage() {
               </dd>
             </div>
             <div className="space-y-1">
-              <dt className="text-sm font-medium text-[#111] flex items-center gap-2">
+              <dt className="text-sm font-medium text-nx-ink flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" aria-hidden="true" />
                 Owner approval rules
               </dt>
@@ -345,11 +345,11 @@ export default function ConnectionsPage() {
       </section>
 
       {/* ── 2. INTERACTIVE DIRECTORY & STACK BUILDER ──────────────────────── */}
-      <section id="directory" className="py-16 px-6 md:px-12 lg:px-20 bg-[#F5F4F0] border-b border-black/6">
+      <section id="directory" className="py-16 px-6 md:px-12 lg:px-20 bg-nx-alt border-b border-black/6">
         <div className="max-w-6xl mx-auto space-y-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-light text-[#111] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-light text-nx-ink tracking-tight">
                 Supported apps, channels &amp; custom connectors
               </h2>
               <p className="text-xs sm:text-sm text-black/65 mt-1 max-w-2xl">
@@ -363,7 +363,7 @@ export default function ConnectionsPage() {
                 onClick={() => setShowOnlyPopular((v) => !v)}
                 aria-pressed={showOnlyPopular}
                 className={`min-h-10 text-xs px-3.5 py-2 rounded-xl border transition-all flex items-center gap-1.5 cursor-pointer font-medium ${FOCUS_RING} ${showOnlyPopular
-                    ? "bg-[#111] text-white border-[#111]"
+                    ? "bg-nx-accent text-nx-accent-text border-nx-accent"
                     : "bg-white text-black/75 border-black/15 hover:border-black/35"
                   }`}
               >
@@ -393,10 +393,10 @@ export default function ConnectionsPage() {
                       onClick={() => setSelectedCategory(cat.id)}
                       aria-pressed={isSelected}
                       className={`min-h-10 px-3.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition-all flex items-center gap-2 cursor-pointer shrink-0 ${FOCUS_RING} ${isSelected
-                          ? "bg-[#111] text-white shadow-2xs"
+                          ? "bg-nx-accent text-nx-accent-text shadow-2xs"
                           : count > 0
-                            ? "bg-[#FAF9F5] text-black/75 hover:text-black hover:bg-black/6 border border-black/8"
-                            : "bg-[#FAF9F5]/60 text-black/55 hover:text-black border border-black/6"
+                            ? "bg-nx-alt text-black/75 hover:text-black hover:bg-black/6 border border-black/8"
+                            : "bg-nx-alt/60 text-black/55 hover:text-black border border-black/6"
                         }`}
                     >
                       <span>{cat.label}</span>
@@ -445,10 +445,10 @@ export default function ConnectionsPage() {
                       onClick={() => setSelectedStatus(st.id)}
                       aria-pressed={isSelected}
                       className={`min-h-9 text-xs px-3 py-1.5 rounded-lg border transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 shrink-0 ${FOCUS_RING} ${isSelected
-                          ? "bg-[#111] text-white border-[#111] shadow-2xs"
+                          ? "bg-nx-accent text-nx-accent-text border-nx-accent shadow-2xs"
                           : count > 0
-                            ? "bg-[#FAF9F5] text-black/75 border-black/10 hover:border-black/30"
-                            : "bg-[#FAF9F5]/60 text-black/55 border-black/6 hover:border-black/20"
+                            ? "bg-nx-alt text-black/75 border-black/10 hover:border-black/30"
+                            : "bg-nx-alt/60 text-black/55 border-black/6 hover:border-black/20"
                         }`}
                     >
                       <span>{st.label}</span>
@@ -473,11 +473,11 @@ export default function ConnectionsPage() {
           {showEngineerCallout && (
             <div className="p-4 sm:p-5 rounded-2xl bg-white border border-black/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-xl bg-[#FAF9F5] border border-black/8 flex items-center justify-center shrink-0 mt-0.5">
-                  <Wrench className="w-4 h-4 text-[#111]" aria-hidden="true" />
+                <div className="w-9 h-9 rounded-xl bg-nx-alt border border-black/8 flex items-center justify-center shrink-0 mt-0.5">
+                  <Wrench className="w-4 h-4 text-nx-ink" aria-hidden="true" />
                 </div>
                 <div className="space-y-0.5">
-                  <h3 className="text-sm font-medium text-[#111]">
+                  <h3 className="text-sm font-medium text-nx-ink">
                     Handled by Westside Union&apos;s DevOps engineers — no technical work for you
                   </h3>
                   <p className="text-xs text-black/65 leading-relaxed max-w-3xl">
@@ -487,7 +487,7 @@ export default function ConnectionsPage() {
               </div>
               <a
                 href="#contact"
-                className={`shrink-0 inline-flex items-center justify-center min-h-10 px-4 rounded-xl bg-[#111] text-white text-xs font-medium hover:bg-[#333] transition-colors ${FOCUS_RING}`}
+                className={`shrink-0 inline-flex items-center justify-center min-h-10 px-4 rounded-xl bg-nx-accent text-nx-accent-text text-xs font-medium hover:bg-nx-accent-hover transition-colors ${FOCUS_RING}`}
               >
                 Ask an engineer
               </a>
@@ -557,7 +557,7 @@ export default function ConnectionsPage() {
                   <button
                     type="button"
                     onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
-                    className={`min-h-11 px-6 py-2.5 rounded-xl bg-[#111] text-white text-xs font-medium hover:bg-[#333] transition-colors cursor-pointer ${FOCUS_RING}`}
+                    className={`min-h-11 px-6 py-2.5 rounded-xl bg-nx-accent text-nx-accent-text text-xs font-medium hover:bg-nx-accent-hover transition-colors cursor-pointer ${FOCUS_RING}`}
                   >
                     Show {Math.min(PAGE_SIZE, remainingCount)} more tools ({remainingCount} remaining)
                   </button>
@@ -565,7 +565,7 @@ export default function ConnectionsPage() {
                     <button
                       type="button"
                       onClick={() => setVisibleCount(filteredConnections.length)}
-                      className={`min-h-11 px-5 py-2.5 rounded-xl bg-white border border-black/15 text-xs font-medium text-[#111] hover:border-black/40 transition-colors cursor-pointer ${FOCUS_RING}`}
+                      className={`min-h-11 px-5 py-2.5 rounded-xl bg-white border border-black/15 text-xs font-medium text-nx-ink hover:border-black/40 transition-colors cursor-pointer ${FOCUS_RING}`}
                     >
                       Show all {filteredConnections.length} tools
                     </button>
@@ -575,11 +575,11 @@ export default function ConnectionsPage() {
             </>
           ) : (
             <div className="p-8 sm:p-10 rounded-2xl bg-white border border-black/8 text-center space-y-4 max-w-2xl mx-auto">
-              <div className="w-12 h-12 rounded-2xl bg-[#FAF9F5] border border-black/8 flex items-center justify-center mx-auto">
-                <Wrench className="w-5 h-5 text-[#111]" aria-hidden="true" />
+              <div className="w-12 h-12 rounded-2xl bg-nx-alt border border-black/8 flex items-center justify-center mx-auto">
+                <Wrench className="w-5 h-5 text-nx-ink" aria-hidden="true" />
               </div>
               <div className="space-y-1.5">
-                <h3 className="text-lg font-medium text-[#111]">
+                <h3 className="text-lg font-medium text-nx-ink">
                   {searchQuery.trim()
                     ? `Don’t see "${searchQuery.trim()}" in the list?`
                     : "No tools match that exact filter combination."}
@@ -599,7 +599,7 @@ export default function ConnectionsPage() {
                         addCustomToolToStack(searchQuery)
                         document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })
                       }}
-                      className={`min-h-11 px-5 py-2.5 bg-[#111] text-white text-xs font-medium rounded-xl hover:bg-[#333] transition-colors cursor-pointer inline-flex items-center gap-1.5 ${FOCUS_RING}`}
+                      className={`min-h-11 px-5 py-2.5 bg-nx-accent text-nx-accent-text text-xs font-medium rounded-xl hover:bg-nx-accent-hover transition-colors cursor-pointer inline-flex items-center gap-1.5 ${FOCUS_RING}`}
                     >
                       <Plus className="w-4 h-4" aria-hidden="true" />
                       Add &ldquo;{searchQuery.trim()}&rdquo; to my stack &amp; ask our team
@@ -607,7 +607,7 @@ export default function ConnectionsPage() {
                     <button
                       type="button"
                       onClick={resetAllFilters}
-                      className={`min-h-11 px-4 py-2.5 bg-[#FAF9F5] border border-black/15 text-xs font-medium text-[#111] rounded-xl hover:border-black/35 cursor-pointer ${FOCUS_RING}`}
+                      className={`min-h-11 px-4 py-2.5 bg-nx-alt border border-black/15 text-xs font-medium text-nx-ink rounded-xl hover:border-black/35 cursor-pointer ${FOCUS_RING}`}
                     >
                       Clear search &amp; filters
                     </button>
@@ -618,7 +618,7 @@ export default function ConnectionsPage() {
                       <button
                         type="button"
                         onClick={() => setSelectedStatus("all")}
-                        className={`min-h-11 px-5 py-2.5 bg-[#111] text-white text-xs font-medium rounded-xl hover:bg-[#333] transition-colors cursor-pointer ${FOCUS_RING}`}
+                        className={`min-h-11 px-5 py-2.5 bg-nx-accent text-nx-accent-text text-xs font-medium rounded-xl hover:bg-nx-accent-hover transition-colors cursor-pointer ${FOCUS_RING}`}
                       >
                         Show all setup types in {getCategoryLabel(selectedCategory)}
                       </button>
@@ -626,7 +626,7 @@ export default function ConnectionsPage() {
                     <button
                       type="button"
                       onClick={resetAllFilters}
-                      className={`min-h-11 px-4 py-2.5 bg-[#FAF9F5] border border-black/15 text-xs font-medium text-[#111] rounded-xl hover:border-black/35 cursor-pointer ${FOCUS_RING}`}
+                      className={`min-h-11 px-4 py-2.5 bg-nx-alt border border-black/15 text-xs font-medium text-nx-ink rounded-xl hover:border-black/35 cursor-pointer ${FOCUS_RING}`}
                     >
                       Reset all filters
                     </button>
@@ -651,7 +651,7 @@ export default function ConnectionsPage() {
         <div className="max-w-6xl mx-auto space-y-16">
           <div className="space-y-6">
             <div className="max-w-3xl space-y-2">
-              <h2 className="text-2xl sm:text-3xl font-light text-[#111] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-light text-nx-ink tracking-tight">
                 Less switching. Less re-entering. One managed workflow.
               </h2>
               <p className="text-xs sm:text-sm text-black/65 leading-relaxed">
@@ -668,7 +668,7 @@ export default function ConnectionsPage() {
           <div className="pt-8 border-t border-black/8 space-y-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div className="max-w-2xl space-y-2">
-                <h2 className="text-2xl sm:text-3xl font-light text-[#111] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-light text-nx-ink tracking-tight">
                   Zero technical lift for your team.
                 </h2>
                 <p className="text-xs sm:text-sm text-black/65 leading-relaxed">
@@ -677,7 +677,7 @@ export default function ConnectionsPage() {
               </div>
               <a
                 href="#contact"
-                className={`self-start md:self-auto shrink-0 inline-flex items-center gap-1.5 min-h-11 px-5 py-2.5 bg-[#111] text-white text-xs font-medium rounded-xl hover:bg-[#333] transition-colors ${FOCUS_RING}`}
+                className={`self-start md:self-auto shrink-0 inline-flex items-center gap-1.5 min-h-11 px-5 py-2.5 bg-nx-accent text-nx-accent-text text-xs font-medium rounded-xl hover:bg-nx-accent-hover transition-colors ${FOCUS_RING}`}
               >
                 Request a custom workflow review
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -709,7 +709,7 @@ export default function ConnectionsPage() {
               ].map((s) => (
                 <li key={s.step} className="pt-4 border-t border-black/15 space-y-2">
                   <span className="font-mono text-xs text-black/65 font-medium">{s.step}</span>
-                  <h3 className="text-sm font-medium text-[#111]">{s.title}</h3>
+                  <h3 className="text-sm font-medium text-nx-ink">{s.title}</h3>
                   <p className="text-xs text-black/65 leading-relaxed">{s.desc}</p>
                 </li>
               ))}
