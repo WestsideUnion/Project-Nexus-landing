@@ -16,13 +16,13 @@ import { SiteFooter } from "@/components/site-footer"
 import { ConsultationForm } from "@/components/consultation-form"
 import { BackToTop } from "@/components/shared-ui"
 import {
-  CONNECTIONS_DATA,
   CONNECTION_CATEGORIES,
   ConnectionItem,
   ConnectionCategory,
   ConnectionStatus,
 } from "@/lib/site-data"
 import {
+  ALL_CONNECTIONS,
   STATUS_META,
   FILTERABLE_STATUSES,
   QUICK_PICKS,
@@ -124,14 +124,14 @@ export default function ConnectionsPage() {
 
   const quickPickItems = useMemo(() => {
     return QUICK_PICKS.map((pick) => {
-      const found = CONNECTIONS_DATA.find((c) => c.id === pick.id)
+      const found = ALL_CONNECTIONS.find((c) => c.id === pick.id)
       return found ? { item: found, label: pick.label } : null
     }).filter((x): x is { item: ConnectionItem; label: string } => x !== null)
   }, [])
 
   // Items matching search + popular toggle (used to compute accurate category & status counts).
   const queryAndPopularPool = useMemo(() => {
-    return CONNECTIONS_DATA.filter((item) => {
+    return ALL_CONNECTIONS.filter((item) => {
       if (!matchesQuery(item, searchQuery)) return false
       if (showOnlyPopular && !item.popular) return false
       return true
@@ -253,7 +253,7 @@ export default function ConnectionsPage() {
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search 276+ tools (e.g. Square, QuickBooks, WhatsApp, Gmail, Fresha)…"
+                placeholder="Search 2,094+ Composio toolkits & business tools (e.g. Square, QuickBooks, WhatsApp, Gmail, Fresha)…"
                 className="w-full pl-12 pr-28 py-4 bg-nx-alt border border-black/15 rounded-2xl text-sm sm:text-base text-nx-ink placeholder:text-black/55 focus:bg-white focus:outline-none focus:border-nx-ink focus:ring-2 focus:ring-black/10 shadow-[0_2px_12px_rgba(0,0,0,0.04)] transition-all"
               />
               {searchQuery ? (

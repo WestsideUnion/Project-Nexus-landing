@@ -1,4 +1,5 @@
-import type { ConnectionCategory, ConnectionItem, ConnectionStatus } from "@/lib/site-data"
+import { CONNECTIONS_DATA, type ConnectionCategory, type ConnectionItem, type ConnectionStatus } from "@/lib/site-data"
+import composioToolkitsRaw from "@/lib/composio-toolkits.json"
 
 // ─── Setup-type language ─────────────────────────────────────────────────────
 // One vocabulary for every place a connection status is shown: the filter,
@@ -118,6 +119,32 @@ export const stackItemFromConnection = (item: ConnectionItem): StackItem => ({
   category: item.category,
   status: item.status,
 })
+
+// ─── Synchronized Composio + Curated Nexus Directory ─────────────────────────
+const normalizeKey = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "")
+
+const composioToolkits = composioToolkitsRaw as ConnectionItem[]
+const composioBySlug = new Map<string, ConnectionItem>()
+const composioByName = new Map<string, ConnectionItem>()
+for (const tk of composioToolkits) {
+  if (tk.id) composioBySlug.set(normalizeKey(tk.id), tk)
+  composioByName.set(normalizeKey(tk.name), tk)
+}
+
+const matchedComposioSlugs = new Set<string>()
+const enrichedCurated: ConnectionItem[] = CONNECTIONS_DATA.map((item) => {
+  const byId = item.id ? composioBySlug.get(normalizeKey(item.id)) : undefined
+  const byName = composioByName.get(normalizeKey(item.name))
+  const match = byId ?? byName
+  if (match?.id) matchedComposioSlugs.add(match.id)
+  return match?.logoUrl && !item.logoUrl ? { ...item, logoUrl: match.logoUrl } : item
+})
+
+const remainingComposio = composioToolkits.filter(
+  (tk) => !tk.id || !matchedComposioSlugs.has(tk.id)
+)
+
+export const ALL_CONNECTIONS: ConnectionItem[] = [...enrichedCurated, ...remainingComposio]
 
 export const customStackItem = (name: string): StackItem => ({
   key: `custom:${name.trim().toLowerCase()}`,

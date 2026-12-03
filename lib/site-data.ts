@@ -367,10 +367,11 @@ export interface ConnectionItem {
   popular?: boolean
   authType?: "OAuth 2.0" | "Managed API Key" | "Protocol / MCP" | "Webhook" | "Assisted Setup"
   capabilities?: string[]
+  logoUrl?: string
 }
 
 export const CONNECTIONS_ECOSYSTEM_STATS = {
-  totalApps: "1,500+",
+  totalApps: "2,094+",
   authType: "Managed OAuth 2.0 & Encrypted Credentials",
   safeguards: "Owner-in-the-Loop Approval Safeguards",
   extensibility: "Universal MCP & Custom REST Webhooks",

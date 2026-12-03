@@ -35,7 +35,7 @@ export function ConnectionCard({
     >
       <div className="flex items-start gap-3">
         <div className="w-10 h-10 rounded-xl bg-nx-alt border border-black/6 flex items-center justify-center shrink-0 overflow-hidden p-2">
-          <AppLogo id={item.id} name={item.name} iconType={item.iconType} className="w-5 h-5" />
+          <AppLogo id={item.id} name={item.name} iconType={item.iconType} logoUrl={item.logoUrl} className="w-5 h-5" />
         </div>
         <div className="min-w-0">
           <h3 className="text-sm font-semibold text-nx-ink leading-snug">

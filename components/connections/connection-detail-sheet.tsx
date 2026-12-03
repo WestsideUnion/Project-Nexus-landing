@@ -59,7 +59,7 @@ export function ConnectionDetailSheet({
             <div className="p-6 pr-14 border-b border-black/6 bg-white">
               <div className="flex items-center gap-4">
                 <div className="w-14 h-14 rounded-2xl bg-nx-alt border border-black/6 flex items-center justify-center overflow-hidden p-2.5 shrink-0">
-                  <AppLogo id={current.id} name={current.name} iconType={current.iconType} className="w-8 h-8" />
+                  <AppLogo id={current.id} name={current.name} iconType={current.iconType} logoUrl={current.logoUrl} className="w-8 h-8" />
                 </div>
                 <div className="min-w-0 space-y-1.5">
                   <SheetTitle className="text-xl font-medium text-nx-ink leading-tight">{current.name}</SheetTitle>
