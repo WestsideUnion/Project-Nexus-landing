@@ -25,21 +25,20 @@ function CrewAvatar({
   size?: "sm" | "lg"
   isActive?: boolean
 }) {
-  const dims = size === "lg" ? "w-14 h-14 rounded-2xl" : "w-10 h-10 rounded-xl"
+  const dims = size === "lg" ? "w-20 h-20 rounded-2xl" : "w-14 h-14 rounded-xl"
 
   if (member.imageAssetPath) {
     return (
       <div
-        className={`${dims} relative overflow-hidden border bg-white shrink-0 ${
-          isActive ? member.accent.ringClass : "border-black/10"
-        }`}
+        className={`${dims} relative overflow-hidden border bg-white shrink-0 ${isActive ? member.accent.ringClass : "border-black/10"
+          }`}
       >
         <Image
           src={member.imageAssetPath}
           alt={member.imageAlt}
           fill
-          sizes={size === "lg" ? "56px" : "40px"}
-          className="object-cover"
+          sizes={size === "lg" ? "80px" : "56px"}
+          className="object-cover object-top scale-110"
         />
       </div>
     )
@@ -47,11 +46,10 @@ function CrewAvatar({
 
   return (
     <div
-      className={`${dims} relative flex items-center justify-center border shrink-0 transition-colors ${
-        isActive
+      className={`${dims} relative flex items-center justify-center border shrink-0 transition-colors ${isActive
           ? `${member.accent.softBgClass} ${member.accent.ringClass}`
           : "bg-nx-alt border-black/10"
-      }`}
+        }`}
       aria-hidden="true"
     >
       {/* Neutral astronaut-visor silhouette placeholder (no final character art yet) */}
@@ -168,16 +166,15 @@ export function NexusTeamInfographic() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => handleSelect(member.id)}
-                  className={`snap-start shrink-0 min-w-[205px] max-w-[220px] min-h-[44px] p-3 rounded-2xl border text-left transition-all flex items-start gap-3 cursor-pointer ${
-                    isSelected
+                  className={`snap-start shrink-0 min-w-[235px] max-w-[255px] min-h-[44px] p-2.5 rounded-2xl border text-left transition-all flex items-center gap-3 cursor-pointer ${isSelected
                       ? `bg-white shadow-sm ring-2 ${member.accent.ringClass}`
                       : "bg-white/75 border-black/7 hover:bg-white"
-                  }`}
+                    }`}
                 >
                   <CrewAvatar member={member} size="sm" isActive={isSelected} />
-                  <div className="min-w-0">
-                    <div className="text-xs font-medium text-nx-ink truncate">{member.roleName}</div>
-                    <div className="text-[10px] font-mono text-black/50 truncate">{member.crewTitle}</div>
+                  <div className="min-w-0 flex-1">
+                    <div className="text-xs font-medium text-nx-ink leading-tight">{member.roleName}</div>
+                    <div className="text-[10px] font-mono text-black/50 truncate mt-0.5">{member.crewTitle}</div>
                   </div>
                 </button>
               )
@@ -191,7 +188,7 @@ export function NexusTeamInfographic() {
             <span className="text-[11px] font-mono uppercase tracking-widest text-black/55 font-medium">
               Nexus Crew Roles
             </span>
-            <span className="text-[11px] text-black/45">Character assets coming soon</span>
+            <span className="text-[11px] text-black/45">Select a role to preview</span>
           </div>
 
           <div
@@ -208,24 +205,23 @@ export function NexusTeamInfographic() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => handleSelect(member.id)}
-                  className={`group p-3.5 rounded-2xl border text-left transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-nx-accent ${
-                    isSelected
+                  className={`group p-3 rounded-2xl border text-left transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-nx-accent ${isSelected
                       ? `bg-white shadow-sm ring-2 ${member.accent.ringClass}`
                       : "bg-white/75 border-black/7 hover:bg-white hover:border-black/15"
-                  }`}
+                    }`}
                 >
-                  <div className="flex items-start gap-3">
+                  <div className="flex items-center gap-3">
                     <CrewAvatar member={member} size="sm" isActive={isSelected} />
                     <div className="min-w-0 flex-1">
-                      <div className="text-xs sm:text-sm font-medium text-nx-ink leading-snug">
+                      <div className="text-[13px] font-medium text-nx-ink leading-tight">
                         {member.roleName}
                       </div>
-                      <div className="text-[10px] font-mono text-black/50 mt-0.5">
+                      <div className="text-[10px] font-mono text-black/50 mt-0.5 truncate">
                         {member.crewTitle}
                       </div>
                     </div>
                   </div>
-                  <p className="text-[11px] text-black/65 leading-relaxed mt-2.5">
+                  <p className="text-[11px] text-black/65 leading-snug mt-2 line-clamp-2">
                     {member.benefitStatement}
                   </p>
                 </button>
@@ -242,9 +238,9 @@ export function NexusTeamInfographic() {
         >
           {/* Scenario Header */}
           <div className="p-5 sm:p-6 border-b border-black/6 bg-nx-alt/50 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-3.5">
+            <div className="flex items-center gap-4 min-w-0 flex-1">
               <CrewAvatar member={activeMember} size="lg" isActive />
-              <div>
+              <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="text-base sm:text-lg font-medium text-nx-ink">
                     {activeMember.roleName}
