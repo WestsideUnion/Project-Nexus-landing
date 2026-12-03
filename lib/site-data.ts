@@ -3813,11 +3813,11 @@ export interface FaqItemData {
   question: string
   answer: string
   category:
-  | "About Nexus"
-  | "Using Nexus"
-  | "Plans & Billing"
-  | "Tools & Devices"
-  | "Start Your Business — Canada"
+    | "About Nexus"
+    | "Using Nexus"
+    | "Plans & Billing"
+    | "Tools & Devices"
+    | "Start Your Business — Canada"
   isHomepageTop3?: boolean
 }
 
