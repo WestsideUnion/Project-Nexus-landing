@@ -3336,7 +3336,7 @@ export const CONSULTATION_PACKAGE_OPTIONS = [
   "Nexus Cloud — From CAD $99/month (No mandatory setup fee)",
   "Nexus Edge — From CAD $499/month (Dedicated managed capacity)",
   "Nexus Enterprise — Custom quote (Built around your organization)",
-  "Nexus Sense — Optional connected device inquiry",
+  "Nexus Sense / Nexus Bot — Closed Beta & Early Access",
   "Start Your Business — Canada",
   "Not sure yet — Help me compare",
 ] as const
@@ -3813,11 +3813,11 @@ export interface FaqItemData {
   question: string
   answer: string
   category:
-    | "About Nexus"
-    | "Using Nexus"
-    | "Plans & Billing"
-    | "Tools & Devices"
-    | "Start Your Business — Canada"
+  | "About Nexus"
+  | "Using Nexus"
+  | "Plans & Billing"
+  | "Tools & Devices"
+  | "Start Your Business — Canada"
   isHomepageTop3?: boolean
 }
 
@@ -3966,7 +3966,7 @@ export const ALL_FAQS: FaqItemData[] = [
     category: "Tools & Devices",
     question: "Can Nexus help with what's happening in my physical business?",
     answer:
-      "Optional connected devices such as Nexus Sense are part of our Physical AI direction. Availability and monitoring capabilities depend on the device, installation and supported use case. Ask our team what's currently offered.",
+      "Nexus Sense and Nexus Bot are currently in Closed Beta — Applications Open and are not yet commercially available. When introduced commercially, we plan to offer both Hardware Leasing (24-month minimum term) and outright Hardware Purchase, paired with an eligible Nexus Edge or Nexus Enterprise subscription.",
   },
 
   // 4. Plans & Billing

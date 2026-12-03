@@ -144,9 +144,9 @@ export default function NexusEdgePage() {
                 tag: "Managed Care",
               },
               {
-                title: "Optional Nexus Sense add-on",
-                desc: "Ready to pair with optional connected workplace devices when your business wants alerts or status checks.",
-                tag: "Expandable",
+                title: "Nexus Sense & Bot ready (Closed Beta)",
+                desc: "Planned eligible subscription tier for connected Nexus Sense and Nexus Bot deployments as they advance beyond Closed Beta.",
+                tag: "Closed Beta",
               },
             ].map((b, i) => (
               <BentoCard key={i} className="p-6 flex flex-col justify-between" delay={i * 60}>

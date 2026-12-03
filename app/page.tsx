@@ -17,6 +17,7 @@ import { NexusTaskProgress } from "@/components/nexus-visuals/nexus-task-progres
 import { NexusConnectionsAndSense } from "@/components/nexus-visuals/nexus-sense-panel"
 import { NexusCloudEmblem, NexusEdgeEmblem, NexusEnterpriseEmblem } from "@/components/nexus-visuals/nexus-package-emblems"
 import { ClientLogosSection } from "@/components/client-logos-section"
+import { NexusEcosystemSection } from "@/components/nexus-visuals/nexus-ecosystem-section"
 import { NexusTeamInfographic } from "@/components/nexus-visuals/nexus-team-infographic"
 import { NexusWorkflowInfographic, NexusMultiLocationInfographic } from "@/components/nexus-visuals/nexus-workflow-infographic"
 import { IndustryQuickPreviewModal } from "@/components/industry-quick-preview"
@@ -203,6 +204,9 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ── 2B. NEXUS ECOSYSTEM (PLATFORM, SENSE, BOT) ──────────────────────── */}
+      <NexusEcosystemSection />
+
       {/* ── 3. WHAT NEXUS IS & AI SPECIALIST TEAM ───────────────────────────── */}
       <section id="ai-team" className="py-24 sm:py-28 px-6 md:px-12 lg:px-20 border-t border-black/8 bg-white">
         <div className="max-w-6xl mx-auto space-y-12">
@@ -379,7 +383,7 @@ export default function HomePage() {
               {"Works with the tools you already use."}
             </RevealText>
             <p className="mt-4 text-xs sm:text-sm text-black/65 max-w-xl mx-auto leading-relaxed">
-              You don&apos;t have to start over. Tell us which software your business uses, and we&apos;ll help identify practical ways Nexus can work with it — plus optional connected devices when your physical space needs it.
+              You don&apos;t have to start over. Tell us which software your business uses, and we&apos;ll help identify practical ways Nexus can work with it — alongside our upcoming Nexus Sense physical-space devices.
             </p>
           </div>
 

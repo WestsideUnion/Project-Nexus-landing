@@ -240,8 +240,12 @@ export function PlanComparisonVisual() {
       cells: [<CheckBadge key="c" />, <CheckBadge key="e" />, <CheckBadge key="n" />],
     },
     {
-      label: "Optional Nexus Sense devices",
-      cells: [<CheckBadge key="c" />, <CheckBadge key="e" />, <CheckBadge key="n" />],
+      label: "Nexus Sense & Bot hardware (Closed Beta)",
+      cells: [
+        <DashBadge key="c" />,
+        <span key="e" className="text-[11px] font-mono text-black/65">Eligible (Planned)</span>,
+        <span key="n" className="text-[11px] font-mono text-black/65">Eligible (Planned)</span>,
+      ],
     },
   ]
 

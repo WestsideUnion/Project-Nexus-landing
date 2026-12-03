@@ -131,15 +131,15 @@ export function NexusConnectionsAndSense() {
         </div>
       </div>
 
-      {/* ── PANEL B: OPTIONAL CONNECTED DEVICES (NEXUS SENSE) ──────────────── */}
+      {/* ── PANEL B: UPCOMING PHYSICAL DEVICES (NEXUS SENSE) ──────────────── */}
       <div className="p-7 sm:p-9 rounded-2xl bg-white border border-black/7 shadow-sm flex flex-col justify-between">
         <div>
           <div className="flex items-center justify-between mb-4">
             <span className="font-mono text-[10px] tracking-widest uppercase text-black/50 font-semibold">
-              OPTIONAL CONNECTED DEVICES
+              UPCOMING PHYSICAL DEVICES
             </span>
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] tracking-widest bg-black/5 text-black/70 border border-black/10 font-mono">
-              OPTIONAL ADD-ON
+            <span className="px-2.5 py-0.5 rounded-full text-[10px] tracking-widest bg-amber-50 text-amber-800 border border-amber-200/80 font-mono font-medium">
+              CLOSED BETA — APPLICATIONS OPEN
             </span>
           </div>
 
@@ -148,7 +148,7 @@ export function NexusConnectionsAndSense() {
           </div>
 
           <p className="text-xs sm:text-sm text-black/65 leading-relaxed mb-6">
-            <strong>Nexus Sense</strong> is a connected-device option within the Nexus ecosystem, helping bring information from physical spaces into the Nexus experience where supported. Talk to us about current availability, compatible monitoring scenarios and installation needs.
+            <strong>Nexus Sense</strong> is an upcoming family of proprietary connected sensing products currently in development—separate from our software integrations. It is intended to bring authorized physical-space insights into your Nexus Platform workflows.
           </p>
 
           <div className="space-y-3 mb-6">
@@ -176,14 +176,14 @@ export function NexusConnectionsAndSense() {
 
         <div className="pt-5 border-t border-black/6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <p className="text-[11px] text-black/50 leading-relaxed">
-            Nexus Sense is an optional add-on separate from Cloud, Edge, and Enterprise plans. Equipment, installation and monitoring are quoted by use case.
+            Closed Beta — Applications Open (not yet commercially available). Planned lease and purchase options will pair with an eligible Nexus Edge or Nexus Enterprise subscription.
           </p>
-          <a
-            href="#contact"
-            className="text-xs font-medium text-black hover:opacity-75 transition-opacity underline underline-offset-4 whitespace-nowrap"
+          <Link
+            href="/nexus-sense"
+            className="text-xs font-medium text-nx-accent hover:opacity-80 transition-opacity underline underline-offset-4 whitespace-nowrap"
           >
-            Ask About Nexus Sense →
-          </a>
+            Discover Nexus Sense →
+          </Link>
         </div>
       </div>
     </div>

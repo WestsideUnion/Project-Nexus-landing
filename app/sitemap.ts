@@ -10,6 +10,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/pricing", changeFrequency: "weekly" as const, priority: 0.9 },
     { path: "/industries", changeFrequency: "weekly" as const, priority: 0.9 },
     { path: "/nexus-edge", changeFrequency: "monthly" as const, priority: 0.8 },
+    { path: "/nexus-sense", changeFrequency: "monthly" as const, priority: 0.7 },
+    { path: "/nexus-bot", changeFrequency: "monthly" as const, priority: 0.7 },
     { path: "/start-business-canada", changeFrequency: "monthly" as const, priority: 0.8 },
     { path: "/connections", changeFrequency: "monthly" as const, priority: 0.7 },
     { path: "/faq", changeFrequency: "monthly" as const, priority: 0.7 },
