@@ -2,7 +2,8 @@
 
 import React, { useState } from "react"
 import Link from "next/link"
-import { Bot, FlaskConical, MessageSquare, Compass, Layers, ShieldCheck, Camera, ArrowRight } from "lucide-react"
+import Image from "next/image"
+import { Bot, FlaskConical, MessageSquare, Compass, Layers, ShieldCheck, ArrowRight } from "lucide-react"
 import { MobileNav } from "@/components/mobile-nav"
 import { SiteFooter } from "@/components/site-footer"
 import { RevealText } from "@/components/reveal-text"
@@ -105,23 +106,32 @@ export default function NexusBotPage() {
             </div>
           </div>
 
-          {/* Clean placeholder for future approved prototype media */}
+          {/* Approved Prototype Demonstration Image */}
           <div className="lg:col-span-6">
-            <div className="rounded-2xl border border-dashed border-black/15 bg-white p-8 sm:p-12 text-center space-y-4 shadow-2xs">
-              <div className="w-14 h-14 rounded-2xl bg-nx-alt border border-black/8 flex items-center justify-center mx-auto">
-                <Camera className="w-6 h-6 text-black/40" aria-hidden="true" />
-              </div>
-              <div className="space-y-1.5 max-w-sm mx-auto">
-                <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-widest bg-amber-50 text-amber-800 border border-amber-200/80">
-                  Prototype Media Placeholder
+            <div className="rounded-2xl border border-black/8 bg-white p-5 sm:p-6 shadow-sm space-y-4">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-black/50">
+                  Approved Prototype Demonstration
                 </span>
-                <h3 className="text-base font-medium text-nx-ink pt-1">
-                  Approved Prototype Demonstrations
-                </h3>
-                <p className="text-xs text-black/55 leading-relaxed">
-                  Verified photographs, demonstration videos, and field notes will be published here once prototype milestones are approved for public preview.
-                </p>
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-amber-50 text-amber-800 border border-amber-200/80">
+                  Closed Beta R&amp;D
+                </span>
               </div>
+
+              <div className="relative w-full h-[380px] sm:h-[440px] rounded-xl bg-gradient-to-b from-nx-alt/60 to-white border border-black/6 overflow-hidden">
+                <Image
+                  src="/images/nexus-bot-prototype.jpg"
+                  alt="Nexus Bot experimental prototype unit"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover object-top"
+                  priority
+                />
+              </div>
+
+              <p className="text-[11px] text-black/55 leading-relaxed">
+                Early experimental Nexus Bot prototype shown for demonstration purposes. Hardware design, capabilities, and specifications remain in active development and are not final.
+              </p>
             </div>
           </div>
         </div>
