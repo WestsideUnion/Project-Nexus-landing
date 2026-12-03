@@ -114,9 +114,9 @@ export function MobileNav() {
 
   const contactHref =
     pathname === "/connections" ||
-    pathname === "/" ||
-    pathname === "/nexus-sense" ||
-    pathname === "/nexus-bot"
+      pathname === "/" ||
+      pathname === "/nexus-sense" ||
+      pathname === "/nexus-bot"
       ? "#contact"
       : "/#contact"
 
@@ -156,17 +156,15 @@ export function MobileNav() {
                 onClick={() => toggleDesktopMenu("products")}
                 aria-expanded={desktopMenu === "products"}
                 aria-haspopup="true"
-                className={`inline-flex items-center gap-1 text-xs sm:text-sm transition-colors duration-200 tracking-wide whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-black/30 rounded-lg px-2.5 py-1.5 cursor-pointer ${
-                  isProductsActive || desktopMenu === "products"
-                    ? "text-nx-ink font-medium bg-black/6"
-                    : "text-black/70 hover:text-black hover:bg-black/4"
-                }`}
+                className={`inline-flex items-center gap-1 text-xs sm:text-sm transition-colors duration-200 tracking-wide whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-black/30 rounded-lg px-2.5 py-1.5 cursor-pointer ${isProductsActive || desktopMenu === "products"
+                  ? "text-nx-ink font-medium bg-black/6"
+                  : "text-black/70 hover:text-black hover:bg-black/4"
+                  }`}
               >
                 <span>Products</span>
                 <ChevronDown
-                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                    desktopMenu === "products" ? "rotate-180" : ""
-                  }`}
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${desktopMenu === "products" ? "rotate-180" : ""
+                    }`}
                   aria-hidden="true"
                 />
               </button>
@@ -182,17 +180,15 @@ export function MobileNav() {
                 onClick={() => toggleDesktopMenu("solutions")}
                 aria-expanded={desktopMenu === "solutions"}
                 aria-haspopup="true"
-                className={`inline-flex items-center gap-1 text-xs sm:text-sm transition-colors duration-200 tracking-wide whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-black/30 rounded-lg px-2.5 py-1.5 cursor-pointer ${
-                  desktopMenu === "solutions"
-                    ? "text-nx-ink font-medium bg-black/6"
-                    : "text-black/70 hover:text-black hover:bg-black/4"
-                }`}
+                className={`inline-flex items-center gap-1 text-xs sm:text-sm transition-colors duration-200 tracking-wide whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-black/30 rounded-lg px-2.5 py-1.5 cursor-pointer ${desktopMenu === "solutions"
+                  ? "text-nx-ink font-medium bg-black/6"
+                  : "text-black/70 hover:text-black hover:bg-black/4"
+                  }`}
               >
                 <span>Solutions</span>
                 <ChevronDown
-                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                    desktopMenu === "solutions" ? "rotate-180" : ""
-                  }`}
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${desktopMenu === "solutions" ? "rotate-180" : ""
+                    }`}
                   aria-hidden="true"
                 />
               </button>
@@ -208,17 +204,15 @@ export function MobileNav() {
                 onClick={() => toggleDesktopMenu("industries")}
                 aria-expanded={desktopMenu === "industries"}
                 aria-haspopup="true"
-                className={`inline-flex items-center gap-1 text-xs sm:text-sm transition-colors duration-200 tracking-wide whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-black/30 rounded-lg px-2.5 py-1.5 cursor-pointer ${
-                  isIndustriesActive || desktopMenu === "industries"
-                    ? "text-nx-ink font-medium bg-black/6"
-                    : "text-black/70 hover:text-black hover:bg-black/4"
-                }`}
+                className={`inline-flex items-center gap-1 text-xs sm:text-sm transition-colors duration-200 tracking-wide whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-black/30 rounded-lg px-2.5 py-1.5 cursor-pointer ${isIndustriesActive || desktopMenu === "industries"
+                  ? "text-nx-ink font-medium bg-black/6"
+                  : "text-black/70 hover:text-black hover:bg-black/4"
+                  }`}
               >
                 <span>Industries</span>
                 <ChevronDown
-                  className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                    desktopMenu === "industries" ? "rotate-180" : ""
-                  }`}
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${desktopMenu === "industries" ? "rotate-180" : ""
+                    }`}
                   aria-hidden="true"
                 />
               </button>
@@ -229,11 +223,10 @@ export function MobileNav() {
               href="/connections"
               onClick={closeAll}
               aria-current={pathname === "/connections" ? "page" : undefined}
-              className={`text-xs sm:text-sm transition-colors duration-200 tracking-wide whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-black/30 rounded-lg px-2.5 py-1.5 ${
-                pathname === "/connections"
-                  ? "text-nx-ink font-medium bg-black/6"
-                  : "text-black/70 hover:text-black hover:bg-black/4"
-              }`}
+              className={`text-xs sm:text-sm transition-colors duration-200 tracking-wide whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-black/30 rounded-lg px-2.5 py-1.5 ${pathname === "/connections"
+                ? "text-nx-ink font-medium bg-black/6"
+                : "text-black/70 hover:text-black hover:bg-black/4"
+                }`}
             >
               Integrations
             </Link>
@@ -243,11 +236,10 @@ export function MobileNav() {
               href="/pricing"
               onClick={closeAll}
               aria-current={pathname === "/pricing" ? "page" : undefined}
-              className={`text-xs sm:text-sm transition-colors duration-200 tracking-wide whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-black/30 rounded-lg px-2.5 py-1.5 ${
-                pathname === "/pricing"
-                  ? "text-nx-ink font-medium bg-black/6"
-                  : "text-black/70 hover:text-black hover:bg-black/4"
-              }`}
+              className={`text-xs sm:text-sm transition-colors duration-200 tracking-wide whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-black/30 rounded-lg px-2.5 py-1.5 ${pathname === "/pricing"
+                ? "text-nx-ink font-medium bg-black/6"
+                : "text-black/70 hover:text-black hover:bg-black/4"
+                }`}
             >
               Pricing
             </Link>
@@ -518,9 +510,8 @@ export function MobileNav() {
                 >
                   <span>Products</span>
                   <ChevronDown
-                    className={`w-4 h-4 text-black/60 transition-transform ${
-                      mobileAccordion === "products" ? "rotate-180" : ""
-                    }`}
+                    className={`w-4 h-4 text-black/60 transition-transform ${mobileAccordion === "products" ? "rotate-180" : ""
+                      }`}
                     aria-hidden="true"
                   />
                 </button>
@@ -579,9 +570,8 @@ export function MobileNav() {
                 >
                   <span>Solutions</span>
                   <ChevronDown
-                    className={`w-4 h-4 text-black/60 transition-transform ${
-                      mobileAccordion === "solutions" ? "rotate-180" : ""
-                    }`}
+                    className={`w-4 h-4 text-black/60 transition-transform ${mobileAccordion === "solutions" ? "rotate-180" : ""
+                      }`}
                     aria-hidden="true"
                   />
                 </button>
@@ -611,9 +601,8 @@ export function MobileNav() {
                 >
                   <span>Industries</span>
                   <ChevronDown
-                    className={`w-4 h-4 text-black/60 transition-transform ${
-                      mobileAccordion === "industries" ? "rotate-180" : ""
-                    }`}
+                    className={`w-4 h-4 text-black/60 transition-transform ${mobileAccordion === "industries" ? "rotate-180" : ""
+                      }`}
                     aria-hidden="true"
                   />
                 </button>
@@ -652,22 +641,20 @@ export function MobileNav() {
               <Link
                 href="/connections"
                 onClick={closeAll}
-                className={`min-h-[44px] px-4 py-2.5 text-sm rounded-xl flex items-center transition-colors ${
-                  pathname === "/connections"
-                    ? "text-nx-ink font-medium bg-black/6"
-                    : "text-black/80 hover:text-black hover:bg-black/4"
-                }`}
+                className={`min-h-[44px] px-4 py-2.5 text-sm rounded-xl flex items-center transition-colors ${pathname === "/connections"
+                  ? "text-nx-ink font-medium bg-black/6"
+                  : "text-black/80 hover:text-black hover:bg-black/4"
+                  }`}
               >
                 Integrations
               </Link>
               <Link
                 href="/pricing"
                 onClick={closeAll}
-                className={`min-h-[44px] px-4 py-2.5 text-sm rounded-xl flex items-center transition-colors ${
-                  pathname === "/pricing"
-                    ? "text-nx-ink font-medium bg-black/6"
-                    : "text-black/80 hover:text-black hover:bg-black/4"
-                }`}
+                className={`min-h-[44px] px-4 py-2.5 text-sm rounded-xl flex items-center transition-colors ${pathname === "/pricing"
+                  ? "text-nx-ink font-medium bg-black/6"
+                  : "text-black/80 hover:text-black hover:bg-black/4"
+                  }`}
               >
                 Pricing
               </Link>

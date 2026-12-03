@@ -84,11 +84,10 @@ export function PricingTierArchitectureVisual() {
                 key={t.id}
                 type="button"
                 onClick={() => setSelectedId(t.id)}
-                className={`px-3.5 py-1.5 rounded-lg text-xs transition-all cursor-pointer ${
-                  isSelected
-                    ? "bg-nx-accent text-nx-accent-text font-medium shadow-2xs"
-                    : "text-black/60 hover:text-black"
-                }`}
+                className={`px-3.5 py-1.5 rounded-lg text-xs transition-all cursor-pointer ${isSelected
+                  ? "bg-nx-accent text-nx-accent-text font-medium shadow-2xs"
+                  : "text-black/60 hover:text-black"
+                  }`}
               >
                 {t.name.replace("Nexus ", "")}
               </button>
@@ -184,9 +183,8 @@ function Meter({ level, dark = false }: { level: number; dark?: boolean }) {
       {[1, 2, 3, 4].map((n) => (
         <span
           key={n}
-          className={`h-2 w-5 sm:w-6 rounded-full ${
-            n <= level ? (dark ? "bg-nx-accent" : "bg-emerald-600") : "bg-black/10"
-          }`}
+          className={`h-2 w-5 sm:w-6 rounded-full ${n <= level ? (dark ? "bg-nx-accent" : "bg-emerald-600") : "bg-black/10"
+            }`}
         />
       ))}
     </div>
@@ -527,11 +525,10 @@ export function UpgradePathVisual() {
         {stops.map((s) => (
           <div
             key={s.name}
-            className={`rounded-xl border p-5 flex flex-col justify-between gap-4 ${
-              s.featured
-                ? "bg-nx-accent-soft text-nx-ink border-nx-accent/35 shadow-xs"
-                : "bg-nx-alt text-nx-ink border-black/6"
-            }`}
+            className={`rounded-xl border p-5 flex flex-col justify-between gap-4 ${s.featured
+              ? "bg-nx-accent-soft text-nx-ink border-nx-accent/35 shadow-xs"
+              : "bg-nx-alt text-nx-ink border-black/6"
+              }`}
           >
             <div className="flex items-center justify-between">
               <div>
