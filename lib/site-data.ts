@@ -3999,7 +3999,7 @@ export const ALL_FAQS: FaqItemData[] = [
     category: "Plans & Billing",
     question: "What currency are prices in, and are taxes included?",
     answer:
-      "All prices are shown in Canadian dollars (CAD) and exclude applicable taxes. Some third-party software, integrations, premium usage or custom implementation may require additional costs, which are identified in your proposal before work begins.",
+      "Prices are shown in CAD for Canada or USD for the United States and exclude applicable taxes. Availability and service scope vary by location. Additional integrations, communication usage, and implementation services may have separate charges, which are identified in your proposal before work begins.",
   },
 
   // 5. Start Your Business — Canada

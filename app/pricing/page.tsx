@@ -145,11 +145,6 @@ export default function PricingPage() {
           <p className="text-xs text-black/45 font-mono pt-1 max-w-xl mx-auto">
             {regionalPricing.disclosure}
           </p>
-          {regionalPricing.availabilityNotice && (
-            <div className="max-w-xl mx-auto px-4 py-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-[11px] text-amber-950">
-              {regionalPricing.availabilityNotice}
-            </div>
-          )}
         </div>
         <div className="max-w-5xl mx-auto mt-12">
           <PricingTierArchitectureVisual />

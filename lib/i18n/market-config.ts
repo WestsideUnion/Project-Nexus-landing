@@ -141,7 +141,6 @@ export interface RegionalPackagePricingSet {
   currency: SupportedCurrencyCode
   isCommerciallyAvailable: boolean
   disclosure: string
-  availabilityNotice?: string
   addOnsPublished: boolean
   cloud: RegionalPackageTierPrice
   edge: RegionalPackageTierPrice
@@ -217,8 +216,6 @@ export const REGIONAL_PACKAGE_PRICING: Record<
     currency: "USD",
     isCommerciallyAvailable: false,
     disclosure: SHARED_PRICING_DISCLOSURE,
-    availabilityNotice:
-      "US pricing reflects our planned introductory offer (Price Book v1.1). Public US availability, billing, tax treatment, and service commitments remain pending launch approval.",
     addOnsPublished: NEXUS_PRICE_BOOK_V1_1.US.addOnsPublished,
     cloud: {
       isApproved: true,
@@ -258,7 +255,7 @@ export const REGIONAL_PACKAGE_PRICING: Record<
         NEXUS_PRICE_BOOK_V1_1.US.plans.edge.mandatorySetupMinor ?? 119900,
         "USD",
         "en-US"
-      )} one-time setup · pending US launch approval`,
+      )} one-time setup · 12-month agreement`,
     },
     enterprise: {
       isApproved: true,

@@ -429,18 +429,6 @@ export function NexusBusinessImpactPreview({
                   </div>
                 </div>
               </div>
-
-              {regionalPricing.availabilityNotice && (
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-amber-50/70 border border-amber-200/70 text-[11px] text-amber-950">
-                  <span>{regionalPricing.availabilityNotice}</span>
-                  <a
-                    href="#contact"
-                    className="shrink-0 font-medium underline underline-offset-2 hover:opacity-80"
-                  >
-                    Request US Launch Info →
-                  </a>
-                </div>
-              )}
             </div>
           ) : (
             <div className="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
