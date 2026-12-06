@@ -20,6 +20,7 @@
 import {
   MARKET_PROFILES,
   MarketCountryCode,
+  REGIONAL_PACKAGE_PRICING,
   SupportedCurrencyCode,
   SupportedLocale,
   formatLocaleCurrency,
@@ -280,12 +281,36 @@ export interface CalculatedBusinessImpact {
   totalManualHours: number
   totalWithNexusHours: number
   totalRecoveredHours: number
+  /** Percentage of manual baseline workflow hours recovered: (recovered / manual) * 100 */
+  timeReductionPct: number
   totalNexusCosts: number | null
   financials: FinancialBenefitCategories
   categories: CalculatedTaskCategory[]
   staffRoles: CalculatedStaffRoleSummary[]
   maxCategoryHours: number
   maxRoleHours: number
+}
+
+/**
+ * Separate US-specific illustrative hourly base wage assumptions (USD).
+ * Never auto-converted from Canadian wage data.
+ */
+const US_ILLUSTRATIVE_ROLE_WAGES: Record<string, number> = {
+  "front-desk-host": 18,
+  "shift-manager": 26,
+  "customer-service-admin": 20,
+  "marketing-coordinator": 24,
+  owner: 40,
+  "service-counter": 19,
+  "lead-technician": 29,
+  "sales-associate": 17,
+  "service-advisor": 22,
+  "store-manager": 28,
+  "intake-reception": 21,
+  "senior-advisor": 42,
+  "admin-coordinator": 22,
+  "office-manager": 29,
+  "practice-lead": 46,
 }
 
 /**
@@ -317,6 +342,10 @@ export function calculateBusinessImpact(
         const netMinutesRecoveredPerTask = Math.max(0, manualMin - withNexusMin)
 
         const baseWageOverride = overrides?.roleBaseWages?.[role.roleId]
+        const marketDefaultWage =
+          countryCode === "US" && typeof US_ILLUSTRATIVE_ROLE_WAGES[role.roleId] === "number"
+            ? US_ILLUSTRATIVE_ROLE_WAGES[role.roleId]
+            : role.laborCost.baseHourlyWage
         const effectiveConfig: RoleLaborCostConfig = {
           ...role.laborCost,
           currency,
@@ -325,7 +354,7 @@ export function calculateBusinessImpact(
           baseHourlyWage:
             typeof baseWageOverride === "number"
               ? Math.max(0, baseWageOverride)
-              : role.laborCost.baseHourlyWage,
+              : marketDefaultWage,
           employerCostAllowancePct:
             role.laborCost.mode === "simple"
               ? allowancePct
@@ -433,16 +462,21 @@ export function calculateBusinessImpact(
     (sum, c) => sum + c.recoveredHours,
     0
   )
+  const timeReductionPct =
+    totalManualHours > 0 ? (totalRecoveredHours / totalManualHours) * 100 : 0
   const estimatedRecoveredLaborCapacityValue = categories.reduce(
     (sum, c) => sum + c.financialValue,
     0
   )
 
   // Separate CAD & USD pricing: never auto-convert CAD pricing into USD.
+  const regionalCloud = REGIONAL_PACKAGE_PRICING[countryCode].cloud
   const nexusSub =
     countryCode === dataset.countryCode
       ? dataset.nexusSubscriptionCost
-      : market.pricing.sampleMonthlySubscriptionAmount
+      : regionalCloud.isApproved
+        ? regionalCloud.monthlyAmount
+        : null
   const otherCosts = Math.max(0, dataset.otherKnownNexusCosts)
   const totalNexusCosts = nexusSub !== null ? Math.max(0, nexusSub) + otherCosts : null
 
@@ -477,6 +511,7 @@ export function calculateBusinessImpact(
     totalManualHours,
     totalWithNexusHours,
     totalRecoveredHours,
+    timeReductionPct,
     totalNexusCosts,
     financials: {
       currency,

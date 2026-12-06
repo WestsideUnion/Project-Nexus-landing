@@ -18,6 +18,8 @@ import {
   AddOnsVisual,
 } from "@/components/pricing-visuals"
 import { NexusOutcomeSummary } from "@/components/nexus-visuals/nexus-outcome-summary"
+import { useMarket } from "@/components/market-provider"
+import { MarketSelector } from "@/components/market-selector"
 import {
   PACKAGES,
   PILOT_TERMS,
@@ -30,6 +32,7 @@ type PlanOption = "cloud" | "edge" | "enterprise"
 
 export default function PricingPage() {
   const [billingCycle, setBillingCycle] = useState<"monthly" | "annual">("monthly")
+  const { regionalPricing } = useMarket()
 
   // ROI Calculator state
   const [roi, setRoi] = useState({
@@ -114,8 +117,11 @@ export default function PricingPage() {
           <p className="text-sm sm:text-base text-black/65 max-w-2xl mx-auto leading-relaxed font-light">
             Start with <strong>Nexus Cloud</strong> ($0 mandatory setup), step up to <strong>Nexus Edge</strong> for dedicated capacity, or tailor <strong>Nexus Enterprise</strong> around multi-location operations.
           </p>
-          <p className="text-xs text-black/40 font-mono pt-1">
-            All prices are shown in Canadian dollars and exclude applicable taxes.
+          <div className="pt-2">
+            <MarketSelector showRegionSelect={false} />
+          </div>
+          <p className="text-xs text-black/45 font-mono pt-1 max-w-xl mx-auto">
+            {regionalPricing.disclosure}
           </p>
         </div>
         <div className="max-w-5xl mx-auto mt-12">
@@ -156,13 +162,17 @@ export default function PricingPage() {
                   <NexusCloudEmblem className="w-12 h-12" />
                 </div>
                 <div className="flex items-baseline gap-1">
-                  <span className="text-4xl font-light">
-                    CAD ${billingCycle === "annual" ? PACKAGES.cloud.annualMonthlyCad : PACKAGES.cloud.monthlyCad}
+                  <span className={regionalPricing.cloud.isApproved ? "text-4xl font-light" : "text-2xl font-medium text-nx-ink"}>
+                    {regionalPricing.cloud.isApproved
+                      ? `CAD $${billingCycle === "annual" ? PACKAGES.cloud.annualMonthlyCad : PACKAGES.cloud.monthlyCad}`
+                      : regionalPricing.cloud.priceDisplay}
                   </span>
-                  <span className="text-black/40 text-sm">/month</span>
+                  {regionalPricing.cloud.isApproved && (
+                    <span className="text-black/40 text-sm">/month</span>
+                  )}
                 </div>
                 <span className="mt-2 inline-block text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/60">
-                  No setup fee
+                  {regionalPricing.cloud.isApproved ? "No setup fee" : regionalPricing.cloud.setupLabel}
                 </span>
                 <p className="mt-4 text-sm text-black/70">{PACKAGES.cloud.tagline}</p>
                 <ul className="space-y-2.5 mt-5 mb-6">
@@ -192,11 +202,17 @@ export default function PricingPage() {
                   <NexusEdgeEmblem className="w-12 h-12" />
                 </div>
                 <div className="flex items-baseline gap-1">
-                  <span className="text-4xl font-light">From CAD $499</span>
-                  <span className="text-black/50 text-sm">/month</span>
+                  <span className={regionalPricing.edge.isApproved ? "text-4xl font-light" : "text-2xl font-medium text-nx-ink"}>
+                    {regionalPricing.edge.priceDisplay}
+                  </span>
+                  {regionalPricing.edge.isApproved && (
+                    <span className="text-black/50 text-sm">/month</span>
+                  )}
                 </div>
                 <span className="mt-2 inline-block text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-white border border-black/10 text-black/70">
-                  CAD $1,499 one-time setup{billingCycle === "annual" ? " · annual by quote" : ""}
+                  {regionalPricing.edge.isApproved
+                    ? `CAD $1,499 one-time setup${billingCycle === "annual" ? " · annual by quote" : ""}`
+                    : regionalPricing.edge.setupLabel}
                 </span>
                 <p className="mt-4 text-sm text-black/70">{PACKAGES.edge.tagline}</p>
                 <ul className="space-y-2.5 mt-5 mb-6">
@@ -225,9 +241,11 @@ export default function PricingPage() {
                   <div className="font-pixel text-xs tracking-widest text-black/50">NEXUS ENTERPRISE</div>
                   <NexusEnterpriseEmblem className="w-12 h-12" />
                 </div>
-                <div className="text-4xl font-light">Custom quote</div>
+                <div className={regionalPricing.enterprise.isApproved ? "text-4xl font-light" : "text-2xl font-medium text-nx-ink"}>
+                  {regionalPricing.enterprise.priceDisplay}
+                </div>
                 <span className="mt-2 inline-block text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-white border border-black/10 text-black/70">
-                  Implementation fee quoted separately
+                  {regionalPricing.enterprise.setupLabel}
                 </span>
                 <p className="mt-4 text-sm text-black/70">{PACKAGES.custom.tagline}</p>
                 <ul className="space-y-2.5 mt-5 mb-6">

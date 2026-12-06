@@ -13,6 +13,9 @@ export interface BusinessImpactMessages {
   hoursRecoveredSub: string
   capacityValueTitle: string
   capacityValueSub: string
+  timeReductionTitle: string
+  timeReductionSub: string
+  comparePricingTitle: string
   afterCostsTitle: string
   afterCostsPublishedSub: string
   afterCostsUnpublishedSub: string
@@ -25,7 +28,7 @@ export interface BusinessImpactMessages {
 
 const EN_COMMON: BusinessImpactMessages = {
   sectionTag: "BUSINESS IMPACT",
-  dataBadge: "Based on Average Client Data",
+  dataBadge: "Illustrative Business Scenario",
   heading: "See What Nexus Could Give Back to Your Business.",
   subheading:
     "From customer inquiries to daily operations, discover how Nexus could help your team recover time and focus on the work that matters.",
@@ -35,8 +38,11 @@ const EN_COMMON: BusinessImpactMessages = {
   tasksCompletedSub: "Eligible Nexus-Assisted Workflows",
   hoursRecoveredTitle: "Estimated Staff Hours Recovered",
   hoursRecoveredSub: "Net time saved after staff review",
-  capacityValueTitle: "Recovered Labor Capacity Value",
+  capacityValueTitle: "Estimated Labor Capacity Value",
   capacityValueSub: "Fully loaded employer-cost value",
+  timeReductionTitle: "Estimated Staff Time Reduction",
+  timeReductionSub: "Of manual baseline workflow hours",
+  comparePricingTitle: "Compare Your Potential Value with Nexus Pricing",
   afterCostsTitle: "Capacity Value After Nexus Costs",
   afterCostsPublishedSub: "Less sample monthly subscription",
   afterCostsUnpublishedSub: "Official USD pricing quoted per scope",

@@ -117,6 +117,113 @@ export const MARKET_PROFILES: Record<MarketCountryCode, MarketProfile> = {
   },
 }
 
+export interface RegionalPackageTierPrice {
+  isApproved: boolean
+  currency: SupportedCurrencyCode
+  monthlyAmount: number | null
+  annualMonthlyAmount: number | null
+  setupFeeAmount: number | null
+  priceDisplay: string
+  priceSubtext: string
+  setupLabel: string
+}
+
+export interface RegionalPackagePricingSet {
+  currency: SupportedCurrencyCode
+  isCommerciallyAvailable: boolean
+  disclosure: string
+  availabilityNotice?: string
+  cloud: RegionalPackageTierPrice
+  edge: RegionalPackageTierPrice
+  enterprise: RegionalPackageTierPrice
+}
+
+/**
+ * Separate CAD and USD package pricing records.
+ * - CAD prices reflect approved Canadian starting prices.
+ * - USD prices are configurable fields with `isApproved: false` until
+ *   official US commercial pricing and service terms are approved.
+ *   Never auto-convert CAD prices into USD.
+ */
+export const REGIONAL_PACKAGE_PRICING: Record<
+  MarketCountryCode,
+  RegionalPackagePricingSet
+> = {
+  CA: {
+    currency: "CAD",
+    isCommerciallyAvailable: true,
+    disclosure: "All prices are shown in Canadian dollars (CAD) and exclude applicable taxes.",
+    cloud: {
+      isApproved: true,
+      currency: "CAD",
+      monthlyAmount: 99,
+      annualMonthlyAmount: 99,
+      setupFeeAmount: 0,
+      priceDisplay: "CAD $99",
+      priceSubtext: "/month",
+      setupLabel: "No mandatory setup fee · Standard onboarding included",
+    },
+    edge: {
+      isApproved: true,
+      currency: "CAD",
+      monthlyAmount: 499,
+      annualMonthlyAmount: 499,
+      setupFeeAmount: 1499,
+      priceDisplay: "From CAD $499",
+      priceSubtext: "/month",
+      setupLabel: "CAD $1,499 one-time setup · 12-month agreement",
+    },
+    enterprise: {
+      isApproved: true,
+      currency: "CAD",
+      monthlyAmount: null,
+      annualMonthlyAmount: null,
+      setupFeeAmount: null,
+      priceDisplay: "Custom quote",
+      priceSubtext: "Scoped to your organization",
+      setupLabel: "Mandatory one-time implementation fee, quoted separately",
+    },
+  },
+  US: {
+    currency: "USD",
+    isCommerciallyAvailable: false,
+    disclosure:
+      "USD pricing is available on request. US commercial service availability is subject to regional service terms and delivery approval.",
+    availabilityNotice:
+      "Official US USD pricing has not yet been published and is not auto-converted from CAD.",
+    cloud: {
+      isApproved: false,
+      currency: "USD",
+      monthlyAmount: null,
+      annualMonthlyAmount: null,
+      setupFeeAmount: null,
+      priceDisplay: "USD Pricing Available on Request",
+      priceSubtext: "",
+      setupLabel: "Onboarding & setup details confirmed with US quote",
+    },
+    edge: {
+      isApproved: false,
+      currency: "USD",
+      monthlyAmount: null,
+      annualMonthlyAmount: null,
+      setupFeeAmount: null,
+      priceDisplay: "USD Pricing Available on Request",
+      priceSubtext: "",
+      setupLabel: "One-time setup & dedicated capacity quoted in USD",
+    },
+    enterprise: {
+      isApproved: false,
+      currency: "USD",
+      monthlyAmount: null,
+      annualMonthlyAmount: null,
+      setupFeeAmount: null,
+      priceDisplay: "USD Pricing Available on Request",
+      priceSubtext: "",
+      setupLabel: "Custom implementation fee quoted separately in USD",
+    },
+  },
+}
+
 export function formatLocaleCurrency(
   amount: number,
   currency: SupportedCurrencyCode,

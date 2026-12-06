@@ -23,9 +23,12 @@ import { NexusEcosystemSection } from "@/components/nexus-visuals/nexus-ecosyste
 import { NexusTeamInfographic } from "@/components/nexus-visuals/nexus-team-infographic"
 import { NexusWorkflowInfographic, NexusMultiLocationInfographic } from "@/components/nexus-visuals/nexus-workflow-infographic"
 import { IndustryQuickPreviewModal } from "@/components/industry-quick-preview"
+import { useMarket } from "@/components/market-provider"
+import { MarketSelector } from "@/components/market-selector"
 
 export default function HomePage() {
   const [previewIndustry, setPreviewIndustry] = useState<IndustryDetail | null>(null)
+  const { regionalPricing } = useMarket()
 
   const handleMouse = (e: React.MouseEvent<HTMLDivElement>) => {
     const el = e.currentTarget
@@ -412,8 +415,11 @@ export default function HomePage() {
             <p className="mt-3 text-xs sm:text-sm text-black/60 max-w-xl leading-relaxed">
               Start with Cloud, explore the greater flexibility of Edge, or create an Enterprise solution around your organization. Choose the service approach that suits your work today.
             </p>
-            <p className="mt-2 text-[11px] text-black/45 font-mono">
-              All prices are shown in Canadian dollars and exclude applicable taxes.
+            <div className="mt-4">
+              <MarketSelector showRegionSelect={false} />
+            </div>
+            <p className="mt-2.5 text-[11px] text-black/45 font-mono max-w-xl">
+              {regionalPricing.disclosure}
             </p>
           </div>
 
@@ -426,11 +432,15 @@ export default function HomePage() {
                   <NexusCloudEmblem className="w-10 h-10" />
                 </div>
                 <div className="flex items-baseline gap-1 mb-1">
-                  <span className="text-3xl font-light">{PACKAGES.cloud.priceDisplay}</span>
-                  <span className="text-black/40 text-sm">{PACKAGES.cloud.priceSubtext}</span>
+                  <span className={regionalPricing.cloud.isApproved ? "text-3xl font-light" : "text-xl font-medium text-nx-ink"}>
+                    {regionalPricing.cloud.priceDisplay}
+                  </span>
+                  {regionalPricing.cloud.priceSubtext && (
+                    <span className="text-black/40 text-sm">{regionalPricing.cloud.priceSubtext}</span>
+                  )}
                 </div>
                 <p className="text-[11px] text-emerald-800 font-medium mb-3">
-                  No mandatory setup fee · Standard onboarding included
+                  {regionalPricing.cloud.setupLabel}
                 </p>
 
                 <p className="text-xs text-black/85 font-medium mb-1 leading-relaxed">
@@ -473,10 +483,14 @@ export default function HomePage() {
                   <NexusEdgeEmblem className="w-10 h-10" />
                 </div>
                 <div className="flex items-baseline gap-1 mb-1">
-                  <span className="text-3xl font-light">{PACKAGES.edge.priceDisplay}</span>
-                  <span className="text-black/50 text-sm">{PACKAGES.edge.priceSubtext}</span>
+                  <span className={regionalPricing.edge.isApproved ? "text-3xl font-light" : "text-xl font-medium text-nx-ink"}>
+                    {regionalPricing.edge.priceDisplay}
+                  </span>
+                  {regionalPricing.edge.priceSubtext && (
+                    <span className="text-black/50 text-sm">{regionalPricing.edge.priceSubtext}</span>
+                  )}
                 </div>
-                <p className="text-[11px] text-black/60 mb-3">{PACKAGES.edge.onboardingLabel}</p>
+                <p className="text-[11px] text-black/60 mb-3">{regionalPricing.edge.setupLabel}</p>
 
                 <p className="text-xs text-black/85 font-medium mb-1 leading-relaxed">
                   {PACKAGES.edge.tagline}
@@ -513,9 +527,11 @@ export default function HomePage() {
                   <NexusEnterpriseEmblem className="w-10 h-10" />
                 </div>
                 <div className="flex items-baseline gap-1 mb-1">
-                  <span className="text-3xl font-light">{PACKAGES.custom.priceDisplay}</span>
+                  <span className={regionalPricing.enterprise.isApproved ? "text-3xl font-light" : "text-xl font-medium text-nx-ink"}>
+                    {regionalPricing.enterprise.priceDisplay}
+                  </span>
                 </div>
-                <p className="text-[11px] text-black/50 mb-3">{PACKAGES.custom.onboardingLabel}</p>
+                <p className="text-[11px] text-black/50 mb-3">{regionalPricing.enterprise.setupLabel}</p>
 
                 <p className="text-xs text-black/85 font-medium mb-1 leading-relaxed">
                   {PACKAGES.custom.tagline}
