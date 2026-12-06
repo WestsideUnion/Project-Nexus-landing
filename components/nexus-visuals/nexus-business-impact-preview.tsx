@@ -67,8 +67,9 @@ function MetricInfoButton({
           id={id}
           role="region"
           aria-label={label}
-          className={`absolute z-40 top-full mt-1.5 w-64 sm:w-72 p-3 rounded-xl bg-nx-ink text-white text-[11px] leading-relaxed shadow-xl border border-white/10 ${align === "left" ? "left-0" : "right-0"
-            }`}
+          className={`absolute z-40 top-full mt-1.5 w-64 sm:w-72 p-3 rounded-xl bg-nx-ink text-white text-[11px] leading-relaxed shadow-xl border border-white/10 ${
+            align === "left" ? "left-0" : "right-0"
+          }`}
         >
           {text}
         </div>
@@ -157,21 +158,21 @@ export function NexusBusinessImpactPreview({
   const comparisonItems =
     comparisonMode === "category"
       ? calculated.categories.map((c) => ({
-        id: c.id,
-        label: c.label,
-        sublabel: `${c.eligibleCompletedTasks} tasks`,
-        beforeHours: c.manualHours,
-        withNexusHours: c.withNexusHours,
-        recoveredHours: c.recoveredHours,
-      }))
+          id: c.id,
+          label: c.label,
+          sublabel: `${c.eligibleCompletedTasks} tasks`,
+          beforeHours: c.manualHours,
+          withNexusHours: c.withNexusHours,
+          recoveredHours: c.recoveredHours,
+        }))
       : calculated.staffRoles.map((r) => ({
-        id: r.roleId,
-        label: r.roleTitle,
-        sublabel: `${formatCurrencyExact(r.fullyLoadedHourlyCost, calculated.currency, calculated.locale)}/hr loaded`,
-        beforeHours: r.manualHours,
-        withNexusHours: r.withNexusHours,
-        recoveredHours: r.recoveredHours,
-      }))
+          id: r.roleId,
+          label: r.roleTitle,
+          sublabel: `${formatCurrencyExact(r.fullyLoadedHourlyCost, calculated.currency, calculated.locale)}/hr loaded`,
+          beforeHours: r.manualHours,
+          withNexusHours: r.withNexusHours,
+          recoveredHours: r.recoveredHours,
+        }))
 
   const maxComparisonHours =
     comparisonMode === "category"
@@ -224,10 +225,11 @@ export function NexusBusinessImpactPreview({
                     key={code}
                     type="button"
                     onClick={() => handleCountryChange(code)}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${isSelected
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
+                      isSelected
                         ? "bg-nx-ink text-white"
                         : "text-black/60 hover:text-nx-ink hover:bg-nx-alt"
-                      }`}
+                    }`}
                   >
                     {profile.countryName} ({profile.currency})
                   </button>
@@ -266,10 +268,11 @@ export function NexusBusinessImpactPreview({
                         setSelectedIndex(idx)
                         setOpenInfoId(null)
                       }}
-                      className={`min-h-[38px] px-3.5 py-2 rounded-xl text-xs font-medium transition-all motion-reduce:transition-none cursor-pointer whitespace-nowrap ${isSelected
+                      className={`min-h-[38px] px-3.5 py-2 rounded-xl text-xs font-medium transition-all motion-reduce:transition-none cursor-pointer whitespace-nowrap ${
+                        isSelected
                           ? "bg-nx-ink text-white shadow-xs"
                           : "text-black/60 hover:text-nx-ink hover:bg-nx-alt"
-                        }`}
+                      }`}
                     >
                       {scenario.industryLabel}
                     </button>
@@ -388,10 +391,10 @@ export function NexusBusinessImpactPreview({
               <div className="text-3xl font-medium text-emerald-950 tracking-tight tabular-nums">
                 {calculated.financials.estimatedCapacityValueAfterNexusCosts !== null
                   ? formatCurrencyWhole(
-                    calculated.financials.estimatedCapacityValueAfterNexusCosts,
-                    calculated.currency,
-                    calculated.locale
-                  )
+                      calculated.financials.estimatedCapacityValueAfterNexusCosts,
+                      calculated.currency,
+                      calculated.locale
+                    )
                   : "Custom USD"}
               </div>
               <p className="text-xs text-emerald-900/75 mt-1">
@@ -526,20 +529,22 @@ export function NexusBusinessImpactPreview({
                 <button
                   type="button"
                   onClick={() => setComparisonMode("category")}
-                  className={`px-3 py-1.5 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${comparisonMode === "category"
+                  className={`px-3 py-1.5 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
+                    comparisonMode === "category"
                       ? "bg-white text-nx-ink shadow-2xs border border-black/8"
                       : "text-black/55 hover:text-nx-ink"
-                    }`}
+                  }`}
                 >
                   By task category
                 </button>
                 <button
                   type="button"
                   onClick={() => setComparisonMode("role")}
-                  className={`px-3 py-1.5 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${comparisonMode === "role"
+                  className={`px-3 py-1.5 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
+                    comparisonMode === "role"
                       ? "bg-white text-nx-ink shadow-2xs border border-black/8"
                       : "text-black/55 hover:text-nx-ink"
-                    }`}
+                  }`}
                 >
                   By staff position
                 </button>
@@ -671,8 +676,9 @@ export function NexusBusinessImpactPreview({
                 >
                   <span>How these estimates were calculated</span>
                   <ChevronDown
-                    className={`w-3.5 h-3.5 transition-transform ${showMethodology ? "rotate-180" : ""
-                      }`}
+                    className={`w-3.5 h-3.5 transition-transform ${
+                      showMethodology ? "rotate-180" : ""
+                    }`}
                     aria-hidden="true"
                   />
                 </button>
