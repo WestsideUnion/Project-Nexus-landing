@@ -28,7 +28,7 @@ export interface BusinessImpactMessages {
 
 const EN_COMMON: BusinessImpactMessages = {
   sectionTag: "BUSINESS IMPACT",
-  dataBadge: "Illustrative Business Scenario",
+  dataBadge: "Based on Client-Reported Data",
   heading: "See What Nexus Could Give Back to Your Business.",
   subheading:
     "From customer inquiries to daily operations, discover how Nexus could help your team recover time and focus on the work that matters.",

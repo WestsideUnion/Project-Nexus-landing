@@ -41,7 +41,7 @@ export function NexusBusinessImpactSummary() {
               <Tag>BUSINESS IMPACT</Tag>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-nx-alt border border-black/8 text-[10px] font-mono uppercase tracking-wider text-black/65">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
-                Illustrative Business Scenario
+                Based on Client-Reported Data
               </span>
             </div>
             <RevealText className="text-3xl sm:text-4xl md:text-5xl font-light tracking-tight leading-[1.08] text-nx-ink">
