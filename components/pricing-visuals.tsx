@@ -566,45 +566,40 @@ export function UpgradePathVisual() {
 
 const ADDON_VISUAL_CARDS = [
   {
-    category: "Business Connections",
-    startingPrice: "From CAD $19/mo",
-    setupNote: "+ one-time setup",
+    category: "Nexus Sense",
+    badge: "Closed Beta",
+    subtitle: "Intelligent Sensing",
+    description:
+      "Connected sensing devices that bring physical-space context into your authorized Nexus workflows.",
     img: "/images/addon-connections.jpg",
-    tags: ["POS & Commerce", "Booking & Calendars", "CRM & Custom APIs"],
+    href: "/nexus-sense",
+    cta: "Discover Nexus Sense",
+    tags: ["Space Awareness", "Workflow Alerts", "Edge & Enterprise"],
   },
   {
-    category: "Communication Channels",
-    startingPrice: "From CAD $19/mo",
-    setupNote: "per extra channel",
-    img: "/images/addon-channels.jpg",
-    tags: ["WhatsApp & SMS", "Email & Web Chat", "Voice Calls (In & Out)"],
-  },
-  {
-    category: "Business Expansion",
-    startingPrice: "From CAD $49/mo",
-    setupNote: "per extra location",
-    img: "/images/addon-expansion.jpg",
-    tags: ["New Store Locations", "Team Assistants", "Custom Workflows"],
-  },
-  {
-    category: "AI Usage Packs",
-    startingPrice: "CAD $15 · $35 · $65",
-    setupNote: "prepaid top-ups",
-    img: "/images/addon-credits.jpg",
-    tags: ["Starter ($15)", "Growth ($35)", "Expansion ($65)"],
+    category: "Nexus Bot",
+    badge: "Closed Beta",
+    subtitle: "Physical AI & Robotics",
+    description:
+      "Developing robotics units exploring practical, approachable roles for AI-enabled assistance in everyday business.",
+    img: "/images/nexus-bot-prototype.jpg",
+    href: "/nexus-bot",
+    cta: "Discover Nexus Bot",
+    tags: ["Physical Assistance", "Guided Operations", "Lease or Purchase"],
   },
 ] as const
 
 export function AddOnsVisual() {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
       {ADDON_VISUAL_CARDS.map((card) => (
-        <div
+        <Link
           key={card.category}
-          className="group rounded-2xl bg-nx-alt border border-black/7 overflow-hidden flex flex-col justify-between shadow-2xs hover:border-black/15 transition-all"
+          href={card.href}
+          className="group rounded-2xl bg-nx-alt border border-black/7 overflow-hidden flex flex-col justify-between shadow-2xs hover:border-black/20 transition-all"
         >
           {/* Editorial Image Header */}
-          <div className="relative h-44 overflow-hidden bg-black/5">
+          <div className="relative h-56 overflow-hidden bg-black/5">
             <img
               src={card.img}
               alt={card.category}
@@ -614,21 +609,31 @@ export function AddOnsVisual() {
               className="absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(to top, rgba(17,17,17,0.55) 0%, transparent 55%)",
+                  "linear-gradient(to top, rgba(17,17,17,0.6) 0%, transparent 55%)",
               }}
             />
-            <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider bg-white/90 backdrop-blur-xs text-nx-ink border border-black/10 shadow-2xs">
-              {card.startingPrice}
+            <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider bg-amber-50/95 backdrop-blur-xs text-amber-800 border border-amber-200/80 shadow-2xs">
+              {card.badge}
             </span>
-            <span className="absolute bottom-2.5 left-3.5 text-[10px] font-mono uppercase tracking-widest text-white/90">
-              {card.setupNote}
+            <span className="absolute bottom-3 left-4 text-[10px] font-mono uppercase tracking-widest text-white/90">
+              {card.subtitle}
             </span>
           </div>
 
-          {/* Minimal Scannable Body */}
-          <div className="p-5 space-y-3">
-            <h3 className="text-base font-medium text-nx-ink">{card.category}</h3>
-            <div className="flex flex-wrap gap-1.5">
+          {/* Scannable Body */}
+          <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
+            <div className="space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-lg font-medium text-nx-ink">{card.category}</h3>
+                <span className="text-xs font-medium text-nx-ink/70 group-hover:text-nx-ink transition-colors">
+                  {card.cta} →
+                </span>
+              </div>
+              <p className="text-xs sm:text-sm text-black/65 leading-relaxed">
+                {card.description}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-1.5 pt-1">
               {card.tags.map((t) => (
                 <span
                   key={t}
@@ -639,7 +644,7 @@ export function AddOnsVisual() {
               ))}
             </div>
           </div>
-        </div>
+        </Link>
       ))}
     </div>
   )

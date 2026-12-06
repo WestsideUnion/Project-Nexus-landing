@@ -226,7 +226,7 @@ export function IndustryQuickPreviewModal({
           <div className="rounded-xl bg-white border border-black/7 p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 shadow-2xs">
             <div className="p-3 rounded-lg bg-nx-alt border border-black/5">
               <span className="text-[9px] font-mono uppercase tracking-widest text-black/45 block mb-1">
-                Owner Question (Illustrative)
+                Owner Question
               </span>
               <p className="text-xs font-medium text-nx-ink">
                 &ldquo;{industry.illustrativeExchange.owner}&rdquo;

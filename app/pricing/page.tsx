@@ -310,10 +310,10 @@ export default function PricingPage() {
           <AddOnsVisual />
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl bg-nx-alt border border-black/7 p-5">
             <p className="text-[11px] text-black/55">
-              One-time fees cover setup &amp; testing · Monthly fees cover maintenance &amp; support · Third-party usage is separate.
+              Planned lease &amp; purchase options paired with Nexus Edge or Enterprise · Applications open for Closed Beta.
             </p>
-            <Link href="/connections" className="shrink-0 px-4 py-2.5 bg-nx-accent text-nx-accent-text text-xs font-medium rounded-xl hover:bg-nx-accent-hover transition-colors uppercase tracking-wider">
-              Explore Integrations
+            <Link href="/#ecosystem" className="shrink-0 px-4 py-2.5 bg-nx-accent text-nx-accent-text text-xs font-medium rounded-xl hover:bg-nx-accent-hover transition-colors uppercase tracking-wider">
+              Explore Ecosystem
             </Link>
           </div>
         </div>

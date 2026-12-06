@@ -227,12 +227,7 @@ export default async function IndustryDetailPage({
           {/* Left: Illustrative Exchange */}
           <div className="lg:col-span-6 p-7 sm:p-9 rounded-2xl bg-nx-alt border border-black/7 flex flex-col justify-between space-y-6">
             <div className="space-y-4">
-              <div className="flex items-center justify-between flex-wrap gap-2">
-                <Tag>EXAMPLE INTERACTION</Tag>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-black/45 bg-white px-2.5 py-0.5 rounded-full border border-black/6">
-                  Illustrative Example
-                </span>
-              </div>
+              <Tag>EXAMPLE INTERACTION</Tag>
 
               <h3 className="text-2xl font-light text-nx-ink">
                 Talk to Nexus like a capable assistant.

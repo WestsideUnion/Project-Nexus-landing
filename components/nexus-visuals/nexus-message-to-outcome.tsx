@@ -56,7 +56,7 @@ export function NexusMessageToOutcome() {
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
           <span className="text-[11px] font-mono tracking-widest text-black/60 uppercase font-semibold">
-            Illustrative Example · How Work Moves with Nexus
+            How Work Moves with Nexus
           </span>
         </div>
 
