@@ -1,11 +1,14 @@
 /**
  * ============================================================================
- * NEXUS BUSINESS IMPACT DATA MODEL & ROLE-BASED CALCULATION ENGINE (V2.3)
+ * NEXUS BUSINESS IMPACT DATA MODEL & FULLY LOADED EMPLOYER COST ENGINE (V2.4)
  *
- * Designed for dual use:
- * 1. Public Homepage Section ("Illustrative Demo Data — Not Actual Customer Results")
- * 2. Future Authenticated Customer Dashboard ("Your Business Impact This Month")
- *    — swap `DEMO_INDUSTRY_SCENARIOS` with server-authenticated tenant records.
+ * Supports two calculation modes:
+ * 1. Simple Mode (Public Homepage):
+ *    Base Hourly Wage + Configurable Hypothetical Employer Cost Allowance (%)
+ * 2. Detailed Mode (Future Authenticated Customer Dashboard):
+ *    Explicit employer cost components per role (CPP/CPP2, EI, vacation pay,
+ *    statutory holidays, WSIB/workers' comp, EHT, benefits, optional overhead),
+ *    with double-counting guards and optional explicit fully loaded override.
  *
  * CRITICAL NOTICE:
  * Public scenarios below contain purely hypothetical demonstration figures,
@@ -26,6 +29,127 @@ export type MeasurementConfidence =
 
 export type DemoIndustryId = "restaurant" | "retail" | "professional"
 
+export type LaborCostMode = "simple" | "detailed"
+
+export interface EmployerCostComponent {
+  amountPerHourCad: number
+  /** When true, this component is already included in baseHourlyWageCad and is NOT added again. */
+  includedInBaseRate?: boolean
+}
+
+export interface DetailedEmployerCostComponents {
+  /** Employer CPP and CPP2 contributions (never employee income tax withholding). */
+  cppAndCpp2?: EmployerCostComponent
+  /** Employer Employment Insurance premiums. */
+  eiPremiums?: EmployerCostComponent
+  /** Vacation pay and paid leave costs, where not already included. */
+  vacationPay?: EmployerCostComponent
+  /** Statutory holiday costs, where applicable and not already counted. */
+  statutoryHolidays?: EmployerCostComponent
+  /** WSIB or applicable provincial workers' compensation premiums. */
+  workersComp?: EmployerCostComponent
+  /** Employer Health Tax, where applicable. */
+  employerHealthTax?: EmployerCostComponent
+  /** Employer-funded health, dental, retirement, and other benefits. */
+  benefits?: EmployerCostComponent
+  /** Optional separately identified employment overhead. */
+  employmentOverhead?: EmployerCostComponent
+}
+
+export interface RoleLaborCostConfig {
+  mode: LaborCostMode
+  /** Base hourly wage or salary-equivalent hourly rate (CAD). */
+  baseHourlyWageCad: number
+  /** Simple Mode: hypothetical or configured employer cost allowance (%). */
+  employerCostAllowancePct?: number
+  /** Detailed Mode: province/jurisdiction metadata for future statutory rules. */
+  provinceCode?: string
+  /** Detailed Mode: effective date for payroll rule versioning. */
+  effectiveDate?: string
+  /** Detailed Mode: explicit fully loaded hourly cost configured by an authorized admin. */
+  explicitFullyLoadedHourlyCostCad?: number
+  /** Detailed Mode: itemized employer-paid cost components. */
+  components?: DetailedEmployerCostComponents
+}
+
+export interface ResolvedRoleLaborCost {
+  mode: LaborCostMode
+  baseHourlyWageCad: number
+  additionalEmployerCostPerHourCad: number
+  fullyLoadedHourlyCostCad: number
+  employerCostAllowancePct: number
+}
+
+/**
+ * Resolves base wage, additional employer costs, and fully loaded hourly cost.
+ * Prevents negative values and double-counting of components already included
+ * in the supplied base rate.
+ */
+export function resolveRoleLaborCost(
+  config: RoleLaborCostConfig
+): ResolvedRoleLaborCost {
+  const base = Math.max(0, config.baseHourlyWageCad)
+
+  if (config.mode === "detailed") {
+    if (
+      typeof config.explicitFullyLoadedHourlyCostCad === "number" &&
+      config.explicitFullyLoadedHourlyCostCad >= base
+    ) {
+      const fullyLoaded = config.explicitFullyLoadedHourlyCostCad
+      const additional = fullyLoaded - base
+      const pct = base > 0 ? (additional / base) * 100 : 0
+      return {
+        mode: "detailed",
+        baseHourlyWageCad: base,
+        additionalEmployerCostPerHourCad: additional,
+        fullyLoadedHourlyCostCad: fullyLoaded,
+        employerCostAllowancePct: pct,
+      }
+    }
+
+    const c = config.components ?? {}
+    const componentList: Array<EmployerCostComponent | undefined> = [
+      c.cppAndCpp2,
+      c.eiPremiums,
+      c.vacationPay,
+      c.statutoryHolidays,
+      c.workersComp,
+      c.employerHealthTax,
+      c.benefits,
+      c.employmentOverhead,
+    ]
+
+    const additional = componentList.reduce((sum, item) => {
+      if (!item || item.includedInBaseRate) return sum
+      return sum + Math.max(0, item.amountPerHourCad)
+    }, 0)
+
+    const fullyLoaded = base + additional
+    const pct = base > 0 ? (additional / base) * 100 : 0
+
+    return {
+      mode: "detailed",
+      baseHourlyWageCad: base,
+      additionalEmployerCostPerHourCad: additional,
+      fullyLoadedHourlyCostCad: fullyLoaded,
+      employerCostAllowancePct: pct,
+    }
+  }
+
+  // Simple Mode (Public Homepage)
+  const pct = Math.max(0, config.employerCostAllowancePct ?? 0)
+  const additional = base * (pct / 100)
+  const fullyLoaded = base + additional
+
+  return {
+    mode: "simple",
+    baseHourlyWageCad: base,
+    additionalEmployerCostPerHourCad: additional,
+    fullyLoadedHourlyCostCad: fullyLoaded,
+    employerCostAllowancePct: pct,
+  }
+}
+
 export interface RoleTaskContribution {
   roleId: string
   roleTitle: string
@@ -38,8 +162,8 @@ export interface RoleTaskContribution {
   manualHandlingMinutes: number
   /** Remaining human handling/review time in minutes per task with Nexus. */
   withNexusHandlingMinutes: number
-  /** Configured hourly labor cost (CAD) associated with this staff position. */
-  hourlyLaborCostCad: number
+  /** Employer labor cost configuration (Simple or Detailed mode). */
+  laborCost: RoleLaborCostConfig
 }
 
 export interface ImpactTaskCategory {
@@ -47,23 +171,32 @@ export interface ImpactTaskCategory {
   label: string
   /** Eligible completed workflows (counted once even if multiple roles participate). */
   eligibleCompletedTasks: number
-  /** Role-level time and labor cost contributions for this workflow category. */
+  /** Role-level time and fully loaded labor cost contributions. */
   roleContributions: RoleTaskContribution[]
 }
 
 export interface FinancialBenefitCategories {
-  /** Sum of eligible role-level recovered capacity value across completed tasks. */
-  estimatedLaborCapacityValue: number
-  /** Revenue linked to qualifying business outcomes with sufficient evidence (null when unverified). */
-  verifiedAdditionalRevenue: number | null
-  /** Documented reductions in actual expenditure (null when not tracked/verified). */
-  realizedCashSavings: number | null
+  /** Employer-cost value of staff time potentially freed for other work. */
+  estimatedRecoveredLaborCapacityValue: number
+  /** Actual documented reduction in payroll expenditure (null when unverified). */
+  realizedPayrollSavings: number | null
+  /** Incremental revenue supported by verifiable customer records (null when unverified). */
+  additionalRevenue: number | null
   /** Sample or configured Nexus subscription cost (CAD/mo). */
   nexusSubscriptionCostCad: number
   /** Other known incremental operating costs (CAD/mo). */
   otherKnownNexusCostsCad: number
-  /** Estimated labor capacity value minus known Nexus subscription and operating costs. */
-  estimatedNetFinancialBenefit: number
+  /**
+   * Illustrative capacity value minus known Nexus costs.
+   * Retains the capacity distinction; NOT realized profit or cash savings.
+   */
+  estimatedCapacityValueAfterNexusCosts: number
+  /**
+   * Calculated only from verified, non-overlapping realized financial benefits
+   * (realizedPayrollSavings + additionalRevenue) less Nexus costs.
+   * Null when realized savings/revenue are not yet verified.
+   */
+  estimatedNetFinancialBenefit: number | null
 }
 
 export interface BusinessImpactDataset {
@@ -73,14 +206,20 @@ export interface BusinessImpactDataset {
   reportingPeriod: string
   source: ImpactMeasurementSource
   confidence: MeasurementConfidence
+  /** Hypothetical employer-cost allowance % used in Simple Mode demos. */
+  employerCostAllowancePct: number
   nexusSubscriptionCostCad: number
   otherKnownNexusCostsCad: number
   categories: ImpactTaskCategory[]
   staffParticipationSummary: string
   outcomeSummary: string
+  /** Optional verified financial outcomes for future authenticated dashboards. */
+  verifiedRealizedPayrollSavingsCad?: number | null
+  verifiedAdditionalRevenueCad?: number | null
 }
 
 export interface CalculatedRoleContribution extends RoleTaskContribution {
+  resolvedLaborCost: ResolvedRoleLaborCost
   netMinutesRecoveredPerTask: number
   manualHours: number
   withNexusHours: number
@@ -102,7 +241,10 @@ export interface CalculatedTaskCategory extends ImpactTaskCategory {
 export interface CalculatedStaffRoleSummary {
   roleId: string
   roleTitle: string
-  hourlyLaborCostCad: number
+  baseHourlyWageCad: number
+  additionalEmployerCostPerHourCad: number
+  fullyLoadedHourlyCostCad: number
+  employerCostAllowancePct: number
   taskCategoriesCount: number
   manualHours: number
   withNexusHours: number
@@ -124,11 +266,8 @@ export interface CalculatedBusinessImpact {
 }
 
 /**
- * Computes role-based business impact metrics from unrounded underlying values.
- * - Counts each workflow once as a completed task while calculating each role's
- *   time and financial contribution separately.
- * - Clamps negative per-role time deltas to 0 so unsupported negative savings
- *   are never silently counted as positive value.
+ * Computes role-based, fully loaded employer cost business impact from unrounded
+ * underlying values. Rounds only at display time.
  */
 export function calculateBusinessImpact(
   dataset: BusinessImpactDataset
@@ -145,12 +284,13 @@ export function calculateBusinessImpact(
         const withNexusMin = Math.max(0, role.withNexusHandlingMinutes)
         const netMinutesRecoveredPerTask = Math.max(0, manualMin - withNexusMin)
 
+        const resolvedLaborCost = resolveRoleLaborCost(role.laborCost)
         const manualHours = (eligibleTasks * staffCount * manualMin) / 60
         const withNexusHours = (eligibleTasks * staffCount * withNexusMin) / 60
         const recoveredHours =
           (eligibleTasks * staffCount * netMinutesRecoveredPerTask) / 60
         const financialValueCad =
-          recoveredHours * Math.max(0, role.hourlyLaborCostCad)
+          recoveredHours * resolvedLaborCost.fullyLoadedHourlyCostCad
 
         const existing = roleMap.get(role.roleId)
         if (existing) {
@@ -163,7 +303,13 @@ export function calculateBusinessImpact(
           roleMap.set(role.roleId, {
             roleId: role.roleId,
             roleTitle: role.roleTitle,
-            hourlyLaborCostCad: role.hourlyLaborCostCad,
+            baseHourlyWageCad: resolvedLaborCost.baseHourlyWageCad,
+            additionalEmployerCostPerHourCad:
+              resolvedLaborCost.additionalEmployerCostPerHourCad,
+            fullyLoadedHourlyCostCad:
+              resolvedLaborCost.fullyLoadedHourlyCostCad,
+            employerCostAllowancePct:
+              resolvedLaborCost.employerCostAllowancePct,
             taskCategoriesCount: 1,
             manualHours,
             withNexusHours,
@@ -174,6 +320,7 @@ export function calculateBusinessImpact(
 
         return {
           ...role,
+          resolvedLaborCost,
           netMinutesRecoveredPerTask,
           manualHours,
           withNexusHours,
@@ -200,7 +347,8 @@ export function calculateBusinessImpact(
       0
     )
     const totalWithNexusMinutesPerTask = calculatedRoles.reduce(
-      (s, r) => s + r.withNexusHandlingMinutes * Math.max(1, r.participatingStaffCount),
+      (s, r) =>
+        s + r.withNexusHandlingMinutes * Math.max(1, r.participatingStaffCount),
       0
     )
 
@@ -235,7 +383,7 @@ export function calculateBusinessImpact(
     (sum, c) => sum + c.recoveredHours,
     0
   )
-  const estimatedLaborCapacityValue = categories.reduce(
+  const estimatedRecoveredLaborCapacityValue = categories.reduce(
     (sum, c) => sum + c.financialValueCad,
     0
   )
@@ -243,8 +391,15 @@ export function calculateBusinessImpact(
   const nexusSub = Math.max(0, dataset.nexusSubscriptionCostCad)
   const otherCosts = Math.max(0, dataset.otherKnownNexusCostsCad)
   const totalNexusCostsCad = nexusSub + otherCosts
-  const estimatedNetFinancialBenefit =
-    estimatedLaborCapacityValue - totalNexusCostsCad
+  const estimatedCapacityValueAfterNexusCosts =
+    estimatedRecoveredLaborCapacityValue - totalNexusCostsCad
+
+  const realizedPayroll = dataset.verifiedRealizedPayrollSavingsCad ?? null
+  const addlRevenue = dataset.verifiedAdditionalRevenueCad ?? null
+  const hasVerifiedRealized = realizedPayroll !== null || addlRevenue !== null
+  const estimatedNetFinancialBenefit = hasVerifiedRealized
+    ? (realizedPayroll ?? 0) + (addlRevenue ?? 0) - totalNexusCostsCad
+    : null
 
   const maxCategoryHours = categories.reduce(
     (max, c) => Math.max(max, c.manualHours, c.recoveredHours),
@@ -262,11 +417,12 @@ export function calculateBusinessImpact(
     totalRecoveredHours,
     totalNexusCostsCad,
     financials: {
-      estimatedLaborCapacityValue,
-      verifiedAdditionalRevenue: null,
-      realizedCashSavings: null,
+      estimatedRecoveredLaborCapacityValue,
+      realizedPayrollSavings: realizedPayroll,
+      additionalRevenue: addlRevenue,
       nexusSubscriptionCostCad: nexusSub,
       otherKnownNexusCostsCad: otherCosts,
+      estimatedCapacityValueAfterNexusCosts,
       estimatedNetFinancialBenefit,
     },
     categories,
@@ -282,9 +438,21 @@ export function formatCadWhole(amount: number): string {
   return rounded < 0 ? `-CAD $${abs}` : `CAD $${abs}`
 }
 
+export function formatCadExact(amount: number): string {
+  const abs = Math.abs(amount).toFixed(2)
+  return amount < 0 ? `-CAD $${abs}` : `CAD $${abs}`
+}
+
 export function formatHours(hours: number): string {
   return `${hours.toFixed(1)} hrs`
 }
+
+/**
+ * Hypothetical employer cost allowance (%) for public homepage Simple Mode demos.
+ * Represents illustrative CPP, EI, vacation pay, statutory holidays, workers' comp,
+ * and benefits—explicitly NOT a universal rate for all Canadian employers.
+ */
+const DEMO_EMPLOYER_ALLOWANCE_PCT = 18
 
 export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
   {
@@ -294,6 +462,7 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
     reportingPeriod: "Monthly Illustrative Scenario",
     source: "illustrative-demo",
     confidence: "illustrative",
+    employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
     nexusSubscriptionCostCad: 99,
     otherKnownNexusCostsCad: 0,
     staffParticipationSummary:
@@ -312,7 +481,11 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             participatingStaffCount: 1,
             manualHandlingMinutes: 4.5,
             withNexusHandlingMinutes: 1.0,
-            hourlyLaborCostCad: 22,
+            laborCost: {
+              mode: "simple",
+              baseHourlyWageCad: 22,
+              employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
+            },
           },
         ],
       },
@@ -327,7 +500,11 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             participatingStaffCount: 1,
             manualHandlingMinutes: 3.5,
             withNexusHandlingMinutes: 1.0,
-            hourlyLaborCostCad: 22,
+            laborCost: {
+              mode: "simple",
+              baseHourlyWageCad: 22,
+              employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
+            },
           },
           {
             roleId: "shift-manager",
@@ -335,7 +512,11 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             participatingStaffCount: 1,
             manualHandlingMinutes: 1.5,
             withNexusHandlingMinutes: 0.5,
-            hourlyLaborCostCad: 32,
+            laborCost: {
+              mode: "simple",
+              baseHourlyWageCad: 32,
+              employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
+            },
           },
         ],
       },
@@ -350,7 +531,11 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             participatingStaffCount: 1,
             manualHandlingMinutes: 4.0,
             withNexusHandlingMinutes: 1.0,
-            hourlyLaborCostCad: 24,
+            laborCost: {
+              mode: "simple",
+              baseHourlyWageCad: 24,
+              employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
+            },
           },
         ],
       },
@@ -365,7 +550,11 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             participatingStaffCount: 1,
             manualHandlingMinutes: 12.0,
             withNexusHandlingMinutes: 3.0,
-            hourlyLaborCostCad: 28,
+            laborCost: {
+              mode: "simple",
+              baseHourlyWageCad: 28,
+              employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
+            },
           },
           {
             roleId: "owner",
@@ -373,7 +562,11 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             participatingStaffCount: 1,
             manualHandlingMinutes: 4.0,
             withNexusHandlingMinutes: 1.5,
-            hourlyLaborCostCad: 45,
+            laborCost: {
+              mode: "simple",
+              baseHourlyWageCad: 45,
+              employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
+            },
           },
         ],
       },
@@ -388,7 +581,11 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             participatingStaffCount: 1,
             manualHandlingMinutes: 5.0,
             withNexusHandlingMinutes: 1.5,
-            hourlyLaborCostCad: 32,
+            laborCost: {
+              mode: "simple",
+              baseHourlyWageCad: 32,
+              employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
+            },
           },
         ],
       },
@@ -401,6 +598,7 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
     reportingPeriod: "Monthly Illustrative Scenario",
     source: "illustrative-demo",
     confidence: "illustrative",
+    employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
     nexusSubscriptionCostCad: 99,
     otherKnownNexusCostsCad: 0,
     staffParticipationSummary:
@@ -419,7 +617,11 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             participatingStaffCount: 1,
             manualHandlingMinutes: 4.5,
             withNexusHandlingMinutes: 1.0,
-            hourlyLaborCostCad: 23,
+            laborCost: {
+              mode: "simple",
+              baseHourlyWageCad: 23,
+              employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
+            },
           },
         ],
       },
@@ -434,7 +636,11 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             participatingStaffCount: 1,
             manualHandlingMinutes: 3.5,
             withNexusHandlingMinutes: 1.0,
-            hourlyLaborCostCad: 23,
+            laborCost: {
+              mode: "simple",
+              baseHourlyWageCad: 23,
+              employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
+            },
           },
           {
             roleId: "lead-technician",
@@ -442,7 +648,11 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             participatingStaffCount: 1,
             manualHandlingMinutes: 1.5,
             withNexusHandlingMinutes: 0.5,
-            hourlyLaborCostCad: 34,
+            laborCost: {
+              mode: "simple",
+              baseHourlyWageCad: 34,
+              employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
+            },
           },
         ],
       },
@@ -457,7 +667,11 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             participatingStaffCount: 1,
             manualHandlingMinutes: 4.0,
             withNexusHandlingMinutes: 1.0,
-            hourlyLaborCostCad: 21,
+            laborCost: {
+              mode: "simple",
+              baseHourlyWageCad: 21,
+              employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
+            },
           },
         ],
       },
@@ -472,7 +686,11 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             participatingStaffCount: 1,
             manualHandlingMinutes: 5.0,
             withNexusHandlingMinutes: 1.5,
-            hourlyLaborCostCad: 26,
+            laborCost: {
+              mode: "simple",
+              baseHourlyWageCad: 26,
+              employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
+            },
           },
         ],
       },
@@ -487,7 +705,11 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             participatingStaffCount: 1,
             manualHandlingMinutes: 6.0,
             withNexusHandlingMinutes: 2.0,
-            hourlyLaborCostCad: 32,
+            laborCost: {
+              mode: "simple",
+              baseHourlyWageCad: 32,
+              employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
+            },
           },
         ],
       },
@@ -500,6 +722,7 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
     reportingPeriod: "Monthly Illustrative Scenario",
     source: "illustrative-demo",
     confidence: "illustrative",
+    employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
     nexusSubscriptionCostCad: 99,
     otherKnownNexusCostsCad: 0,
     staffParticipationSummary:
@@ -518,7 +741,11 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             participatingStaffCount: 1,
             manualHandlingMinutes: 5.5,
             withNexusHandlingMinutes: 1.5,
-            hourlyLaborCostCad: 24,
+            laborCost: {
+              mode: "simple",
+              baseHourlyWageCad: 24,
+              employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
+            },
           },
           {
             roleId: "senior-advisor",
@@ -526,7 +753,11 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             participatingStaffCount: 1,
             manualHandlingMinutes: 2.0,
             withNexusHandlingMinutes: 0.5,
-            hourlyLaborCostCad: 48,
+            laborCost: {
+              mode: "simple",
+              baseHourlyWageCad: 48,
+              employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
+            },
           },
         ],
       },
@@ -541,7 +772,11 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             participatingStaffCount: 1,
             manualHandlingMinutes: 4.5,
             withNexusHandlingMinutes: 1.0,
-            hourlyLaborCostCad: 25,
+            laborCost: {
+              mode: "simple",
+              baseHourlyWageCad: 25,
+              employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
+            },
           },
         ],
       },
@@ -556,7 +791,11 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             participatingStaffCount: 1,
             manualHandlingMinutes: 4.5,
             withNexusHandlingMinutes: 1.0,
-            hourlyLaborCostCad: 25,
+            laborCost: {
+              mode: "simple",
+              baseHourlyWageCad: 25,
+              employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
+            },
           },
         ],
       },
@@ -571,7 +810,11 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             participatingStaffCount: 1,
             manualHandlingMinutes: 6.5,
             withNexusHandlingMinutes: 2.0,
-            hourlyLaborCostCad: 34,
+            laborCost: {
+              mode: "simple",
+              baseHourlyWageCad: 34,
+              employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
+            },
           },
         ],
       },
@@ -586,7 +829,11 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             participatingStaffCount: 1,
             manualHandlingMinutes: 5.0,
             withNexusHandlingMinutes: 1.5,
-            hourlyLaborCostCad: 52,
+            laborCost: {
+              mode: "simple",
+              baseHourlyWageCad: 52,
+              employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
+            },
           },
         ],
       },

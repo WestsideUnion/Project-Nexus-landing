@@ -19,6 +19,7 @@ import {
   DEMO_INDUSTRY_SCENARIOS,
   calculateBusinessImpact,
   formatCadWhole,
+  formatCadExact,
   formatHours,
 } from "@/lib/business-impact"
 
@@ -145,7 +146,7 @@ export function NexusBusinessImpactPreview({
       : calculated.staffRoles.map((r) => ({
           id: r.roleId,
           label: r.roleTitle,
-          sublabel: `CAD $${r.hourlyLaborCostCad}/hr`,
+          sublabel: `${formatCadExact(r.fullyLoadedHourlyCostCad)}/hr loaded`,
           beforeHours: r.manualHours,
           withNexusHours: r.withNexusHours,
           recoveredHours: r.recoveredHours,
@@ -261,17 +262,17 @@ export function NexusBusinessImpactPreview({
             </div>
           </div>
 
-          {/* KPI 3 — Estimated Labor Capacity Value */}
+          {/* KPI 3 — Estimated Recovered Labor Capacity Value */}
           <div className="p-5 rounded-2xl bg-white border border-black/7 shadow-2xs flex flex-col justify-between space-y-3">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1 min-w-0">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-black/55 font-medium truncate">
-                  Estimated Labor Capacity Value
+                  Recovered Labor Capacity Value
                 </span>
                 <MetricInfoButton
                   id="section-impact-info-labor"
-                  label="Explain Estimated Labor Capacity Value"
-                  text="Sum of role-level time recovered multiplied by each position's illustrative hourly labor cost. Represents freed working capacity, not automatic payroll reduction."
+                  label="Explain Estimated Recovered Labor Capacity Value"
+                  text="Sum of role-level time recovered multiplied by each position's fully loaded hourly employer cost (base wage + hypothetical 18% employer cost allowance). Represents freed working capacity, not automatic payroll reduction."
                   isOpen={openInfoId === "labor"}
                   onToggle={() =>
                     setOpenInfoId((prev) => (prev === "labor" ? null : "labor"))
@@ -285,25 +286,25 @@ export function NexusBusinessImpactPreview({
             </div>
             <div>
               <div className="text-3xl font-light text-nx-ink tracking-tight tabular-nums">
-                {formatCadWhole(calculated.financials.estimatedLaborCapacityValue)}
+                {formatCadWhole(calculated.financials.estimatedRecoveredLaborCapacityValue)}
               </div>
               <p className="text-xs text-black/60 mt-1">
-                Role-weighted monthly capacity value
+                Fully loaded employer-cost value
               </p>
             </div>
           </div>
 
-          {/* KPI 4 — Estimated Value After Known Nexus Costs */}
+          {/* KPI 4 — Capacity Value After Known Nexus Costs */}
           <div className="p-5 rounded-2xl bg-emerald-50/60 border border-emerald-200/80 shadow-2xs flex flex-col justify-between space-y-3">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1 min-w-0">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-900/80 font-medium truncate">
-                  After Known Nexus Costs
+                  Capacity Value After Nexus Costs
                 </span>
                 <MetricInfoButton
                   id="section-impact-info-net"
-                  label="Explain Estimated Value After Known Nexus Costs"
-                  text="Subtracts the illustrative CAD $99/month Nexus subscription from estimated labor capacity value. Does not represent verified profit or guaranteed cash savings."
+                  label="Explain Capacity Value After Known Nexus Costs"
+                  text="Subtracts the illustrative CAD $99/month Nexus subscription from estimated recovered labor capacity value. Does not represent verified profit, realized payroll savings, or guaranteed cash savings."
                   isOpen={openInfoId === "net"}
                   onToggle={() =>
                     setOpenInfoId((prev) => (prev === "net" ? null : "net"))
@@ -317,7 +318,7 @@ export function NexusBusinessImpactPreview({
             </div>
             <div>
               <div className="text-3xl font-medium text-emerald-950 tracking-tight tabular-nums">
-                {formatCadWhole(calculated.financials.estimatedNetFinancialBenefit)}
+                {formatCadWhole(calculated.financials.estimatedCapacityValueAfterNexusCosts)}
               </div>
               <p className="text-xs text-emerald-900/75 mt-1">
                 Less CAD ${calculated.totalNexusCostsCad}/mo sample subscription
@@ -334,11 +335,11 @@ export function NexusBusinessImpactPreview({
                 Task &amp; Staff Role Breakdown
               </h3>
               <p className="text-xs text-black/60 mt-0.5">
-                Each workflow is counted once; participating staff positions are calculated separately by role time and hourly rate.
+                Each workflow is counted once; participating roles use base wage + hypothetical {activeScenario.employerCostAllowancePct}% employer cost allowance.
               </p>
             </div>
             <span className="text-[10px] font-mono uppercase tracking-wider text-black/45 bg-nx-alt px-2.5 py-1 rounded-full border border-black/6">
-              Illustrative Role Mappings
+              Simple Mode · +{activeScenario.employerCostAllowancePct}% Employer Load
             </span>
           </div>
 
@@ -374,7 +375,7 @@ export function NexusBusinessImpactPreview({
                           >
                             {rc.roleTitle}
                             <span className="text-black/40 font-mono text-[10px]">
-                              (${rc.hourlyLaborCostCad}/h)
+                              (${rc.resolvedLaborCost.fullyLoadedHourlyCostCad.toFixed(2)}/h loaded)
                             </span>
                           </span>
                         ))}
@@ -566,7 +567,7 @@ export function NexusBusinessImpactPreview({
                         {role.roleTitle}
                       </div>
                       <div className="text-[10px] font-mono text-black/45">
-                        Assumed rate: CAD ${role.hourlyLaborCostCad}/hr
+                        Base ${role.baseHourlyWageCad.toFixed(2)} + ${role.additionalEmployerCostPerHourCad.toFixed(2)} load = ${role.fullyLoadedHourlyCostCad.toFixed(2)}/hr
                       </div>
                     </div>
                     <div className="text-right shrink-0">
@@ -606,16 +607,16 @@ export function NexusBusinessImpactPreview({
                 {showMethodology && (
                   <div className="mt-2.5 p-3.5 rounded-xl bg-nx-alt border border-black/6 text-[11px] text-black/65 leading-relaxed space-y-1.5">
                     <p>
-                      <strong className="text-nx-ink font-medium">Role-level formula:</strong>{" "}
-                      Time Recovered = Manual Handling Time − Human Handling Time With Nexus. Role Value = Time Recovered × Role Hourly Labor Cost.
+                      <strong className="text-nx-ink font-medium">Fully loaded employer cost (Simple Mode):</strong>{" "}
+                      Each role&apos;s hourly rate equals Base Hourly Wage + a hypothetical {activeScenario.employerCostAllowancePct}% employer cost allowance (illustrating CPP/CPP2, EI, vacation pay, statutory holidays, workers&apos; comp, and benefits—not a universal Canadian rate).
                     </p>
                     <p>
-                      <strong className="text-nx-ink font-medium">No double counting:</strong>{" "}
-                      Each completed workflow is counted once. Multi-role tasks sum each role&apos;s actual participation time without multiplying by total headcount.
+                      <strong className="text-nx-ink font-medium">Role-level task formula:</strong>{" "}
+                      Recovered Hours = Eligible Tasks × Net Minutes Recovered ÷ 60. Recovered Value = Recovered Hours × Fully Loaded Hourly Cost. Each task is counted once without double-counting overlapping steps.
                     </p>
                     <p>
                       <strong className="text-nx-ink font-medium">Separate financial categories:</strong>{" "}
-                      Estimated Labor Capacity Value ({formatCadWhole(calculated.financials.estimatedLaborCapacityValue)}) is tracked separately from Realized Cash Savings and Verified Additional Revenue, and subtracts the sample CAD ${calculated.totalNexusCostsCad}/mo subscription to illustrate net capacity value ({formatCadWhole(calculated.financials.estimatedNetFinancialBenefit)}).
+                      Estimated Recovered Labor Capacity Value ({formatCadWhole(calculated.financials.estimatedRecoveredLaborCapacityValue)}) is tracked separately from Realized Payroll Savings and Additional Revenue. Subtracting the sample CAD ${calculated.totalNexusCostsCad}/mo subscription yields {formatCadWhole(calculated.financials.estimatedCapacityValueAfterNexusCosts)} in illustrative capacity value after Nexus costs—not verified profit or realized cash savings.
                     </p>
                   </div>
                 )}
