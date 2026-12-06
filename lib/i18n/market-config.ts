@@ -14,6 +14,12 @@
  * ============================================================================
  */
 
+import {
+  NEXUS_PRICE_BOOK_V1_1,
+  formatMinorPrice,
+  minorUnitsToMajor,
+} from "@/lib/price-book"
+
 export type MarketCountryCode = "CA" | "US"
 export type SupportedCurrencyCode = "CAD" | "USD"
 export type SupportedLocale = "en-CA" | "en-US"
@@ -103,10 +109,12 @@ export const MARKET_PROFILES: Record<MarketCountryCode, MarketProfile> = {
       "Hypothetical 18% employer-cost allowance (illustrating FICA, FUTA/SUTA, workers' comp, paid leave, and benefits—not a universal US statutory rate).",
     pricing: {
       currency: "USD",
-      isPublished: false,
-      sampleMonthlySubscriptionAmount: null,
+      isPublished: true,
+      sampleMonthlySubscriptionAmount: minorUnitsToMajor(
+        NEXUS_PRICE_BOOK_V1_1.US.plans.cloud.monthlyFromMinor ?? 7900
+      ),
       pricingNote:
-        "Official US USD pricing is configured separately and not auto-converted from CAD. Contact Westside Union for USD commercial quotes.",
+        "Reflects planned introductory US$79/month Nexus Cloud pricing from Price Book v1.1. Regional billing and service launch remain pending approval.",
     },
     compliance: {
       taxRegimeLabel: "State & Local Sales / SaaS Tax (Jurisdiction-dependent)",
@@ -126,6 +134,7 @@ export interface RegionalPackageTierPrice {
   priceDisplay: string
   priceSubtext: string
   setupLabel: string
+  annualQuoteOnly?: boolean
 }
 
 export interface RegionalPackagePricingSet {
@@ -133,17 +142,18 @@ export interface RegionalPackagePricingSet {
   isCommerciallyAvailable: boolean
   disclosure: string
   availabilityNotice?: string
+  addOnsPublished: boolean
   cloud: RegionalPackageTierPrice
   edge: RegionalPackageTierPrice
   enterprise: RegionalPackageTierPrice
 }
 
+const SHARED_PRICING_DISCLOSURE =
+  "Prices are shown in CAD for Canada or USD for the United States and exclude applicable taxes. Availability and service scope vary by location. Additional integrations, communication usage and implementation services may have separate charges."
+
 /**
- * Separate CAD and USD package pricing records.
- * - CAD prices reflect approved Canadian starting prices.
- * - USD prices are configurable fields with `isApproved: false` until
- *   official US commercial pricing and service terms are approved.
- *   Never auto-convert CAD prices into USD.
+ * Separate CAD and USD package pricing records derived from `NEXUS_PRICE_BOOK_V1_1`.
+ * Never auto-converts CAD prices into USD.
  */
 export const REGIONAL_PACKAGE_PRICING: Record<
   MarketCountryCode,
@@ -152,26 +162,45 @@ export const REGIONAL_PACKAGE_PRICING: Record<
   CA: {
     currency: "CAD",
     isCommerciallyAvailable: true,
-    disclosure: "All prices are shown in Canadian dollars (CAD) and exclude applicable taxes.",
+    disclosure: SHARED_PRICING_DISCLOSURE,
+    addOnsPublished: NEXUS_PRICE_BOOK_V1_1.CA.addOnsPublished,
     cloud: {
       isApproved: true,
       currency: "CAD",
-      monthlyAmount: 99,
+      monthlyAmount: minorUnitsToMajor(
+        NEXUS_PRICE_BOOK_V1_1.CA.plans.cloud.monthlyFromMinor ?? 9900
+      ),
       annualMonthlyAmount: 99,
       setupFeeAmount: 0,
-      priceDisplay: "CAD $99",
+      priceDisplay: formatMinorPrice(
+        NEXUS_PRICE_BOOK_V1_1.CA.plans.cloud.monthlyFromMinor ?? 9900,
+        "CAD",
+        "en-CA"
+      ),
       priceSubtext: "/month",
       setupLabel: "No mandatory setup fee · Standard onboarding included",
     },
     edge: {
       isApproved: true,
       currency: "CAD",
-      monthlyAmount: 499,
+      monthlyAmount: minorUnitsToMajor(
+        NEXUS_PRICE_BOOK_V1_1.CA.plans.edge.monthlyFromMinor ?? 49900
+      ),
       annualMonthlyAmount: 499,
-      setupFeeAmount: 1499,
-      priceDisplay: "From CAD $499",
+      setupFeeAmount: minorUnitsToMajor(
+        NEXUS_PRICE_BOOK_V1_1.CA.plans.edge.mandatorySetupMinor ?? 149900
+      ),
+      priceDisplay: `From ${formatMinorPrice(
+        NEXUS_PRICE_BOOK_V1_1.CA.plans.edge.monthlyFromMinor ?? 49900,
+        "CAD",
+        "en-CA"
+      )}`,
       priceSubtext: "/month",
-      setupLabel: "CAD $1,499 one-time setup · 12-month agreement",
+      setupLabel: `${formatMinorPrice(
+        NEXUS_PRICE_BOOK_V1_1.CA.plans.edge.mandatorySetupMinor ?? 149900,
+        "CAD",
+        "en-CA"
+      )} one-time setup · 12-month agreement`,
     },
     enterprise: {
       isApproved: true,
@@ -187,39 +216,59 @@ export const REGIONAL_PACKAGE_PRICING: Record<
   US: {
     currency: "USD",
     isCommerciallyAvailable: false,
-    disclosure:
-      "USD pricing is available on request. US commercial service availability is subject to regional service terms and delivery approval.",
+    disclosure: SHARED_PRICING_DISCLOSURE,
     availabilityNotice:
-      "Official US USD pricing has not yet been published and is not auto-converted from CAD.",
+      "US pricing reflects our planned introductory offer (Price Book v1.1). Public US availability, billing, tax treatment, and service commitments remain pending launch approval.",
+    addOnsPublished: NEXUS_PRICE_BOOK_V1_1.US.addOnsPublished,
     cloud: {
-      isApproved: false,
+      isApproved: true,
       currency: "USD",
-      monthlyAmount: null,
+      monthlyAmount: minorUnitsToMajor(
+        NEXUS_PRICE_BOOK_V1_1.US.plans.cloud.monthlyFromMinor ?? 7900
+      ),
       annualMonthlyAmount: null,
-      setupFeeAmount: null,
-      priceDisplay: "USD Pricing Available on Request",
-      priceSubtext: "",
-      setupLabel: "Onboarding & setup details confirmed with US quote",
+      annualQuoteOnly: true,
+      setupFeeAmount: 0,
+      priceDisplay: formatMinorPrice(
+        NEXUS_PRICE_BOOK_V1_1.US.plans.cloud.monthlyFromMinor ?? 7900,
+        "USD",
+        "en-US"
+      ),
+      priceSubtext: "/month",
+      setupLabel: "No mandatory setup fee · Standard onboarding included",
     },
     edge: {
-      isApproved: false,
+      isApproved: true,
       currency: "USD",
-      monthlyAmount: null,
+      monthlyAmount: minorUnitsToMajor(
+        NEXUS_PRICE_BOOK_V1_1.US.plans.edge.monthlyFromMinor ?? 39900
+      ),
       annualMonthlyAmount: null,
-      setupFeeAmount: null,
-      priceDisplay: "USD Pricing Available on Request",
-      priceSubtext: "",
-      setupLabel: "One-time setup & dedicated capacity quoted in USD",
+      annualQuoteOnly: true,
+      setupFeeAmount: minorUnitsToMajor(
+        NEXUS_PRICE_BOOK_V1_1.US.plans.edge.mandatorySetupMinor ?? 119900
+      ),
+      priceDisplay: `From ${formatMinorPrice(
+        NEXUS_PRICE_BOOK_V1_1.US.plans.edge.monthlyFromMinor ?? 39900,
+        "USD",
+        "en-US"
+      )}`,
+      priceSubtext: "/month",
+      setupLabel: `${formatMinorPrice(
+        NEXUS_PRICE_BOOK_V1_1.US.plans.edge.mandatorySetupMinor ?? 119900,
+        "USD",
+        "en-US"
+      )} one-time setup · pending US launch approval`,
     },
     enterprise: {
-      isApproved: false,
+      isApproved: true,
       currency: "USD",
       monthlyAmount: null,
       annualMonthlyAmount: null,
       setupFeeAmount: null,
-      priceDisplay: "USD Pricing Available on Request",
-      priceSubtext: "",
-      setupLabel: "Custom implementation fee quoted separately in USD",
+      priceDisplay: "Custom quote",
+      priceSubtext: "Scoped to your organization",
+      setupLabel: "Mandatory one-time implementation fee, quoted separately",
     },
   },
 }
@@ -232,14 +281,13 @@ export function formatLocaleCurrency(
 ): string {
   const maxDigits = options?.maximumFractionDigits ?? 0
   const minDigits = options?.minimumFractionDigits ?? 0
-  const formatted = new Intl.NumberFormat(locale, {
-    style: "currency",
-    currency,
-    currencyDisplay: "code",
+  const sign = amount < 0 ? "-" : ""
+  const formattedNumber = new Intl.NumberFormat(locale, {
     minimumFractionDigits: minDigits,
     maximumFractionDigits: maxDigits,
-  }).format(amount)
-  return formatted
+  }).format(Math.abs(amount))
+  const prefix = currency === "CAD" ? "CAD $" : "US$"
+  return `${sign}${prefix}${formattedNumber}`
 }
 
 export function formatLocaleNumber(

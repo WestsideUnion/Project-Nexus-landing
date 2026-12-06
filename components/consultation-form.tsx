@@ -1,7 +1,8 @@
 "use client"
 
 import React, { useState } from "react"
-import { CONSULTATION_PACKAGE_OPTIONS } from "@/lib/site-data"
+import { useMarket } from "@/components/market-provider"
+import { PRICE_BOOK_VERSION } from "@/lib/price-book"
 
 export function ConsultationForm({
   defaultPackage = "",
@@ -17,6 +18,7 @@ export function ConsultationForm({
   tools?: string[]
   onRemoveTool?: (name: string) => void
 }) {
+  const { countryCode, regionalPricing } = useMarket()
   const [formState, setFormState] = useState<"idle" | "loading" | "submitted" | "error">("idle")
   const [formError, setFormError] = useState<string | null>(null)
   const [toolsNote, setToolsNote] = useState("")
@@ -30,6 +32,15 @@ export function ConsultationForm({
     problem: "",
     consent: false,
   })
+
+  const packageOptions = [
+    `Nexus Cloud — From ${regionalPricing.cloud.priceDisplay}/month (No mandatory setup fee)`,
+    `Nexus Edge — ${regionalPricing.edge.priceDisplay}/month (Dedicated managed capacity)`,
+    "Nexus Enterprise — Custom quote (Built around your organization)",
+    "Nexus Sense / Nexus Bot — Closed Beta & Early Access",
+    countryCode === "CA" ? "Start Your Business — Canada" : "Start Your Business — United States",
+    "Not sure yet — Help me compare",
+  ]
 
   const handleFormChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -54,10 +65,18 @@ export function ConsultationForm({
     const toolList = [...(tools ?? []), toolsNote.trim()].filter(Boolean).join(", ")
 
     try {
+      const payload = {
+        ...form,
+        ...(tools ? { tools: toolList } : {}),
+        market: countryCode,
+        currency: regionalPricing.currency,
+        selected_plan: form.package,
+        price_book_version: PRICE_BOOK_VERSION,
+      }
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(tools ? { ...form, tools: toolList } : form),
+        body: JSON.stringify(payload),
       })
       const data = await res.json()
       if (!res.ok) {
@@ -223,7 +242,7 @@ export function ConsultationForm({
                   className="w-full bg-black/2 border border-black/10 rounded-xl px-4 py-3 text-sm text-nx-ink focus:outline-none focus:border-black/30 focus:ring-1 focus:ring-black/20 transition-all"
                 >
                   <option value="">Select package</option>
-                  {CONSULTATION_PACKAGE_OPTIONS.map((pkg) => (
+                  {packageOptions.map((pkg) => (
                     <option key={pkg} value={pkg}>
                       {pkg}
                     </option>

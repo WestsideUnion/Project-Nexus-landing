@@ -373,77 +373,90 @@ export function NexusBusinessImpactPreview({
             </span>
           </div>
 
-          {regionalPricing.cloud.isApproved &&
-          calculated.financials.nexusSubscriptionCost !== null &&
+          {calculated.financials.nexusSubscriptionCost !== null &&
           calculated.financials.estimatedCapacityValueAfterNexusCosts !== null ? (
-            <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="p-3.5 rounded-xl bg-nx-alt border border-black/5">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-black/50">
-                  Est. Monthly Capacity Value
+            <div className="pt-4 space-y-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div className="p-3.5 rounded-xl bg-nx-alt border border-black/5">
+                  <div className="text-[10px] font-mono uppercase tracking-wider text-black/50">
+                    Est. Monthly Capacity Value
+                  </div>
+                  <div className="text-lg font-medium text-nx-ink mt-1 tabular-nums">
+                    {formatCurrencyWhole(
+                      calculated.financials.estimatedRecoveredLaborCapacityValue,
+                      calculated.currency,
+                      calculated.locale
+                    )}
+                  </div>
                 </div>
-                <div className="text-lg font-medium text-nx-ink mt-1 tabular-nums">
-                  {formatCurrencyWhole(
-                    calculated.financials.estimatedRecoveredLaborCapacityValue,
-                    calculated.currency,
-                    calculated.locale
-                  )}
+                <div className="p-3.5 rounded-xl bg-nx-alt border border-black/5">
+                  <div className="text-[10px] font-mono uppercase tracking-wider text-black/50">
+                    Nexus Cloud Plan Cost
+                  </div>
+                  <div className="text-lg font-medium text-nx-ink mt-1 tabular-nums">
+                    −{formatCurrencyWhole(
+                      calculated.financials.nexusSubscriptionCost,
+                      calculated.currency,
+                      calculated.locale
+                    )}
+                    <span className="text-xs font-normal text-black/50">/mo</span>
+                  </div>
+                </div>
+                <div className="p-3.5 rounded-xl bg-nx-alt border border-black/5">
+                  <div className="text-[10px] font-mono uppercase tracking-wider text-black/50">
+                    Other Incremental Costs
+                  </div>
+                  <div className="text-lg font-medium text-nx-ink mt-1 tabular-nums">
+                    {formatCurrencyWhole(
+                      calculated.financials.otherKnownNexusCosts,
+                      calculated.currency,
+                      calculated.locale
+                    )}
+                    <span className="text-xs font-normal text-black/50">/mo</span>
+                  </div>
+                </div>
+                <div className="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/75">
+                  <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-900/80">
+                    Capacity Value After Plan Cost
+                  </div>
+                  <div className="text-lg font-semibold text-emerald-950 mt-1 tabular-nums">
+                    {formatCurrencyWhole(
+                      calculated.financials.estimatedCapacityValueAfterNexusCosts,
+                      calculated.currency,
+                      calculated.locale
+                    )}
+                    <span className="text-xs font-normal text-emerald-900/70">/mo</span>
+                  </div>
                 </div>
               </div>
-              <div className="p-3.5 rounded-xl bg-nx-alt border border-black/5">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-black/50">
-                  Nexus Cloud Subscription
+
+              {regionalPricing.availabilityNotice && (
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-amber-50/70 border border-amber-200/70 text-[11px] text-amber-950">
+                  <span>{regionalPricing.availabilityNotice}</span>
+                  <a
+                    href="#contact"
+                    className="shrink-0 font-medium underline underline-offset-2 hover:opacity-80"
+                  >
+                    Request US Launch Info →
+                  </a>
                 </div>
-                <div className="text-lg font-medium text-nx-ink mt-1 tabular-nums">
-                  −{formatCurrencyWhole(
-                    calculated.financials.nexusSubscriptionCost,
-                    calculated.currency,
-                    calculated.locale
-                  )}
-                  <span className="text-xs font-normal text-black/50">/mo</span>
-                </div>
-              </div>
-              <div className="p-3.5 rounded-xl bg-nx-alt border border-black/5">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-black/50">
-                  Other Incremental Costs
-                </div>
-                <div className="text-lg font-medium text-nx-ink mt-1 tabular-nums">
-                  {formatCurrencyWhole(
-                    calculated.financials.otherKnownNexusCosts,
-                    calculated.currency,
-                    calculated.locale
-                  )}
-                  <span className="text-xs font-normal text-black/50">/mo</span>
-                </div>
-              </div>
-              <div className="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/75">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-900/80">
-                  Est. Capacity Value After Costs
-                </div>
-                <div className="text-lg font-semibold text-emerald-950 mt-1 tabular-nums">
-                  {formatCurrencyWhole(
-                    calculated.financials.estimatedCapacityValueAfterNexusCosts,
-                    calculated.currency,
-                    calculated.locale
-                  )}
-                  <span className="text-xs font-normal text-emerald-900/70">/mo</span>
-                </div>
-              </div>
+              )}
             </div>
           ) : (
             <div className="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
                 <div className="text-sm font-medium text-nx-ink">
-                  USD Pricing Available on Request
+                  Request a Quote for Regional Plan Pricing
                 </div>
                 <p className="text-xs text-black/60 leading-relaxed max-w-2xl">
-                  {regionalPricing.availabilityNotice} Your estimated monthly labor capacity value ({formatCurrencyWhole(calculated.financials.estimatedRecoveredLaborCapacityValue, calculated.currency, calculated.locale)}) is shown independently above.
+                  Your estimated monthly labor capacity value ({formatCurrencyWhole(calculated.financials.estimatedRecoveredLaborCapacityValue, calculated.currency, calculated.locale)}) is shown independently above.
                 </p>
               </div>
               <a
                 href="#contact"
                 className="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-nx-accent text-nx-accent-text text-xs font-medium uppercase tracking-wider hover:bg-nx-accent-hover transition-colors"
               >
-                <span>Request Pricing</span>
+                <span>Request a Quote</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
             </div>

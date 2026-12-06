@@ -42,7 +42,7 @@ const EN_COMMON: BusinessImpactMessages = {
   capacityValueSub: "Fully loaded employer-cost value",
   timeReductionTitle: "Estimated Staff Time Reduction",
   timeReductionSub: "Of manual baseline workflow hours",
-  comparePricingTitle: "Compare Your Potential Value with Nexus Pricing",
+  comparePricingTitle: "Compare Potential Capacity Value with Nexus Plan Cost",
   afterCostsTitle: "Capacity Value After Nexus Costs",
   afterCostsPublishedSub: "Less sample monthly subscription",
   afterCostsUnpublishedSub: "Official USD pricing quoted per scope",

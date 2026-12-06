@@ -31,6 +31,10 @@ export async function POST(req: NextRequest) {
       countryProvince,
       industry,
       package: selectedPackage,
+      selected_plan,
+      market,
+      currency,
+      price_book_version,
       productInterest,
       participationInterest,
       locations,
@@ -68,7 +72,8 @@ export async function POST(req: NextRequest) {
         ${row("Email", email)}
         ${row("Phone", phone || "—")}
         ${row("Industry", industry || "—")}
-        ${row("Package / Program", selectedPackage || body.package || "—")}
+        ${row("Package / Program", selected_plan || selectedPackage || body.package || "—")}
+        ${market || currency ? row("Market / Currency", `${market || "—"} / ${currency || "—"} (Price Book v${price_book_version || "1.1"})`) : ""}
         ${productInterest ? row("Product Interest", productInterest) : ""}
         ${participationInterest ? row("Participation", participationInterest) : ""}
         ${row("Country / Province / City", countryProvince || city || "—")}

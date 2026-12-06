@@ -3,6 +3,7 @@
 import React, { useState } from "react"
 import Link from "next/link"
 import { ADD_ON_CATEGORIES, AI_USAGE_RULES } from "@/lib/site-data"
+import { useMarket } from "@/components/market-provider"
 import {
   NexusCloudEmblem,
   NexusEdgeEmblem,
@@ -11,57 +12,62 @@ import {
 
 /* ───────────────────────── 1. Interactive Tier Architecture Showcase ───────────────────────── */
 
-const TIER_VISUAL_DATA = [
-  {
-    id: "cloud",
-    name: "Nexus Cloud",
-    badge: "Everyday Starting Point",
-    price: "From CAD $99/mo",
-    setup: "No mandatory setup fee",
-    accent: "text-cyan-700",
-    bgTint: "bg-cyan-50/70",
-    borderTint: "border-cyan-200/70",
-    barColor: "bg-cyan-600",
-    capacityPct: 35,
-    nodes: ["1 Main Assistant", "Standard Onboarding", "Everyday Workflows", "Core Channels"],
-    architectureLabel: "Managed Shared Cloud Environment",
-    emblem: <NexusCloudEmblem className="w-11 h-11" />,
-  },
-  {
-    id: "edge",
-    name: "Nexus Edge",
-    badge: "Dedicated Capacity",
-    price: "From CAD $499/mo",
-    setup: "CAD $1,499 one-time setup",
-    accent: "text-emerald-700",
-    bgTint: "bg-emerald-50/70",
-    borderTint: "border-emerald-200/70",
-    barColor: "bg-emerald-600",
-    capacityPct: 75,
-    nodes: ["Dedicated Instance", "Tailored Workflow Mapping", "Higher Daily Volume", "Priority Support"],
-    architectureLabel: "Dedicated Managed Environment · Hosted by Westside Union",
-    emblem: <NexusEdgeEmblem className="w-11 h-11" />,
-  },
-  {
-    id: "enterprise",
-    name: "Nexus Enterprise",
-    badge: "Multi-Location & Custom",
-    price: "Custom Quote",
-    setup: "Scoped implementation",
-    accent: "text-purple-700",
-    bgTint: "bg-purple-50/70",
-    borderTint: "border-purple-200/70",
-    barColor: "bg-nx-accent",
-    capacityPct: 100,
-    nodes: ["Multi-Location Rollup", "Custom API & POS Sync", "Role-Based Governance", "Dedicated Account Team"],
-    architectureLabel: "Custom Multi-Site Architecture · Managed by Westside Union",
-    emblem: <NexusEnterpriseEmblem className="w-11 h-11" />,
-  },
-] as const
-
 export function PricingTierArchitectureVisual() {
+  const { regionalPricing } = useMarket()
   const [selectedId, setSelectedId] = useState<string>("edge")
-  const active = TIER_VISUAL_DATA.find((t) => t.id === selectedId) || TIER_VISUAL_DATA[1]
+
+  const tierVisualData = [
+    {
+      id: "cloud",
+      name: "Nexus Cloud",
+      badge: "Everyday Starting Point",
+      price: `From ${regionalPricing.cloud.priceDisplay}/mo`,
+      setup: "No mandatory setup fee",
+      accent: "text-cyan-700",
+      bgTint: "bg-cyan-50/70",
+      borderTint: "border-cyan-200/70",
+      barColor: "bg-cyan-600",
+      capacityPct: 35,
+      nodes: ["1 Main Assistant", "Standard Onboarding", "Everyday Workflows", "Core Channels"],
+      architectureLabel: "Managed Shared Cloud Environment",
+      emblem: <NexusCloudEmblem className="w-11 h-11" />,
+    },
+    {
+      id: "edge",
+      name: "Nexus Edge",
+      badge: "Dedicated Capacity",
+      price: `${regionalPricing.edge.priceDisplay}/mo`,
+      setup:
+        regionalPricing.currency === "CAD"
+          ? "CAD $1,499 one-time setup"
+          : "US$1,199 one-time setup",
+      accent: "text-emerald-700",
+      bgTint: "bg-emerald-50/70",
+      borderTint: "border-emerald-200/70",
+      barColor: "bg-emerald-600",
+      capacityPct: 75,
+      nodes: ["Dedicated Instance", "Tailored Workflow Mapping", "Higher Daily Volume", "Priority Support"],
+      architectureLabel: "Dedicated Managed Environment · Hosted by Westside Union",
+      emblem: <NexusEdgeEmblem className="w-11 h-11" />,
+    },
+    {
+      id: "enterprise",
+      name: "Nexus Enterprise",
+      badge: "Multi-Location & Custom",
+      price: "Custom Quote",
+      setup: "Scoped implementation",
+      accent: "text-purple-700",
+      bgTint: "bg-purple-50/70",
+      borderTint: "border-purple-200/70",
+      barColor: "bg-nx-accent",
+      capacityPct: 100,
+      nodes: ["Multi-Location Rollup", "Custom API & POS Sync", "Role-Based Governance", "Dedicated Account Team"],
+      architectureLabel: "Custom Multi-Site Architecture · Managed by Westside Union",
+      emblem: <NexusEnterpriseEmblem className="w-11 h-11" />,
+    },
+  ]
+
+  const active = tierVisualData.find((t) => t.id === selectedId) || tierVisualData[1]
 
   return (
     <div className="rounded-2xl bg-nx-alt border border-black/7 p-5 sm:p-7 shadow-2xs space-y-6">
@@ -77,7 +83,7 @@ export function PricingTierArchitectureVisual() {
         </div>
 
         <div className="inline-flex rounded-xl bg-white border border-black/8 p-1 gap-1 self-start sm:self-auto shadow-2xs">
-          {TIER_VISUAL_DATA.map((t) => {
+          {tierVisualData.map((t) => {
             const isSelected = t.id === selectedId
             return (
               <button
@@ -167,7 +173,9 @@ export function PricingTierArchitectureVisual() {
 
           <div className="pt-2 border-t border-black/5 flex items-center justify-between text-[11px] text-black/55">
             <span>All infrastructure hosted, monitored &amp; maintained by Westside Union</span>
-            <span className="font-mono text-[10px] uppercase text-black/40">CAD</span>
+            <span className="font-mono text-[10px] uppercase text-black/40">
+              {regionalPricing.currency}
+            </span>
           </div>
         </div>
       </div>
@@ -202,6 +210,12 @@ const CheckBadge = () => (
 const DashBadge = () => <span className="text-black/25 font-mono text-xs">—</span>
 
 export function PlanComparisonVisual() {
+  const { regionalPricing } = useMarket()
+  const edgeSetupDisplay =
+    regionalPricing.currency === "CAD"
+      ? "CAD $1,499 one-time"
+      : "US$1,199 one-time"
+
   const rows: { label: string; cells: React.ReactNode[] }[] = [
     {
       label: "Mandatory setup fee",
@@ -209,7 +223,7 @@ export function PlanComparisonVisual() {
         <span key="c" className="text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200/60">
           $0 (Included)
         </span>,
-        <span key="e" className="text-xs font-mono text-nx-ink">CAD $1,499 one-time</span>,
+        <span key="e" className="text-xs font-mono text-nx-ink">{edgeSetupDisplay}</span>,
         <span key="n" className="text-xs font-mono text-black/70">Custom scope</span>,
       ],
     },
@@ -494,17 +508,18 @@ export function UsageMeterVisual() {
 /* ───────────────────────── 5. Upgrade Path Strip ───────────────────────── */
 
 export function UpgradePathVisual() {
+  const { regionalPricing } = useMarket()
   const stops = [
     {
       name: "Nexus Cloud",
-      price: "From CAD $99/mo",
+      price: `From ${regionalPricing.cloud.priceDisplay}/mo`,
       sub: "Start with 1 core workflow & $0 mandatory setup",
       emblem: <NexusCloudEmblem className="w-10 h-10" />,
       dots: 2,
     },
     {
       name: "Nexus Edge",
-      price: "From CAD $499/mo",
+      price: `${regionalPricing.edge.priceDisplay}/mo`,
       sub: "Dedicated capacity & deeper workflow setup",
       emblem: <NexusEdgeEmblem className="w-10 h-10" />,
       dots: 4,

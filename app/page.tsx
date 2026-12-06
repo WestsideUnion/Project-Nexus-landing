@@ -421,6 +421,11 @@ export default function HomePage() {
             <p className="mt-2.5 text-[11px] text-black/45 font-mono max-w-xl">
               {regionalPricing.disclosure}
             </p>
+            {regionalPricing.availabilityNotice && (
+              <div className="mt-3 px-3.5 py-2 rounded-xl bg-amber-50/80 border border-amber-200/80 text-[11px] text-amber-950 max-w-xl">
+                {regionalPricing.availabilityNotice}
+              </div>
+            )}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6" onMouseMove={handleMouse}>

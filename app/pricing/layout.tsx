@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 export const metadata: Metadata = {
   title: "Nexus Pricing | Cloud, Edge and Enterprise Plans",
   description:
-    "Simple plans for the way your business works. Start with Nexus Cloud (CAD $99/mo, no mandatory setup fee), step up to Nexus Edge (from CAD $499/mo) for dedicated capacity, or request a custom Enterprise quote.",
+    "Simple plans for the way your business works. Start with Nexus Cloud (CAD $99 / US$79/mo, no mandatory setup fee), step up to Nexus Edge (from CAD $499 / US$399/mo) for dedicated capacity, or request a custom Enterprise quote.",
   keywords: [
     "Nexus Pricing",
     "Nexus Cloud",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Nexus Pricing | Cloud, Edge and Enterprise Plans",
     description:
-      "Simple plans for managed AI assistance. Nexus Cloud at CAD $99/mo, Nexus Edge from CAD $499/mo, and custom Enterprise deployments.",
+      "Simple plans for managed AI assistance. Nexus Cloud at CAD $99 / US$79/mo, Nexus Edge from CAD $499 / US$399/mo, and custom Enterprise deployments.",
   },
 }
 

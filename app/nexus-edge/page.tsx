@@ -10,8 +10,13 @@ import { ConsultationForm } from "@/components/consultation-form"
 import { BentoCard, Tag, BackToTop } from "@/components/shared-ui"
 import { PACKAGES, EDGE_AGREEMENT } from "@/lib/site-data"
 import { NexusEdgeEmblem } from "@/components/nexus-visuals/nexus-package-emblems"
+import { useMarket } from "@/components/market-provider"
+import { MarketSelector } from "@/components/market-selector"
 
 export default function NexusEdgePage() {
+  const { regionalPricing } = useMarket()
+  const edgeSetupDisplay =
+    regionalPricing.currency === "CAD" ? "CAD $1,499" : "US$1,199"
   return (
     <div className="bg-nx-alt text-nx-ink min-h-screen font-sans antialiased selection:bg-black selection:text-white">
       <MobileNav />
@@ -176,9 +181,15 @@ export default function NexusEdgePage() {
                 <h2 className="text-3xl font-light text-nx-ink mt-2">Nexus Edge Package Inclusions</h2>
                 <p className="text-xs sm:text-sm text-black/60 mt-1">Dedicated capacity and deeper workflow support for growing teams.</p>
               </div>
-              <div className="text-left md:text-right">
-                <div className="text-3xl font-light text-nx-ink">From CAD $499<span className="text-sm text-black/40">/mo</span></div>
-                <div className="text-xs text-black/60 font-medium">One-time setup fee applies: CAD $1,499</div>
+              <div className="text-left md:text-right space-y-1.5">
+                <MarketSelector showRegionSelect={false} className="mb-1" />
+                <div className="text-3xl font-light text-nx-ink">
+                  {regionalPricing.edge.priceDisplay}
+                  <span className="text-sm text-black/40">/mo</span>
+                </div>
+                <div className="text-xs text-black/60 font-medium">
+                  One-time setup fee applies: {edgeSetupDisplay}
+                </div>
               </div>
             </div>
 
@@ -199,11 +210,13 @@ export default function NexusEdgePage() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
                 <div>
                   <span className="text-black/40 block text-[10px] uppercase font-mono">Recurring Service</span>
-                  <span className="text-black/80 font-medium">From CAD $499 / month (Monthly or Annual options)</span>
+                  <span className="text-black/80 font-medium">
+                    {regionalPricing.edge.priceDisplay} / month (Monthly or Annual options)
+                  </span>
                 </div>
                 <div>
                   <span className="text-black/40 block text-[10px] uppercase font-mono">One-Time Setup Fee</span>
-                  <span className="text-black/80 font-medium">CAD $1,499 one-time</span>
+                  <span className="text-black/80 font-medium">{edgeSetupDisplay} one-time</span>
                 </div>
                 <div>
                   <span className="text-black/40 block text-[10px] uppercase font-mono">Hosting &amp; Care</span>
@@ -284,7 +297,7 @@ export default function NexusEdgePage() {
 
       {/* ── 8. ASSESSMENT CTA / FORM ────────────────────────────────────────── */}
       <ConsultationForm
-        defaultPackage="Nexus Edge — From CAD $499/month (+ one-time setup fee)"
+        defaultPackage={`Nexus Edge — ${regionalPricing.edge.priceDisplay}/month (+ ${edgeSetupDisplay} one-time setup fee)`}
         title="Talk to us about Nexus Edge."
         subtitle="Tell us about your team, tools, and daily workload, and we will help you decide whether Nexus Cloud or Nexus Edge is the right starting point."
       />

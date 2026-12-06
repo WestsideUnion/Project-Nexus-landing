@@ -296,21 +296,21 @@ export interface CalculatedBusinessImpact {
  * Never auto-converted from Canadian wage data.
  */
 const US_ILLUSTRATIVE_ROLE_WAGES: Record<string, number> = {
-  "front-desk-host": 18,
-  "shift-manager": 26,
-  "customer-service-admin": 20,
-  "marketing-coordinator": 24,
-  owner: 40,
-  "service-counter": 19,
-  "lead-technician": 29,
-  "sales-associate": 17,
-  "service-advisor": 22,
-  "store-manager": 28,
-  "intake-reception": 21,
-  "senior-advisor": 42,
-  "admin-coordinator": 22,
-  "office-manager": 29,
-  "practice-lead": 46,
+  "front-desk-host": 22,
+  "shift-manager": 32,
+  "customer-service-admin": 24,
+  "marketing-coordinator": 28,
+  owner: 45,
+  "service-counter": 20,
+  "lead-technician": 30,
+  "sales-associate": 18,
+  "service-advisor": 24,
+  "store-manager": 30,
+  "intake-reception": 22,
+  "senior-advisor": 44,
+  "admin-coordinator": 23,
+  "office-manager": 31,
+  "practice-lead": 48,
 }
 
 /**
@@ -598,7 +598,7 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             laborCost: {
               mode: "simple",
               currency: "CAD",
-              baseHourlyWage: 22,
+              baseHourlyWage: 24,
               employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
             },
           },
@@ -618,7 +618,7 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             laborCost: {
               mode: "simple",
               currency: "CAD",
-              baseHourlyWage: 22,
+              baseHourlyWage: 24,
               employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
             },
           },
@@ -631,7 +631,7 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             laborCost: {
               mode: "simple",
               currency: "CAD",
-              baseHourlyWage: 32,
+              baseHourlyWage: 34,
               employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
             },
           },
@@ -651,7 +651,7 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             laborCost: {
               mode: "simple",
               currency: "CAD",
-              baseHourlyWage: 24,
+              baseHourlyWage: 26,
               employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
             },
           },
@@ -671,7 +671,7 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             laborCost: {
               mode: "simple",
               currency: "CAD",
-              baseHourlyWage: 28,
+              baseHourlyWage: 30,
               employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
             },
           },
@@ -684,7 +684,7 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             laborCost: {
               mode: "simple",
               currency: "CAD",
-              baseHourlyWage: 45,
+              baseHourlyWage: 48,
               employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
             },
           },
@@ -704,7 +704,7 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             laborCost: {
               mode: "simple",
               currency: "CAD",
-              baseHourlyWage: 32,
+              baseHourlyWage: 34,
               employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
             },
           },
@@ -838,7 +838,7 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             laborCost: {
               mode: "simple",
               currency: "CAD",
-              baseHourlyWage: 32,
+              baseHourlyWage: 34,
               employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
             },
           },
@@ -879,7 +879,7 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             laborCost: {
               mode: "simple",
               currency: "CAD",
-              baseHourlyWage: 24,
+              baseHourlyWage: 26,
               employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
             },
           },

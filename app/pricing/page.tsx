@@ -32,7 +32,9 @@ type PlanOption = "cloud" | "edge" | "enterprise"
 
 export default function PricingPage() {
   const [billingCycle, setBillingCycle] = useState<"monthly" | "annual">("monthly")
-  const { regionalPricing } = useMarket()
+  const { countryCode, regionalPricing } = useMarket()
+  const isUS = countryCode === "US"
+  const currencyPrefix = isUS ? "US$" : "CAD $"
 
   // ROI Calculator state
   const [roi, setRoi] = useState({
@@ -47,40 +49,60 @@ export default function PricingPage() {
   })
 
   const getPlanDetails = (plan: PlanOption, cycle: "monthly" | "annual") => {
+    const cloudMonthly = regionalPricing.cloud.monthlyAmount ?? 99
+    const edgeMonthly = regionalPricing.edge.monthlyAmount ?? 499
+    const edgeSetup = regionalPricing.edge.setupFeeAmount ?? 1499
+
     switch (plan) {
-      case "cloud":
+      case "cloud": {
+        const effectiveMonthly = !isUS && cycle === "annual" ? 79 : cloudMonthly
         return {
           name: "Nexus Cloud",
-          monthlyCad: cycle === "annual" ? 79 : 99,
-          setupCad: 0,
+          monthlyAmt: effectiveMonthly,
+          setupAmt: 0,
           amortizedMonths: 12,
-          displayLabel: `Nexus Cloud (${cycle === "annual" ? "CAD $79" : "CAD $99"}/mo · No mandatory setup fee)`,
+          displayLabel: `Nexus Cloud (${currencyPrefix}${effectiveMonthly}/mo · No mandatory setup fee)`,
         }
-      case "edge":
+      }
+      case "edge": {
+        const effectiveMonthly = !isUS && cycle === "annual" ? 416 : edgeMonthly
+        const amortizedSetup = Math.round(edgeSetup / 12)
         return {
           name: "Nexus Edge",
-          monthlyCad: cycle === "annual" ? 416 : 499,
-          setupCad: 1499,
+          monthlyAmt: effectiveMonthly,
+          setupAmt: edgeSetup,
           amortizedMonths: 12,
-          displayLabel: `Nexus Edge (From CAD $${cycle === "annual" ? "416*" : "499"}/mo + CAD $125 setup eq.)`,
+          displayLabel: `Nexus Edge (From ${currencyPrefix}${effectiveMonthly}/mo + ${currencyPrefix}${amortizedSetup} setup eq.)`,
         }
+      }
       case "enterprise":
         return {
           name: "Nexus Enterprise",
-          monthlyCad: 1499,
-          setupCad: 7500,
+          monthlyAmt: isUS ? 1199 : 1499,
+          setupAmt: isUS ? 6000 : 7500,
           amortizedMonths: 12,
           displayLabel: "Nexus Enterprise (Illustrative custom scope)",
         }
     }
   }
 
+  const regionalHourlyRates: Record<string, number> = isUS
+    ? {
+        receptionist: 18.0,
+        administrative: 23.0,
+        marketing: 32.0,
+      }
+    : HOURLY_RATES
+
   const selectedPlanDetails = getPlanDetails(roi.plan, billingCycle)
-  const roiHourlyRate = roi.hourlyRole === "custom" ? roi.customRate : (HOURLY_RATES[roi.hourlyRole] ?? 26.5)
-  const roiMonthlyWorkValue = (roi.hoursPerWeek * 52) / 12 * roiHourlyRate
+  const roiHourlyRate =
+    roi.hourlyRole === "custom"
+      ? roi.customRate
+      : (regionalHourlyRates[roi.hourlyRole] ?? (isUS ? 23.0 : 26.5))
+  const roiMonthlyWorkValue = ((roi.hoursPerWeek * 52) / 12) * roiHourlyRate
   const roiOffsetValue = roiMonthlyWorkValue * (roi.offsetPercent / 100)
-  const roiSetupAmortized = selectedPlanDetails.setupCad / selectedPlanDetails.amortizedMonths
-  const roiNexusCost = selectedPlanDetails.monthlyCad + roiSetupAmortized + roi.variableCosts
+  const roiSetupAmortized = selectedPlanDetails.setupAmt / selectedPlanDetails.amortizedMonths
+  const roiNexusCost = selectedPlanDetails.monthlyAmt + roiSetupAmortized + roi.variableCosts
   const roiRecoveredContribution = roi.recoveredOpportunities * roi.contributionValue
   const roiDiff = roiOffsetValue + roiRecoveredContribution - roiNexusCost
 
@@ -123,6 +145,11 @@ export default function PricingPage() {
           <p className="text-xs text-black/45 font-mono pt-1 max-w-xl mx-auto">
             {regionalPricing.disclosure}
           </p>
+          {regionalPricing.availabilityNotice && (
+            <div className="max-w-xl mx-auto px-4 py-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-[11px] text-amber-950">
+              {regionalPricing.availabilityNotice}
+            </div>
+          )}
         </div>
         <div className="max-w-5xl mx-auto mt-12">
           <PricingTierArchitectureVisual />
@@ -162,17 +189,23 @@ export default function PricingPage() {
                   <NexusCloudEmblem className="w-12 h-12" />
                 </div>
                 <div className="flex items-baseline gap-1">
-                  <span className={regionalPricing.cloud.isApproved ? "text-4xl font-light" : "text-2xl font-medium text-nx-ink"}>
-                    {regionalPricing.cloud.isApproved
-                      ? `CAD $${billingCycle === "annual" ? PACKAGES.cloud.annualMonthlyCad : PACKAGES.cloud.monthlyCad}`
-                      : regionalPricing.cloud.priceDisplay}
-                  </span>
-                  {regionalPricing.cloud.isApproved && (
-                    <span className="text-black/40 text-sm">/month</span>
+                  {isUS && billingCycle === "annual" ? (
+                    <span className="text-2xl font-medium text-nx-ink">
+                      Request annual quote
+                    </span>
+                  ) : (
+                    <>
+                      <span className="text-4xl font-light">
+                        {isUS
+                          ? regionalPricing.cloud.priceDisplay
+                          : `CAD $${billingCycle === "annual" ? PACKAGES.cloud.annualMonthlyCad : PACKAGES.cloud.monthlyCad}`}
+                      </span>
+                      <span className="text-black/40 text-sm">/month</span>
+                    </>
                   )}
                 </div>
                 <span className="mt-2 inline-block text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/60">
-                  {regionalPricing.cloud.isApproved ? "No setup fee" : regionalPricing.cloud.setupLabel}
+                  No setup fee
                 </span>
                 <p className="mt-4 text-sm text-black/70">{PACKAGES.cloud.tagline}</p>
                 <ul className="space-y-2.5 mt-5 mb-6">
@@ -202,17 +235,23 @@ export default function PricingPage() {
                   <NexusEdgeEmblem className="w-12 h-12" />
                 </div>
                 <div className="flex items-baseline gap-1">
-                  <span className={regionalPricing.edge.isApproved ? "text-4xl font-light" : "text-2xl font-medium text-nx-ink"}>
-                    {regionalPricing.edge.priceDisplay}
-                  </span>
-                  {regionalPricing.edge.isApproved && (
-                    <span className="text-black/50 text-sm">/month</span>
+                  {isUS && billingCycle === "annual" ? (
+                    <span className="text-2xl font-medium text-nx-ink">
+                      Request annual quote
+                    </span>
+                  ) : (
+                    <>
+                      <span className="text-4xl font-light">
+                        {regionalPricing.edge.priceDisplay}
+                      </span>
+                      <span className="text-black/50 text-sm">/month</span>
+                    </>
                   )}
                 </div>
                 <span className="mt-2 inline-block text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-white border border-black/10 text-black/70">
-                  {regionalPricing.edge.isApproved
-                    ? `CAD $1,499 one-time setup${billingCycle === "annual" ? " · annual by quote" : ""}`
-                    : regionalPricing.edge.setupLabel}
+                  {isUS
+                    ? `US$1,199 one-time setup · annual by quote`
+                    : `CAD $1,499 one-time setup${billingCycle === "annual" ? " · annual by quote" : ""}`}
                 </span>
                 <p className="mt-4 text-sm text-black/70">{PACKAGES.edge.tagline}</p>
                 <ul className="space-y-2.5 mt-5 mb-6">
@@ -426,9 +465,15 @@ export default function PricingPage() {
                     onChange={handleRoiChange}
                     className="w-full bg-black/[0.02] border border-black/10 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-nx-ink focus:outline-none focus:border-black/30"
                   >
-                    <option value="receptionist">Receptionist — CAD $20.00/hr (Job Bank Toronto)</option>
-                    <option value="administrative">Administrative assistant — CAD $26.50/hr (Job Bank Toronto)</option>
-                    <option value="marketing">Social media coordinator — CAD $37.50/hr (Job Bank Toronto)</option>
+                    <option value="receptionist">
+                      Receptionist — {isUS ? "US$18.00/hr (Illustrative US)" : "CAD $20.00/hr (Job Bank Toronto)"}
+                    </option>
+                    <option value="administrative">
+                      Administrative assistant — {isUS ? "US$23.00/hr (Illustrative US)" : "CAD $26.50/hr (Job Bank Toronto)"}
+                    </option>
+                    <option value="marketing">
+                      Social media coordinator — {isUS ? "US$32.00/hr (Illustrative US)" : "CAD $37.50/hr (Job Bank Toronto)"}
+                    </option>
                     <option value="custom">Custom hourly rate</option>
                   </select>
                 </div>
@@ -436,7 +481,7 @@ export default function PricingPage() {
                 {roi.hourlyRole === "custom" && (
                   <div>
                     <label htmlFor="roi-rate" className="block text-xs tracking-wider text-black/60 mb-2 font-medium">
-                      CUSTOM HOURLY RATE (CAD $)
+                      CUSTOM HOURLY RATE ({regionalPricing.currency} $)
                     </label>
                     <input
                       id="roi-rate"
@@ -484,7 +529,9 @@ export default function PricingPage() {
                     className="w-full bg-black/[0.02] border border-black/10 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-nx-ink"
                   >
                     <option value="cloud">Nexus Cloud (No mandatory setup fee)</option>
-                    <option value="edge">Nexus Edge (Dedicated capacity · +CAD $1,499 one-time setup)</option>
+                    <option value="edge">
+                      Nexus Edge (Dedicated capacity · +{isUS ? "US$1,199" : "CAD $1,499"} one-time setup)
+                    </option>
                     <option value="enterprise">Nexus Enterprise (Custom quote)</option>
                   </select>
                 </div>
@@ -496,18 +543,18 @@ export default function PricingPage() {
 
                 <div className="space-y-2 text-xs sm:text-sm">
                   <div className="flex justify-between text-black/60">
-                    <span>Monthly work value ({roi.hoursPerWeek}h × 52/12 × CAD ${roiHourlyRate.toFixed(2)})</span>
-                    <span className="font-medium text-nx-ink tabular-nums">CAD ${roiMonthlyWorkValue.toFixed(0)}</span>
+                    <span>Monthly work value ({roi.hoursPerWeek}h × 52/12 × {currencyPrefix}{roiHourlyRate.toFixed(2)})</span>
+                    <span className="font-medium text-nx-ink tabular-nums">{currencyPrefix}{roiMonthlyWorkValue.toFixed(0)}</span>
                   </div>
                   <div className="flex justify-between text-black/60">
                     <span>Estimated offset ({roi.offsetPercent}%)</span>
-                    <span className="font-medium text-emerald-800 tabular-nums">CAD ${roiOffsetValue.toFixed(0)}</span>
+                    <span className="font-medium text-emerald-800 tabular-nums">{currencyPrefix}{roiOffsetValue.toFixed(0)}</span>
                   </div>
                   <div className="flex justify-between text-black/60 border-t border-black/[0.06] pt-2">
                     <span>
                       {selectedPlanDetails.displayLabel}
                     </span>
-                    <span className="font-medium text-black/80 tabular-nums">−CAD ${roiNexusCost.toFixed(0)}</span>
+                    <span className="font-medium text-black/80 tabular-nums">−{currencyPrefix}{roiNexusCost.toFixed(0)}</span>
                   </div>
                 </div>
 
@@ -516,7 +563,7 @@ export default function PricingPage() {
                     Illustrative capacity difference
                   </div>
                   <div className={`text-3xl font-light tabular-nums ${roiDiff >= 0 ? "text-emerald-800" : "text-amber-800"}`}>
-                    {roiDiff >= 0 ? "+" : ""}CAD ${roiDiff.toFixed(0)}<span className="text-sm font-light">/mo</span>
+                    {roiDiff >= 0 ? "+" : "−"}{currencyPrefix}{Math.abs(roiDiff).toFixed(0)}<span className="text-sm font-light">/mo</span>
                   </div>
                 </div>
 
