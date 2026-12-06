@@ -22,6 +22,7 @@ import { getImpactMessages } from "@/lib/i18n/messages"
 import {
   BusinessImpactDataset,
   DEMO_INDUSTRY_SCENARIOS,
+  DemoIndustryId,
   calculateBusinessImpact,
   formatCurrencyWhole,
   formatCurrencyExact,
@@ -78,6 +79,7 @@ function MetricInfoButton({
 }
 
 export interface NexusBusinessImpactPreviewProps {
+  id?: string
   scenarios?: BusinessImpactDataset[]
   heading?: string
   subheading?: string
@@ -86,18 +88,22 @@ export interface NexusBusinessImpactPreviewProps {
 }
 
 export function NexusBusinessImpactPreview({
+  id = "calculator",
   scenarios = DEMO_INDUSTRY_SCENARIOS,
   heading,
   subheading,
   isLoading = false,
   emptyMessage = "No business impact data is available for this reporting period yet.",
 }: NexusBusinessImpactPreviewProps) {
-  const [selectedIndex, setSelectedIndex] = useState(0)
   const [comparisonMode, setComparisonMode] = useState<"category" | "role">("category")
   const [openInfoId, setOpenInfoId] = useState<"labor" | "reduction" | null>(null)
   const [showMethodology, setShowMethodology] = useState(false)
+  const [employerAllowancePct, setEmployerAllowancePct] = useState<number>(18)
+  const [volumeScalePct, setVolumeScalePct] = useState<number>(100)
+  const [comparePlan, setComparePlan] = useState<"cloud" | "edge">("cloud")
 
-  const { countryCode, regionCode, market, regionalPricing } = useMarket()
+  const { countryCode, regionCode, industryId, setIndustryId, market, regionalPricing } =
+    useMarket()
   const messages = getImpactMessages(market.defaultLocale)
   const resolvedHeading = heading ?? messages.heading
   const resolvedSubheading = subheading ?? messages.subheading
@@ -105,7 +111,7 @@ export function NexusBusinessImpactPreview({
   if (isLoading) {
     return (
       <section
-        id="business-impact"
+        id={id}
         className="py-20 sm:py-24 px-6 md:px-12 lg:px-20 border-t border-black/8 bg-nx-alt"
         aria-busy="true"
         aria-label="Loading business impact metrics"
@@ -127,7 +133,7 @@ export function NexusBusinessImpactPreview({
   if (!scenarios || scenarios.length === 0) {
     return (
       <section
-        id="business-impact"
+        id={id}
         className="py-20 sm:py-24 px-6 md:px-12 lg:px-20 border-t border-black/8 bg-nx-alt"
       >
         <div className="max-w-3xl mx-auto rounded-2xl bg-white border border-black/8 p-8 text-center space-y-3">
@@ -139,12 +145,40 @@ export function NexusBusinessImpactPreview({
     )
   }
 
-  const activeScenario = scenarios[selectedIndex] ?? scenarios[0]
-  const calculated = calculateBusinessImpact(activeScenario, {
+  const rawScenario =
+    scenarios.find((s) => s.industryId === industryId) ?? scenarios[0]
+  const scaledScenario: BusinessImpactDataset =
+    volumeScalePct === 100
+      ? rawScenario
+      : {
+          ...rawScenario,
+          categories: rawScenario.categories.map((cat) => ({
+            ...cat,
+            eligibleCompletedTasks: Math.max(
+              1,
+              Math.round((cat.eligibleCompletedTasks * volumeScalePct) / 100)
+            ),
+          })),
+        }
+
+  const calculated = calculateBusinessImpact(scaledScenario, {
     countryCode,
     regionCode,
+    employerCostAllowancePct: employerAllowancePct,
   })
+  const activeScenario = scaledScenario
   const isIllustrative = activeScenario.source === "illustrative-demo"
+
+  const selectedPlanTier =
+    comparePlan === "edge" ? regionalPricing.edge : regionalPricing.cloud
+  const selectedPlanMonthly = selectedPlanTier.monthlyAmount
+  const selectedPlanSetup = selectedPlanTier.setupFeeAmount ?? 0
+  const capacityAfterSelectedPlan =
+    selectedPlanMonthly !== null
+      ? calculated.financials.estimatedRecoveredLaborCapacityValue -
+        selectedPlanMonthly -
+        calculated.financials.otherKnownNexusCosts
+      : null
 
   const comparisonItems =
     comparisonMode === "category"
@@ -172,7 +206,7 @@ export function NexusBusinessImpactPreview({
 
   return (
     <section
-      id="business-impact"
+      id={id}
       className="py-24 sm:py-28 px-6 md:px-12 lg:px-20 border-t border-black/8 bg-nx-alt"
       onClick={() => {
         if (openInfoId) setOpenInfoId(null)
@@ -212,8 +246,9 @@ export function NexusBusinessImpactPreview({
                 aria-label="Select business industry scenario"
                 className="flex flex-wrap sm:flex-nowrap items-center gap-1.5 p-1.5 rounded-2xl bg-white border border-black/8 shadow-2xs"
               >
-                {scenarios.map((scenario, idx) => {
-                  const isSelected = idx === selectedIndex
+                {scenarios.map((scenario) => {
+                  const sId = scenario.industryId as DemoIndustryId
+                  const isSelected = sId === activeScenario.industryId
                   return (
                     <button
                       key={scenario.tenantId}
@@ -221,7 +256,7 @@ export function NexusBusinessImpactPreview({
                       role="tab"
                       aria-selected={isSelected}
                       onClick={() => {
-                        setSelectedIndex(idx)
+                        setIndustryId(sId)
                         setOpenInfoId(null)
                       }}
                       className={`min-h-[38px] px-3.5 py-2 rounded-xl text-xs font-medium transition-all motion-reduce:transition-none cursor-pointer whitespace-nowrap ${
@@ -236,6 +271,61 @@ export function NexusBusinessImpactPreview({
                 })}
               </div>
             )}
+          </div>
+        </div>
+
+        {/* Interactive Assumption Controls */}
+        <div className="rounded-2xl bg-white border border-black/7 shadow-2xs p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
+          <div>
+            <div className="flex items-center justify-between text-xs mb-1.5">
+              <label htmlFor="calc-volume-scale" className="font-medium text-nx-ink">
+                Monthly Task Volume Scale
+              </label>
+              <span className="font-mono text-black/70 tabular-nums">
+                {volumeScalePct}% ({calculated.totalCompletedTasks.toLocaleString(calculated.locale)} tasks/mo)
+              </span>
+            </div>
+            <input
+              id="calc-volume-scale"
+              type="range"
+              min={50}
+              max={200}
+              step={10}
+              value={volumeScalePct}
+              onChange={(e) => setVolumeScalePct(Number(e.target.value))}
+              className="w-full accent-black h-1.5 rounded-full cursor-pointer"
+            />
+            <div className="flex justify-between text-[10px] font-mono text-black/40 mt-1">
+              <span>50% (Lighter month)</span>
+              <span>100% (Baseline)</span>
+              <span>200% (Peak)</span>
+            </div>
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between text-xs mb-1.5">
+              <label htmlFor="calc-employer-load" className="font-medium text-nx-ink">
+                Employer Cost Allowance (Payroll Load)
+              </label>
+              <span className="font-mono text-black/70 tabular-nums">
+                +{employerAllowancePct}% over base wage
+              </span>
+            </div>
+            <input
+              id="calc-employer-load"
+              type="range"
+              min={0}
+              max={35}
+              step={1}
+              value={employerAllowancePct}
+              onChange={(e) => setEmployerAllowancePct(Number(e.target.value))}
+              className="w-full accent-black h-1.5 rounded-full cursor-pointer"
+            />
+            <div className="flex justify-between text-[10px] font-mono text-black/40 mt-1">
+              <span>0% (Wage only)</span>
+              <span>18% (Illustrative)</span>
+              <span>35% (Higher benefits/load)</span>
+            </div>
           </div>
         </div>
 
@@ -291,7 +381,7 @@ export function NexusBusinessImpactPreview({
                 <MetricInfoButton
                   id="section-impact-info-labor"
                   label="Explain Estimated Recovered Labor Capacity Value"
-                  text="Sum of role-level time recovered multiplied by each position's fully loaded hourly employer cost (base wage + hypothetical 18% employer cost allowance). Represents freed working capacity, not automatic payroll reduction."
+                  text={`Sum of role-level time recovered multiplied by each position's fully loaded hourly employer cost (base wage + ${employerAllowancePct}% employer cost allowance). Represents freed working capacity, not automatic payroll reduction.`}
                   isOpen={openInfoId === "labor"}
                   onToggle={() =>
                     setOpenInfoId((prev) => (prev === "labor" ? null : "labor"))
@@ -368,13 +458,34 @@ export function NexusBusinessImpactPreview({
                 </p>
               </div>
             </div>
-            <span className="text-[10px] font-mono uppercase tracking-wider text-black/50 bg-nx-alt px-2.5 py-1 rounded-full border border-black/6">
-              {market.countryName} · {calculated.currency}
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <div
+                role="group"
+                aria-label="Select Nexus plan to compare"
+                className="inline-flex items-center p-1 rounded-xl bg-nx-alt border border-black/6"
+              >
+                {(["cloud", "edge"] as const).map((planKey) => (
+                  <button
+                    key={planKey}
+                    type="button"
+                    onClick={() => setComparePlan(planKey)}
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
+                      comparePlan === planKey
+                        ? "bg-white text-nx-ink shadow-2xs border border-black/8"
+                        : "text-black/55 hover:text-nx-ink"
+                    }`}
+                  >
+                    {planKey === "cloud" ? "Nexus Cloud" : "Nexus Edge"}
+                  </button>
+                ))}
+              </div>
+              <span className="text-[10px] font-mono uppercase tracking-wider text-black/50 bg-nx-alt px-2.5 py-1 rounded-full border border-black/6">
+                {market.countryName} · {calculated.currency}
+              </span>
+            </div>
           </div>
 
-          {calculated.financials.nexusSubscriptionCost !== null &&
-          calculated.financials.estimatedCapacityValueAfterNexusCosts !== null ? (
+          {selectedPlanMonthly !== null && capacityAfterSelectedPlan !== null ? (
             <div className="pt-4 space-y-3">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div className="p-3.5 rounded-xl bg-nx-alt border border-black/5">
@@ -391,11 +502,11 @@ export function NexusBusinessImpactPreview({
                 </div>
                 <div className="p-3.5 rounded-xl bg-nx-alt border border-black/5">
                   <div className="text-[10px] font-mono uppercase tracking-wider text-black/50">
-                    Nexus Cloud Plan Cost
+                    {comparePlan === "edge" ? "Nexus Edge Monthly Fee" : "Nexus Cloud Plan Cost"}
                   </div>
                   <div className="text-lg font-medium text-nx-ink mt-1 tabular-nums">
                     −{formatCurrencyWhole(
-                      calculated.financials.nexusSubscriptionCost,
+                      selectedPlanMonthly,
                       calculated.currency,
                       calculated.locale
                     )}
@@ -404,15 +515,23 @@ export function NexusBusinessImpactPreview({
                 </div>
                 <div className="p-3.5 rounded-xl bg-nx-alt border border-black/5">
                   <div className="text-[10px] font-mono uppercase tracking-wider text-black/50">
-                    Other Incremental Costs
+                    {selectedPlanSetup > 0 ? "One-Time Setup Fee" : "Other Incremental Costs"}
                   </div>
                   <div className="text-lg font-medium text-nx-ink mt-1 tabular-nums">
-                    {formatCurrencyWhole(
-                      calculated.financials.otherKnownNexusCosts,
-                      calculated.currency,
-                      calculated.locale
-                    )}
-                    <span className="text-xs font-normal text-black/50">/mo</span>
+                    {selectedPlanSetup > 0
+                      ? formatCurrencyWhole(
+                          selectedPlanSetup,
+                          calculated.currency,
+                          calculated.locale
+                        )
+                      : formatCurrencyWhole(
+                          calculated.financials.otherKnownNexusCosts,
+                          calculated.currency,
+                          calculated.locale
+                        )}
+                    <span className="text-xs font-normal text-black/50">
+                      {selectedPlanSetup > 0 ? " once" : "/mo"}
+                    </span>
                   </div>
                 </div>
                 <div className="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/75">
@@ -421,7 +540,7 @@ export function NexusBusinessImpactPreview({
                   </div>
                   <div className="text-lg font-semibold text-emerald-950 mt-1 tabular-nums">
                     {formatCurrencyWhole(
-                      calculated.financials.estimatedCapacityValueAfterNexusCosts,
+                      capacityAfterSelectedPlan,
                       calculated.currency,
                       calculated.locale
                     )}
@@ -429,6 +548,11 @@ export function NexusBusinessImpactPreview({
                   </div>
                 </div>
               </div>
+              {selectedPlanSetup > 0 && (
+                <p className="text-[11px] text-black/50">
+                  Note: Nexus Edge includes a separate {formatCurrencyWhole(selectedPlanSetup, calculated.currency, calculated.locale)} one-time setup fee shown independently above rather than amortized into monthly subscription charges.
+                </p>
+              )}
             </div>
           ) : (
             <div className="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -459,11 +583,11 @@ export function NexusBusinessImpactPreview({
                 Task &amp; Staff Role Breakdown
               </h3>
               <p className="text-xs text-black/60 mt-0.5">
-                Each workflow is counted once; participating roles use base wage + hypothetical {activeScenario.employerCostAllowancePct}% employer cost allowance.
+                Each workflow is counted once; participating roles use base wage + {employerAllowancePct}% employer cost allowance.
               </p>
             </div>
             <span className="text-[10px] font-mono uppercase tracking-wider text-black/45 bg-nx-alt px-2.5 py-1 rounded-full border border-black/6">
-              Simple Mode · +{activeScenario.employerCostAllowancePct}% Employer Load
+              Simple Mode · +{employerAllowancePct}% Employer Load
             </span>
           </div>
 

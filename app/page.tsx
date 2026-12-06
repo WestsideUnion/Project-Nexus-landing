@@ -12,7 +12,7 @@ import { PACKAGES, HOMEPAGE_FAQS, INDUSTRIES_DATA, IndustryDetail } from "@/lib/
 
 // Visual Components
 import { NexusHeroVisual } from "@/components/nexus-visuals/nexus-hero-visual"
-import { NexusBusinessImpactPreview } from "@/components/nexus-visuals/nexus-business-impact-preview"
+import { NexusBusinessImpactSummary } from "@/components/nexus-visuals/nexus-business-impact-summary"
 import { NexusMessageToOutcome } from "@/components/nexus-visuals/nexus-message-to-outcome"
 import { NexusHowItHelps } from "@/components/nexus-visuals/nexus-how-it-helps"
 import { NexusTaskProgress } from "@/components/nexus-visuals/nexus-task-progress"
@@ -154,11 +154,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── 1B. BUSINESS IMPACT SECTION (FULL-WIDTH) ────────────────────────── */}
-      <NexusBusinessImpactPreview />
-
-      {/* ── CLIENT LOGOS TRUST BAR ──────────────────────────────────────────── */}
+      {/* ── 2. PILOT PARTNERS & CLIENT DEPLOYMENTS ──────────────────────────── */}
       <ClientLogosSection />
+
+      {/* ── 3. BUSINESS IMPACT SUMMARY ──────────────────────────────────────── */}
+      <NexusBusinessImpactSummary />
 
       {/* ── 2. PROBLEMS & OUTCOMES (HOW NEXUS HELPS) ────────────────────────── */}
       <section id="how-it-helps" className="relative py-24 sm:py-28 px-6 md:px-12 lg:px-20 border-t border-black/8 bg-white overflow-hidden">

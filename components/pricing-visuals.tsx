@@ -252,6 +252,20 @@ export function PlanComparisonVisual() {
       cells: [<CheckBadge key="c" />, <CheckBadge key="e" />, <CheckBadge key="n" />],
     },
     {
+      label: "Private Data & Offline Work",
+      cells: [
+        <span key="c" className="text-[11px] text-black/70 leading-snug block">
+          Secure managed online service
+        </span>,
+        <span key="e" className="text-[11px] text-black/75 leading-snug block">
+          Hosted dedicated service; on-site / offline option separately assessed
+        </span>,
+        <span key="n" className="text-[11px] text-black/70 leading-snug block">
+          Tailored private setup; offline options subject to agreed scope
+        </span>,
+      ],
+    },
+    {
       label: "Nexus Sense & Bot hardware (Closed Beta)",
       cells: [
         <DashBadge key="c" />,
@@ -262,28 +276,33 @@ export function PlanComparisonVisual() {
   ]
 
   return (
-    <div className="overflow-x-auto rounded-2xl border border-black/7 bg-white shadow-2xs">
-      <div className="min-w-[580px]">
-        <div className="grid grid-cols-4 border-b border-black/8 text-[11px] font-mono uppercase tracking-widest text-black/55 bg-nx-alt">
-          <div className="p-4">Capability</div>
-          <div className="p-4">Nexus Cloud</div>
-          <div className="p-4 bg-emerald-50/50 text-emerald-950 font-semibold">Nexus Edge</div>
-          <div className="p-4">Nexus Enterprise</div>
-        </div>
-        {rows.map((r) => (
-          <div
-            key={r.label}
-            className="grid grid-cols-4 items-center border-b border-black/5 last:border-b-0"
-          >
-            <div className="p-4 text-xs font-medium text-nx-ink">{r.label}</div>
-            {r.cells.map((c, i) => (
-              <div key={i} className={`p-4 ${i === 1 ? "bg-emerald-50/25" : ""}`}>
-                {c}
-              </div>
-            ))}
+    <div className="space-y-3">
+      <div className="overflow-x-auto rounded-2xl border border-black/7 bg-white shadow-2xs">
+        <div className="min-w-[620px]">
+          <div className="grid grid-cols-4 border-b border-black/8 text-[11px] font-mono uppercase tracking-widest text-black/55 bg-nx-alt">
+            <div className="p-4">Capability</div>
+            <div className="p-4">Nexus Cloud</div>
+            <div className="p-4 bg-emerald-50/50 text-emerald-950 font-semibold">Nexus Edge</div>
+            <div className="p-4">Nexus Enterprise</div>
           </div>
-        ))}
+          {rows.map((r) => (
+            <div
+              key={r.label}
+              className="grid grid-cols-4 items-center border-b border-black/5 last:border-b-0"
+            >
+              <div className="p-4 text-xs font-medium text-nx-ink">{r.label}</div>
+              {r.cells.map((c, i) => (
+                <div key={i} className={`p-4 ${i === 1 ? "bg-emerald-50/25" : ""}`}>
+                  {c}
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
+      <p className="text-[11px] text-black/55 leading-relaxed px-1">
+        With an eligible private on-site setup (separately assessed where supported), supported Nexus tasks can run within your business without relying on a continuous internet connection. Standard hosted plans operate online, and features requiring external services or cloud connections always need internet access.
+      </p>
     </div>
   )
 }

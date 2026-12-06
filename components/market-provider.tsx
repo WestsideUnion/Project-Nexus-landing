@@ -8,14 +8,17 @@ import {
   REGIONAL_PACKAGE_PRICING,
   RegionalPackagePricingSet,
 } from "@/lib/i18n/market-config"
+import type { DemoIndustryId } from "@/lib/business-impact"
 
 interface MarketContextValue {
   countryCode: MarketCountryCode
   regionCode: string
+  industryId: DemoIndustryId
   market: MarketProfile
   regionalPricing: RegionalPackagePricingSet
   setCountryCode: (code: MarketCountryCode) => void
   setRegionCode: (code: string) => void
+  setIndustryId: (id: DemoIndustryId) => void
 }
 
 const STORAGE_KEY = "nexus_selected_market_v1"
@@ -27,6 +30,7 @@ export function MarketProvider({ children }: { children: React.ReactNode }) {
   const [regionCode, setRegionCodeState] = useState<string>(
     MARKET_PROFILES.CA.defaultRegionCode
   )
+  const [industryId, setIndustryIdState] = useState<DemoIndustryId>("restaurant")
 
   // Restore explicit user selection from localStorage (never inferred from IP)
   useEffect(() => {
@@ -36,6 +40,7 @@ export function MarketProvider({ children }: { children: React.ReactNode }) {
       const parsed = JSON.parse(raw) as {
         countryCode?: MarketCountryCode
         regionCode?: string
+        industryId?: DemoIndustryId
       }
       if (parsed.countryCode === "CA" || parsed.countryCode === "US") {
         const profile = MARKET_PROFILES[parsed.countryCode]
@@ -45,16 +50,31 @@ export function MarketProvider({ children }: { children: React.ReactNode }) {
         setCountryCodeState(parsed.countryCode)
         setRegionCodeState(validRegion)
       }
+      if (
+        parsed.industryId === "restaurant" ||
+        parsed.industryId === "retail" ||
+        parsed.industryId === "professional"
+      ) {
+        setIndustryIdState(parsed.industryId)
+      }
     } catch {
       // Ignore storage errors
     }
   }, [])
 
-  const persist = (nextCountry: MarketCountryCode, nextRegion: string) => {
+  const persist = (
+    nextCountry: MarketCountryCode,
+    nextRegion: string,
+    nextIndustry: DemoIndustryId
+  ) => {
     try {
       window.localStorage.setItem(
         STORAGE_KEY,
-        JSON.stringify({ countryCode: nextCountry, regionCode: nextRegion })
+        JSON.stringify({
+          countryCode: nextCountry,
+          regionCode: nextRegion,
+          industryId: nextIndustry,
+        })
       )
     } catch {
       // Ignore storage errors
@@ -65,12 +85,17 @@ export function MarketProvider({ children }: { children: React.ReactNode }) {
     const nextRegion = MARKET_PROFILES[nextCountry].defaultRegionCode
     setCountryCodeState(nextCountry)
     setRegionCodeState(nextRegion)
-    persist(nextCountry, nextRegion)
+    persist(nextCountry, nextRegion, industryId)
   }
 
   const setRegionCode = (nextRegion: string) => {
     setRegionCodeState(nextRegion)
-    persist(countryCode, nextRegion)
+    persist(countryCode, nextRegion, industryId)
+  }
+
+  const setIndustryId = (nextIndustry: DemoIndustryId) => {
+    setIndustryIdState(nextIndustry)
+    persist(countryCode, regionCode, nextIndustry)
   }
 
   const market = MARKET_PROFILES[countryCode]
@@ -81,10 +106,12 @@ export function MarketProvider({ children }: { children: React.ReactNode }) {
       value={{
         countryCode,
         regionCode,
+        industryId,
         market,
         regionalPricing,
         setCountryCode,
         setRegionCode,
+        setIndustryId,
       }}
     >
       {children}
@@ -98,10 +125,12 @@ export function useMarket(): MarketContextValue {
     return {
       countryCode: "CA",
       regionCode: MARKET_PROFILES.CA.defaultRegionCode,
+      industryId: "restaurant",
       market: MARKET_PROFILES.CA,
       regionalPricing: REGIONAL_PACKAGE_PRICING.CA,
       setCountryCode: () => {},
       setRegionCode: () => {},
+      setIndustryId: () => {},
     }
   }
   return ctx
