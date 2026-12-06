@@ -11,6 +11,7 @@ import { BentoCard, Tag, FaqAccordionItem, BackToTop } from "@/components/shared
 import { PACKAGES, HOMEPAGE_FAQS, INDUSTRIES_DATA, IndustryDetail } from "@/lib/site-data"
 
 // Visual Components
+import { NexusBusinessImpactPreview } from "@/components/nexus-visuals/nexus-business-impact-preview"
 import { NexusMessageToOutcome } from "@/components/nexus-visuals/nexus-message-to-outcome"
 import { NexusHowItHelps } from "@/components/nexus-visuals/nexus-how-it-helps"
 import { NexusTaskProgress } from "@/components/nexus-visuals/nexus-task-progress"
@@ -142,9 +143,9 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Hero Visual Flow (6 cols) */}
+          {/* Hero Business Impact Dashboard (6 cols) */}
           <div className="lg:col-span-6 w-full">
-            <NexusMessageToOutcome />
+            <NexusBusinessImpactPreview />
           </div>
         </div>
       </section>
@@ -258,6 +259,9 @@ export default function HomePage() {
 
           {/* 01-03 Onboarding Steps */}
           <NexusWorkflowInfographic />
+
+          {/* Interactive 4-Stage Workflow Demonstration (Relocated from Hero) */}
+          <NexusMessageToOutcome />
 
           {/* Single-Task Live Flow Strip */}
           <NexusTaskProgress />
