@@ -1,20 +1,30 @@
 /**
  * ============================================================================
- * NEXUS BUSINESS IMPACT DATA MODEL & FULLY LOADED EMPLOYER COST ENGINE (V2.4)
+ * NEXUS BUSINESS IMPACT DATA MODEL & GLOBAL EMPLOYER COST ENGINE
  *
- * Supports two calculation modes:
- * 1. Simple Mode (Public Homepage):
- *    Base Hourly Wage + Configurable Hypothetical Employer Cost Allowance (%)
- * 2. Detailed Mode (Future Authenticated Customer Dashboard):
- *    Explicit employer cost components per role (CPP/CPP2, EI, vacation pay,
- *    statutory holidays, WSIB/workers' comp, EHT, benefits, optional overhead),
- *    with double-counting guards and optional explicit fully loaded override.
+ * Configurable by:
+ * - Country (Canada / United States)
+ * - Province / State
+ * - Local Currency (CAD / USD — never auto-converted from CAD)
+ * - Staff Position & Employer-Cost Mode (Simple illustrative allowance vs.
+ *   Detailed statutory/owner-configured components)
  *
  * CRITICAL NOTICE:
- * Public scenarios below contain purely hypothetical demonstration figures,
- * not verified Nexus customer results, guaranteed savings, or realized ROI.
+ * Public scenarios below contain hypothetical demonstration figures based on
+ * average client workflows, not verified customer results, guaranteed savings,
+ * or realized ROI. Official US USD pricing is not published and is never
+ * auto-converted from CAD.
  * ============================================================================
  */
+
+import {
+  MARKET_PROFILES,
+  MarketCountryCode,
+  SupportedCurrencyCode,
+  SupportedLocale,
+  formatLocaleCurrency,
+  formatLocaleNumber,
+} from "@/lib/i18n/market-config"
 
 export type ImpactMeasurementSource =
   | "illustrative-demo"
@@ -32,24 +42,24 @@ export type DemoIndustryId = "restaurant" | "retail" | "professional"
 export type LaborCostMode = "simple" | "detailed"
 
 export interface EmployerCostComponent {
-  amountPerHourCad: number
-  /** When true, this component is already included in baseHourlyWageCad and is NOT added again. */
+  amountPerHour: number
+  /** When true, this component is already included in baseHourlyWage and is NOT added again. */
   includedInBaseRate?: boolean
 }
 
 export interface DetailedEmployerCostComponents {
-  /** Employer CPP and CPP2 contributions (never employee income tax withholding). */
-  cppAndCpp2?: EmployerCostComponent
-  /** Employer Employment Insurance premiums. */
-  eiPremiums?: EmployerCostComponent
+  /** Employer pension/social contributions (e.g., CPP/CPP2 or FICA), never employee tax withholding. */
+  employerPayrollContributions?: EmployerCostComponent
+  /** Employer unemployment insurance premiums (e.g., EI or FUTA/SUTA). */
+  unemploymentInsurance?: EmployerCostComponent
   /** Vacation pay and paid leave costs, where not already included. */
   vacationPay?: EmployerCostComponent
   /** Statutory holiday costs, where applicable and not already counted. */
   statutoryHolidays?: EmployerCostComponent
-  /** WSIB or applicable provincial workers' compensation premiums. */
+  /** WSIB or state workers' compensation premiums. */
   workersComp?: EmployerCostComponent
-  /** Employer Health Tax, where applicable. */
-  employerHealthTax?: EmployerCostComponent
+  /** Employer Health Tax or local payroll tax, where applicable. */
+  employerHealthOrLocalTax?: EmployerCostComponent
   /** Employer-funded health, dental, retirement, and other benefits. */
   benefits?: EmployerCostComponent
   /** Optional separately identified employment overhead. */
@@ -58,70 +68,74 @@ export interface DetailedEmployerCostComponents {
 
 export interface RoleLaborCostConfig {
   mode: LaborCostMode
-  /** Base hourly wage or salary-equivalent hourly rate (CAD). */
-  baseHourlyWageCad: number
-  /** Simple Mode: hypothetical or configured employer cost allowance (%). */
+  currency: SupportedCurrencyCode
+  /** Base hourly wage or salary-equivalent hourly rate in local currency. */
+  baseHourlyWage: number
+  /** Simple Mode: hypothetical or owner-configured employer cost allowance (%). */
   employerCostAllowancePct?: number
-  /** Detailed Mode: province/jurisdiction metadata for future statutory rules. */
-  provinceCode?: string
+  /** Detailed Mode: country & province/state metadata for future statutory rules. */
+  countryCode?: MarketCountryCode
+  regionCode?: string
   /** Detailed Mode: effective date for payroll rule versioning. */
   effectiveDate?: string
   /** Detailed Mode: explicit fully loaded hourly cost configured by an authorized admin. */
-  explicitFullyLoadedHourlyCostCad?: number
+  explicitFullyLoadedHourlyCost?: number
   /** Detailed Mode: itemized employer-paid cost components. */
   components?: DetailedEmployerCostComponents
 }
 
 export interface ResolvedRoleLaborCost {
   mode: LaborCostMode
-  baseHourlyWageCad: number
-  additionalEmployerCostPerHourCad: number
-  fullyLoadedHourlyCostCad: number
+  currency: SupportedCurrencyCode
+  baseHourlyWage: number
+  additionalEmployerCostPerHour: number
+  fullyLoadedHourlyCost: number
   employerCostAllowancePct: number
 }
 
 /**
  * Resolves base wage, additional employer costs, and fully loaded hourly cost.
- * Prevents negative values and double-counting of components already included
- * in the supplied base rate.
+ * Separates employer-cost assumptions from statutory rules and prevents
+ * double-counting of components already included in the supplied base rate.
  */
 export function resolveRoleLaborCost(
   config: RoleLaborCostConfig
 ): ResolvedRoleLaborCost {
-  const base = Math.max(0, config.baseHourlyWageCad)
+  const base = Math.max(0, config.baseHourlyWage)
 
   if (config.mode === "detailed") {
     if (
-      typeof config.explicitFullyLoadedHourlyCostCad === "number" &&
-      config.explicitFullyLoadedHourlyCostCad >= base
+      typeof config.explicitFullyLoadedHourlyCost === "number" &&
+      config.explicitFullyLoadedHourlyCost >= base
     ) {
-      const fullyLoaded = config.explicitFullyLoadedHourlyCostCad
+      const fullyLoaded = config.explicitFullyLoadedHourlyCost
       const additional = fullyLoaded - base
       const pct = base > 0 ? (additional / base) * 100 : 0
       return {
         mode: "detailed",
-        baseHourlyWageCad: base,
-        additionalEmployerCostPerHourCad: additional,
-        fullyLoadedHourlyCostCad: fullyLoaded,
+        currency: config.currency,
+        baseHourlyWage: base,
+        additionalEmployerCostPerHour: additional,
+        fullyLoadedHourlyCost: fullyLoaded,
         employerCostAllowancePct: pct,
       }
     }
 
     const c = config.components ?? {}
     const componentList: Array<EmployerCostComponent | undefined> = [
-      c.cppAndCpp2,
-      c.eiPremiums,
+      c.employerPayrollContributions,
+      c.unemploymentInsurance,
       c.vacationPay,
       c.statutoryHolidays,
       c.workersComp,
-      c.employerHealthTax,
+      c.employerHealthOrLocalTax,
       c.benefits,
       c.employmentOverhead,
     ]
 
     const additional = componentList.reduce((sum, item) => {
       if (!item || item.includedInBaseRate) return sum
-      return sum + Math.max(0, item.amountPerHourCad)
+      return sum + Math.max(0, item.amountPerHour)
     }, 0)
 
     const fullyLoaded = base + additional
@@ -129,23 +143,25 @@ export function resolveRoleLaborCost(
 
     return {
       mode: "detailed",
-      baseHourlyWageCad: base,
-      additionalEmployerCostPerHourCad: additional,
-      fullyLoadedHourlyCostCad: fullyLoaded,
+      currency: config.currency,
+      baseHourlyWage: base,
+      additionalEmployerCostPerHour: additional,
+      fullyLoadedHourlyCost: fullyLoaded,
       employerCostAllowancePct: pct,
     }
   }
 
-  // Simple Mode (Public Homepage)
+  // Simple Mode (Public Homepage / Owner-configured allowance)
   const pct = Math.max(0, config.employerCostAllowancePct ?? 0)
   const additional = base * (pct / 100)
   const fullyLoaded = base + additional
 
   return {
     mode: "simple",
-    baseHourlyWageCad: base,
-    additionalEmployerCostPerHourCad: additional,
-    fullyLoadedHourlyCostCad: fullyLoaded,
+    currency: config.currency,
+    baseHourlyWage: base,
+    additionalEmployerCostPerHour: additional,
+    fullyLoadedHourlyCost: fullyLoaded,
     employerCostAllowancePct: pct,
   }
 }
@@ -153,48 +169,39 @@ export function resolveRoleLaborCost(
 export interface RoleTaskContribution {
   roleId: string
   roleTitle: string
-  /**
-   * Number of staff in this role genuinely participating in a single task.
-   * Defaults to 1; never multiplied arbitrarily by total headcount.
-   */
   participatingStaffCount: number
-  /** Historical manual handling time in minutes per task for this role. */
   manualHandlingMinutes: number
-  /** Remaining human handling/review time in minutes per task with Nexus. */
   withNexusHandlingMinutes: number
-  /** Employer labor cost configuration (Simple or Detailed mode). */
   laborCost: RoleLaborCostConfig
 }
 
 export interface ImpactTaskCategory {
   id: string
   label: string
-  /** Eligible completed workflows (counted once even if multiple roles participate). */
   eligibleCompletedTasks: number
-  /** Role-level time and fully loaded labor cost contributions. */
   roleContributions: RoleTaskContribution[]
 }
 
 export interface FinancialBenefitCategories {
+  currency: SupportedCurrencyCode
   /** Employer-cost value of staff time potentially freed for other work. */
   estimatedRecoveredLaborCapacityValue: number
   /** Actual documented reduction in payroll expenditure (null when unverified). */
   realizedPayrollSavings: number | null
   /** Incremental revenue supported by verifiable customer records (null when unverified). */
   additionalRevenue: number | null
-  /** Sample or configured Nexus subscription cost (CAD/mo). */
-  nexusSubscriptionCostCad: number
-  /** Other known incremental operating costs (CAD/mo). */
-  otherKnownNexusCostsCad: number
+  /** Published or configured Nexus subscription cost (null if unpublished for market). */
+  nexusSubscriptionCost: number | null
+  /** Other known incremental operating costs. */
+  otherKnownNexusCosts: number
   /**
-   * Illustrative capacity value minus known Nexus costs.
+   * Capacity value minus known Nexus costs (null when market pricing is unpublished).
    * Retains the capacity distinction; NOT realized profit or cash savings.
    */
-  estimatedCapacityValueAfterNexusCosts: number
+  estimatedCapacityValueAfterNexusCosts: number | null
   /**
    * Calculated only from verified, non-overlapping realized financial benefits
-   * (realizedPayrollSavings + additionalRevenue) less Nexus costs.
-   * Null when realized savings/revenue are not yet verified.
+   * less Nexus costs. Null when realized savings/revenue are not yet verified.
    */
   estimatedNetFinancialBenefit: number | null
 }
@@ -203,19 +210,30 @@ export interface BusinessImpactDataset {
   tenantId: string
   industryId?: DemoIndustryId
   industryLabel: string
+  countryCode: MarketCountryCode
+  regionCode: string
+  currency: SupportedCurrencyCode
+  locale: SupportedLocale
   reportingPeriod: string
   source: ImpactMeasurementSource
   confidence: MeasurementConfidence
-  /** Hypothetical employer-cost allowance % used in Simple Mode demos. */
   employerCostAllowancePct: number
-  nexusSubscriptionCostCad: number
-  otherKnownNexusCostsCad: number
+  /** Null when official market pricing is not published (e.g., US USD). */
+  nexusSubscriptionCost: number | null
+  otherKnownNexusCosts: number
   categories: ImpactTaskCategory[]
   staffParticipationSummary: string
   outcomeSummary: string
-  /** Optional verified financial outcomes for future authenticated dashboards. */
-  verifiedRealizedPayrollSavingsCad?: number | null
-  verifiedAdditionalRevenueCad?: number | null
+  verifiedRealizedPayrollSavings?: number | null
+  verifiedAdditionalRevenue?: number | null
+}
+
+export interface ImpactCalculationOverrides {
+  countryCode?: MarketCountryCode
+  regionCode?: string
+  employerCostAllowancePct?: number
+  /** Optional owner-configured base hourly wages keyed by roleId. */
+  roleBaseWages?: Record<string, number>
 }
 
 export interface CalculatedRoleContribution extends RoleTaskContribution {
@@ -224,7 +242,7 @@ export interface CalculatedRoleContribution extends RoleTaskContribution {
   manualHours: number
   withNexusHours: number
   recoveredHours: number
-  financialValueCad: number
+  financialValue: number
 }
 
 export interface CalculatedTaskCategory extends ImpactTaskCategory {
@@ -235,29 +253,34 @@ export interface CalculatedTaskCategory extends ImpactTaskCategory {
   manualHours: number
   withNexusHours: number
   recoveredHours: number
-  financialValueCad: number
+  financialValue: number
 }
 
 export interface CalculatedStaffRoleSummary {
   roleId: string
   roleTitle: string
-  baseHourlyWageCad: number
-  additionalEmployerCostPerHourCad: number
-  fullyLoadedHourlyCostCad: number
+  currency: SupportedCurrencyCode
+  baseHourlyWage: number
+  additionalEmployerCostPerHour: number
+  fullyLoadedHourlyCost: number
   employerCostAllowancePct: number
   taskCategoriesCount: number
   manualHours: number
   withNexusHours: number
   recoveredHours: number
-  financialValueCad: number
+  financialValue: number
 }
 
 export interface CalculatedBusinessImpact {
+  countryCode: MarketCountryCode
+  regionCode: string
+  currency: SupportedCurrencyCode
+  locale: SupportedLocale
   totalCompletedTasks: number
   totalManualHours: number
   totalWithNexusHours: number
   totalRecoveredHours: number
-  totalNexusCostsCad: number
+  totalNexusCosts: number | null
   financials: FinancialBenefitCategories
   categories: CalculatedTaskCategory[]
   staffRoles: CalculatedStaffRoleSummary[]
@@ -270,8 +293,17 @@ export interface CalculatedBusinessImpact {
  * underlying values. Rounds only at display time.
  */
 export function calculateBusinessImpact(
-  dataset: BusinessImpactDataset
+  dataset: BusinessImpactDataset,
+  overrides?: ImpactCalculationOverrides
 ): CalculatedBusinessImpact {
+  const countryCode = overrides?.countryCode ?? dataset.countryCode
+  const market = MARKET_PROFILES[countryCode]
+  const regionCode = overrides?.regionCode ?? market.defaultRegionCode
+  const currency = market.currency
+  const locale = market.defaultLocale
+  const allowancePct =
+    overrides?.employerCostAllowancePct ?? market.illustrativeEmployerCostAllowancePct
+
   const roleMap = new Map<string, CalculatedStaffRoleSummary>()
 
   const categories: CalculatedTaskCategory[] = dataset.categories.map((cat) => {
@@ -284,13 +316,29 @@ export function calculateBusinessImpact(
         const withNexusMin = Math.max(0, role.withNexusHandlingMinutes)
         const netMinutesRecoveredPerTask = Math.max(0, manualMin - withNexusMin)
 
-        const resolvedLaborCost = resolveRoleLaborCost(role.laborCost)
+        const baseWageOverride = overrides?.roleBaseWages?.[role.roleId]
+        const effectiveConfig: RoleLaborCostConfig = {
+          ...role.laborCost,
+          currency,
+          countryCode,
+          regionCode,
+          baseHourlyWage:
+            typeof baseWageOverride === "number"
+              ? Math.max(0, baseWageOverride)
+              : role.laborCost.baseHourlyWage,
+          employerCostAllowancePct:
+            role.laborCost.mode === "simple"
+              ? allowancePct
+              : role.laborCost.employerCostAllowancePct,
+        }
+
+        const resolvedLaborCost = resolveRoleLaborCost(effectiveConfig)
         const manualHours = (eligibleTasks * staffCount * manualMin) / 60
         const withNexusHours = (eligibleTasks * staffCount * withNexusMin) / 60
         const recoveredHours =
           (eligibleTasks * staffCount * netMinutesRecoveredPerTask) / 60
-        const financialValueCad =
-          recoveredHours * resolvedLaborCost.fullyLoadedHourlyCostCad
+        const financialValue =
+          recoveredHours * resolvedLaborCost.fullyLoadedHourlyCost
 
         const existing = roleMap.get(role.roleId)
         if (existing) {
@@ -298,34 +346,36 @@ export function calculateBusinessImpact(
           existing.manualHours += manualHours
           existing.withNexusHours += withNexusHours
           existing.recoveredHours += recoveredHours
-          existing.financialValueCad += financialValueCad
+          existing.financialValue += financialValue
         } else {
           roleMap.set(role.roleId, {
             roleId: role.roleId,
             roleTitle: role.roleTitle,
-            baseHourlyWageCad: resolvedLaborCost.baseHourlyWageCad,
-            additionalEmployerCostPerHourCad:
-              resolvedLaborCost.additionalEmployerCostPerHourCad,
-            fullyLoadedHourlyCostCad:
-              resolvedLaborCost.fullyLoadedHourlyCostCad,
+            currency,
+            baseHourlyWage: resolvedLaborCost.baseHourlyWage,
+            additionalEmployerCostPerHour:
+              resolvedLaborCost.additionalEmployerCostPerHour,
+            fullyLoadedHourlyCost:
+              resolvedLaborCost.fullyLoadedHourlyCost,
             employerCostAllowancePct:
               resolvedLaborCost.employerCostAllowancePct,
             taskCategoriesCount: 1,
             manualHours,
             withNexusHours,
             recoveredHours,
-            financialValueCad,
+            financialValue,
           })
         }
 
         return {
           ...role,
+          laborCost: effectiveConfig,
           resolvedLaborCost,
           netMinutesRecoveredPerTask,
           manualHours,
           withNexusHours,
           recoveredHours,
-          financialValueCad,
+          financialValue,
         }
       })
 
@@ -338,8 +388,8 @@ export function calculateBusinessImpact(
       (s, r) => s + r.recoveredHours,
       0
     )
-    const financialValueCad = calculatedRoles.reduce(
-      (s, r) => s + r.financialValueCad,
+    const financialValue = calculatedRoles.reduce(
+      (s, r) => s + r.financialValue,
       0
     )
     const totalManualMinutesPerTask = calculatedRoles.reduce(
@@ -362,7 +412,7 @@ export function calculateBusinessImpact(
       manualHours,
       withNexusHours,
       recoveredHours,
-      financialValueCad,
+      financialValue,
     }
   })
 
@@ -384,22 +434,30 @@ export function calculateBusinessImpact(
     0
   )
   const estimatedRecoveredLaborCapacityValue = categories.reduce(
-    (sum, c) => sum + c.financialValueCad,
+    (sum, c) => sum + c.financialValue,
     0
   )
 
-  const nexusSub = Math.max(0, dataset.nexusSubscriptionCostCad)
-  const otherCosts = Math.max(0, dataset.otherKnownNexusCostsCad)
-  const totalNexusCostsCad = nexusSub + otherCosts
-  const estimatedCapacityValueAfterNexusCosts =
-    estimatedRecoveredLaborCapacityValue - totalNexusCostsCad
+  // Separate CAD & USD pricing: never auto-convert CAD pricing into USD.
+  const nexusSub =
+    countryCode === dataset.countryCode
+      ? dataset.nexusSubscriptionCost
+      : market.pricing.sampleMonthlySubscriptionAmount
+  const otherCosts = Math.max(0, dataset.otherKnownNexusCosts)
+  const totalNexusCosts = nexusSub !== null ? Math.max(0, nexusSub) + otherCosts : null
 
-  const realizedPayroll = dataset.verifiedRealizedPayrollSavingsCad ?? null
-  const addlRevenue = dataset.verifiedAdditionalRevenueCad ?? null
+  const estimatedCapacityValueAfterNexusCosts =
+    totalNexusCosts !== null
+      ? estimatedRecoveredLaborCapacityValue - totalNexusCosts
+      : null
+
+  const realizedPayroll = dataset.verifiedRealizedPayrollSavings ?? null
+  const addlRevenue = dataset.verifiedAdditionalRevenue ?? null
   const hasVerifiedRealized = realizedPayroll !== null || addlRevenue !== null
-  const estimatedNetFinancialBenefit = hasVerifiedRealized
-    ? (realizedPayroll ?? 0) + (addlRevenue ?? 0) - totalNexusCostsCad
-    : null
+  const estimatedNetFinancialBenefit =
+    hasVerifiedRealized && totalNexusCosts !== null
+      ? (realizedPayroll ?? 0) + (addlRevenue ?? 0) - totalNexusCosts
+      : null
 
   const maxCategoryHours = categories.reduce(
     (max, c) => Math.max(max, c.manualHours, c.recoveredHours),
@@ -411,17 +469,22 @@ export function calculateBusinessImpact(
   )
 
   return {
+    countryCode,
+    regionCode,
+    currency,
+    locale,
     totalCompletedTasks,
     totalManualHours,
     totalWithNexusHours,
     totalRecoveredHours,
-    totalNexusCostsCad,
+    totalNexusCosts,
     financials: {
+      currency,
       estimatedRecoveredLaborCapacityValue,
       realizedPayrollSavings: realizedPayroll,
       additionalRevenue: addlRevenue,
-      nexusSubscriptionCostCad: nexusSub,
-      otherKnownNexusCostsCad: otherCosts,
+      nexusSubscriptionCost: nexusSub,
+      otherKnownNexusCosts: otherCosts,
       estimatedCapacityValueAfterNexusCosts,
       estimatedNetFinancialBenefit,
     },
@@ -432,26 +495,38 @@ export function calculateBusinessImpact(
   }
 }
 
-export function formatCadWhole(amount: number): string {
-  const rounded = Math.round(amount)
-  const abs = Math.abs(rounded).toLocaleString("en-CA")
-  return rounded < 0 ? `-CAD $${abs}` : `CAD $${abs}`
+export function formatCurrencyWhole(
+  amount: number,
+  currency: SupportedCurrencyCode = "CAD",
+  locale: SupportedLocale = "en-CA"
+): string {
+  return formatLocaleCurrency(Math.round(amount), currency, locale, {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  })
 }
 
-export function formatCadExact(amount: number): string {
-  const abs = Math.abs(amount).toFixed(2)
-  return amount < 0 ? `-CAD $${abs}` : `CAD $${abs}`
+export function formatCurrencyExact(
+  amount: number,
+  currency: SupportedCurrencyCode = "CAD",
+  locale: SupportedLocale = "en-CA"
+): string {
+  return formatLocaleCurrency(amount, currency, locale, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })
 }
 
-export function formatHours(hours: number): string {
-  return `${hours.toFixed(1)} hrs`
+export function formatHours(
+  hours: number,
+  locale: SupportedLocale = "en-CA"
+): string {
+  return `${formatLocaleNumber(hours, locale, {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  })} hrs`
 }
 
-/**
- * Hypothetical employer cost allowance (%) for public homepage Simple Mode demos.
- * Represents illustrative CPP, EI, vacation pay, statutory holidays, workers' comp,
- * and benefits—explicitly NOT a universal rate for all Canadian employers.
- */
 const DEMO_EMPLOYER_ALLOWANCE_PCT = 18
 
 export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
@@ -459,12 +534,16 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
     tenantId: "demo-restaurant-hospitality",
     industryId: "restaurant",
     industryLabel: "Restaurant & Hospitality",
+    countryCode: "CA",
+    regionCode: "ON",
+    currency: "CAD",
+    locale: "en-CA",
     reportingPeriod: "Monthly Illustrative Scenario",
     source: "illustrative-demo",
     confidence: "illustrative",
     employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
-    nexusSubscriptionCostCad: 99,
-    otherKnownNexusCostsCad: 0,
+    nexusSubscriptionCost: 99,
+    otherKnownNexusCosts: 0,
     staffParticipationSummary:
       "These workflows typically involve front-desk staff, coordinators, and managers. Nexus could help reduce repetitive administrative work across these roles.",
     outcomeSummary:
@@ -483,7 +562,8 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             withNexusHandlingMinutes: 1.0,
             laborCost: {
               mode: "simple",
-              baseHourlyWageCad: 22,
+              currency: "CAD",
+              baseHourlyWage: 22,
               employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
             },
           },
@@ -502,7 +582,8 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             withNexusHandlingMinutes: 1.0,
             laborCost: {
               mode: "simple",
-              baseHourlyWageCad: 22,
+              currency: "CAD",
+              baseHourlyWage: 22,
               employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
             },
           },
@@ -514,7 +595,8 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             withNexusHandlingMinutes: 0.5,
             laborCost: {
               mode: "simple",
-              baseHourlyWageCad: 32,
+              currency: "CAD",
+              baseHourlyWage: 32,
               employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
             },
           },
@@ -533,7 +615,8 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             withNexusHandlingMinutes: 1.0,
             laborCost: {
               mode: "simple",
-              baseHourlyWageCad: 24,
+              currency: "CAD",
+              baseHourlyWage: 24,
               employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
             },
           },
@@ -552,7 +635,8 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             withNexusHandlingMinutes: 3.0,
             laborCost: {
               mode: "simple",
-              baseHourlyWageCad: 28,
+              currency: "CAD",
+              baseHourlyWage: 28,
               employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
             },
           },
@@ -564,7 +648,8 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             withNexusHandlingMinutes: 1.5,
             laborCost: {
               mode: "simple",
-              baseHourlyWageCad: 45,
+              currency: "CAD",
+              baseHourlyWage: 45,
               employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
             },
           },
@@ -583,7 +668,8 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             withNexusHandlingMinutes: 1.5,
             laborCost: {
               mode: "simple",
-              baseHourlyWageCad: 32,
+              currency: "CAD",
+              baseHourlyWage: 32,
               employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
             },
           },
@@ -595,12 +681,16 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
     tenantId: "demo-retail-repair",
     industryId: "retail",
     industryLabel: "Retail & Repair",
+    countryCode: "CA",
+    regionCode: "ON",
+    currency: "CAD",
+    locale: "en-CA",
     reportingPeriod: "Monthly Illustrative Scenario",
     source: "illustrative-demo",
     confidence: "illustrative",
     employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
-    nexusSubscriptionCostCad: 99,
-    otherKnownNexusCostsCad: 0,
+    nexusSubscriptionCost: 99,
+    otherKnownNexusCosts: 0,
     staffParticipationSummary:
       "These workflows typically involve service counter staff, lead technicians, and store managers. Nexus could help keep repair updates and quotes organized across your team.",
     outcomeSummary:
@@ -619,7 +709,8 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             withNexusHandlingMinutes: 1.0,
             laborCost: {
               mode: "simple",
-              baseHourlyWageCad: 23,
+              currency: "CAD",
+              baseHourlyWage: 23,
               employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
             },
           },
@@ -638,7 +729,8 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             withNexusHandlingMinutes: 1.0,
             laborCost: {
               mode: "simple",
-              baseHourlyWageCad: 23,
+              currency: "CAD",
+              baseHourlyWage: 23,
               employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
             },
           },
@@ -650,7 +742,8 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             withNexusHandlingMinutes: 0.5,
             laborCost: {
               mode: "simple",
-              baseHourlyWageCad: 34,
+              currency: "CAD",
+              baseHourlyWage: 34,
               employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
             },
           },
@@ -669,7 +762,8 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             withNexusHandlingMinutes: 1.0,
             laborCost: {
               mode: "simple",
-              baseHourlyWageCad: 21,
+              currency: "CAD",
+              baseHourlyWage: 21,
               employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
             },
           },
@@ -688,7 +782,8 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             withNexusHandlingMinutes: 1.5,
             laborCost: {
               mode: "simple",
-              baseHourlyWageCad: 26,
+              currency: "CAD",
+              baseHourlyWage: 26,
               employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
             },
           },
@@ -707,7 +802,8 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             withNexusHandlingMinutes: 2.0,
             laborCost: {
               mode: "simple",
-              baseHourlyWageCad: 32,
+              currency: "CAD",
+              baseHourlyWage: 32,
               employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
             },
           },
@@ -719,12 +815,16 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
     tenantId: "demo-professional-services",
     industryId: "professional",
     industryLabel: "Professional Services",
+    countryCode: "CA",
+    regionCode: "ON",
+    currency: "CAD",
+    locale: "en-CA",
     reportingPeriod: "Monthly Illustrative Scenario",
     source: "illustrative-demo",
     confidence: "illustrative",
     employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
-    nexusSubscriptionCostCad: 99,
-    otherKnownNexusCostsCad: 0,
+    nexusSubscriptionCost: 99,
+    otherKnownNexusCosts: 0,
     staffParticipationSummary:
       "These workflows typically involve intake staff, administrative coordinators, and practice leads. Nexus could help keep client communication and scheduling moving smoothly.",
     outcomeSummary:
@@ -743,7 +843,8 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             withNexusHandlingMinutes: 1.5,
             laborCost: {
               mode: "simple",
-              baseHourlyWageCad: 24,
+              currency: "CAD",
+              baseHourlyWage: 24,
               employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
             },
           },
@@ -755,7 +856,8 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             withNexusHandlingMinutes: 0.5,
             laborCost: {
               mode: "simple",
-              baseHourlyWageCad: 48,
+              currency: "CAD",
+              baseHourlyWage: 48,
               employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
             },
           },
@@ -774,7 +876,8 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             withNexusHandlingMinutes: 1.0,
             laborCost: {
               mode: "simple",
-              baseHourlyWageCad: 25,
+              currency: "CAD",
+              baseHourlyWage: 25,
               employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
             },
           },
@@ -793,7 +896,8 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             withNexusHandlingMinutes: 1.0,
             laborCost: {
               mode: "simple",
-              baseHourlyWageCad: 25,
+              currency: "CAD",
+              baseHourlyWage: 25,
               employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
             },
           },
@@ -812,7 +916,8 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             withNexusHandlingMinutes: 2.0,
             laborCost: {
               mode: "simple",
-              baseHourlyWageCad: 34,
+              currency: "CAD",
+              baseHourlyWage: 34,
               employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
             },
           },
@@ -831,7 +936,8 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
             withNexusHandlingMinutes: 1.5,
             laborCost: {
               mode: "simple",
-              baseHourlyWageCad: 52,
+              currency: "CAD",
+              baseHourlyWage: 52,
               employerCostAllowancePct: DEMO_EMPLOYER_ALLOWANCE_PCT,
             },
           },

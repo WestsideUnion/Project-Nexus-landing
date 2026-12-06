@@ -10,16 +10,22 @@ import {
   BarChart3,
   Users,
   ChevronDown,
+  Globe,
 } from "lucide-react"
 import { Tag } from "@/components/shared-ui"
 import { PixelIcon } from "@/components/pixel-icon"
 import { RevealText } from "@/components/reveal-text"
 import {
+  MARKET_PROFILES,
+  MarketCountryCode,
+} from "@/lib/i18n/market-config"
+import { getImpactMessages } from "@/lib/i18n/messages"
+import {
   BusinessImpactDataset,
   DEMO_INDUSTRY_SCENARIOS,
   calculateBusinessImpact,
-  formatCadWhole,
-  formatCadExact,
+  formatCurrencyWhole,
+  formatCurrencyExact,
   formatHours,
 } from "@/lib/business-impact"
 
@@ -61,9 +67,8 @@ function MetricInfoButton({
           id={id}
           role="region"
           aria-label={label}
-          className={`absolute z-40 top-full mt-1.5 w-64 sm:w-72 p-3 rounded-xl bg-nx-ink text-white text-[11px] leading-relaxed shadow-xl border border-white/10 ${
-            align === "left" ? "left-0" : "right-0"
-          }`}
+          className={`absolute z-40 top-full mt-1.5 w-64 sm:w-72 p-3 rounded-xl bg-nx-ink text-white text-[11px] leading-relaxed shadow-xl border border-white/10 ${align === "left" ? "left-0" : "right-0"
+            }`}
         >
           {text}
         </div>
@@ -82,15 +87,22 @@ export interface NexusBusinessImpactPreviewProps {
 
 export function NexusBusinessImpactPreview({
   scenarios = DEMO_INDUSTRY_SCENARIOS,
-  heading = "See What Nexus Could Give Back to Your Business.",
-  subheading = "From customer inquiries to daily operations, discover how Nexus could help your team recover time and focus on the work that matters.",
+  heading,
+  subheading,
   isLoading = false,
   emptyMessage = "No business impact data is available for this reporting period yet.",
 }: NexusBusinessImpactPreviewProps) {
   const [selectedIndex, setSelectedIndex] = useState(0)
+  const [countryCode, setCountryCode] = useState<MarketCountryCode>("CA")
+  const [regionCode, setRegionCode] = useState<string>(MARKET_PROFILES.CA.defaultRegionCode)
   const [comparisonMode, setComparisonMode] = useState<"category" | "role">("category")
   const [openInfoId, setOpenInfoId] = useState<"labor" | "net" | null>(null)
   const [showMethodology, setShowMethodology] = useState(false)
+
+  const market = MARKET_PROFILES[countryCode]
+  const messages = getImpactMessages(market.defaultLocale)
+  const resolvedHeading = heading ?? messages.heading
+  const resolvedSubheading = subheading ?? messages.subheading
 
   if (isLoading) {
     return (
@@ -122,7 +134,7 @@ export function NexusBusinessImpactPreview({
       >
         <div className="max-w-3xl mx-auto rounded-2xl bg-white border border-black/8 p-8 text-center space-y-3">
           <BarChart3 className="w-7 h-7 text-black/35 mx-auto" aria-hidden="true" />
-          <h2 className="text-xl font-light text-nx-ink">{heading}</h2>
+          <h2 className="text-xl font-light text-nx-ink">{resolvedHeading}</h2>
           <p className="text-xs sm:text-sm text-black/60">{emptyMessage}</p>
         </div>
       </section>
@@ -130,27 +142,36 @@ export function NexusBusinessImpactPreview({
   }
 
   const activeScenario = scenarios[selectedIndex] ?? scenarios[0]
-  const calculated = calculateBusinessImpact(activeScenario)
+  const calculated = calculateBusinessImpact(activeScenario, {
+    countryCode,
+    regionCode,
+  })
   const isIllustrative = activeScenario.source === "illustrative-demo"
+
+  const handleCountryChange = (nextCountry: MarketCountryCode) => {
+    setCountryCode(nextCountry)
+    setRegionCode(MARKET_PROFILES[nextCountry].defaultRegionCode)
+    setOpenInfoId(null)
+  }
 
   const comparisonItems =
     comparisonMode === "category"
       ? calculated.categories.map((c) => ({
-          id: c.id,
-          label: c.label,
-          sublabel: `${c.eligibleCompletedTasks} tasks`,
-          beforeHours: c.manualHours,
-          withNexusHours: c.withNexusHours,
-          recoveredHours: c.recoveredHours,
-        }))
+        id: c.id,
+        label: c.label,
+        sublabel: `${c.eligibleCompletedTasks} tasks`,
+        beforeHours: c.manualHours,
+        withNexusHours: c.withNexusHours,
+        recoveredHours: c.recoveredHours,
+      }))
       : calculated.staffRoles.map((r) => ({
-          id: r.roleId,
-          label: r.roleTitle,
-          sublabel: `${formatCadExact(r.fullyLoadedHourlyCostCad)}/hr loaded`,
-          beforeHours: r.manualHours,
-          withNexusHours: r.withNexusHours,
-          recoveredHours: r.recoveredHours,
-        }))
+        id: r.roleId,
+        label: r.roleTitle,
+        sublabel: `${formatCurrencyExact(r.fullyLoadedHourlyCost, calculated.currency, calculated.locale)}/hr loaded`,
+        beforeHours: r.manualHours,
+        withNexusHours: r.withNexusHours,
+        recoveredHours: r.recoveredHours,
+      }))
 
   const maxComparisonHours =
     comparisonMode === "category"
@@ -171,53 +192,92 @@ export function NexusBusinessImpactPreview({
           <div className="max-w-3xl space-y-4">
             <div className="flex flex-wrap items-center gap-3">
               <PixelIcon type="platform" size={34} />
-              <Tag>BUSINESS IMPACT</Tag>
+              <Tag>{messages.sectionTag}</Tag>
               {isIllustrative && (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200/80 text-[10px] font-mono uppercase tracking-wider text-amber-900">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500" aria-hidden="true" />
-                  Illustrative Demo Data — Not Actual Customer Results
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-black/8 text-[10px] font-mono uppercase tracking-wider text-black/65">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+                  {messages.dataBadge}
                 </span>
               )}
             </div>
             <RevealText className="text-3xl sm:text-4xl md:text-5xl font-light tracking-tight leading-[1.08] text-nx-ink">
-              {heading}
+              {resolvedHeading}
             </RevealText>
             <p className="text-sm sm:text-base text-black/68 leading-relaxed max-w-2xl">
-              {subheading}
+              {resolvedSubheading}
             </p>
           </div>
 
-          {/* Industry Selector */}
-          {scenarios.length > 1 && (
-            <div
-              role="tablist"
-              aria-label="Select business industry scenario"
-              className="flex flex-wrap sm:flex-nowrap items-center gap-1.5 p-1.5 rounded-2xl bg-white border border-black/8 shadow-2xs self-start lg:self-auto"
-            >
-              {scenarios.map((scenario, idx) => {
-                const isSelected = idx === selectedIndex
+          {/* Market & Industry Controls */}
+          <div className="flex flex-col items-start lg:items-end gap-2.5 self-start lg:self-auto">
+            {/* Country / Region / Currency Selector */}
+            <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-white border border-black/8 shadow-2xs">
+              <span className="inline-flex items-center gap-1.5 px-2 text-[10px] font-mono uppercase tracking-wider text-black/50">
+                <Globe className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Market</span>
+              </span>
+              {(["CA", "US"] as MarketCountryCode[]).map((code) => {
+                const profile = MARKET_PROFILES[code]
+                const isSelected = countryCode === code
                 return (
                   <button
-                    key={scenario.tenantId}
+                    key={code}
                     type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    onClick={() => {
-                      setSelectedIndex(idx)
-                      setOpenInfoId(null)
-                    }}
-                    className={`min-h-[38px] px-3.5 py-2 rounded-xl text-xs font-medium transition-all motion-reduce:transition-none cursor-pointer whitespace-nowrap ${
-                      isSelected
-                        ? "bg-nx-ink text-white shadow-xs"
+                    onClick={() => handleCountryChange(code)}
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${isSelected
+                        ? "bg-nx-ink text-white"
                         : "text-black/60 hover:text-nx-ink hover:bg-nx-alt"
-                    }`}
+                      }`}
                   >
-                    {scenario.industryLabel}
+                    {profile.countryName} ({profile.currency})
                   </button>
                 )
               })}
+              <select
+                aria-label="Select province or state"
+                value={regionCode}
+                onChange={(e) => setRegionCode(e.target.value)}
+                className="px-2 py-1 rounded-lg bg-nx-alt border border-black/8 text-[11px] text-nx-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-nx-accent cursor-pointer"
+              >
+                {market.regions.map((r) => (
+                  <option key={r.code} value={r.code}>
+                    {r.name}
+                  </option>
+                ))}
+              </select>
             </div>
-          )}
+
+            {/* Industry Selector */}
+            {scenarios.length > 1 && (
+              <div
+                role="tablist"
+                aria-label="Select business industry scenario"
+                className="flex flex-wrap sm:flex-nowrap items-center gap-1.5 p-1.5 rounded-2xl bg-white border border-black/8 shadow-2xs"
+              >
+                {scenarios.map((scenario, idx) => {
+                  const isSelected = idx === selectedIndex
+                  return (
+                    <button
+                      key={scenario.tenantId}
+                      type="button"
+                      role="tab"
+                      aria-selected={isSelected}
+                      onClick={() => {
+                        setSelectedIndex(idx)
+                        setOpenInfoId(null)
+                      }}
+                      className={`min-h-[38px] px-3.5 py-2 rounded-xl text-xs font-medium transition-all motion-reduce:transition-none cursor-pointer whitespace-nowrap ${isSelected
+                          ? "bg-nx-ink text-white shadow-xs"
+                          : "text-black/60 hover:text-nx-ink hover:bg-nx-alt"
+                        }`}
+                    >
+                      {scenario.industryLabel}
+                    </button>
+                  )
+                })}
+              </div>
+            )}
+          </div>
         </div>
 
         {/* 1. Primary KPI Cards */}
@@ -286,10 +346,14 @@ export function NexusBusinessImpactPreview({
             </div>
             <div>
               <div className="text-3xl font-light text-nx-ink tracking-tight tabular-nums">
-                {formatCadWhole(calculated.financials.estimatedRecoveredLaborCapacityValue)}
+                {formatCurrencyWhole(
+                  calculated.financials.estimatedRecoveredLaborCapacityValue,
+                  calculated.currency,
+                  calculated.locale
+                )}
               </div>
               <p className="text-xs text-black/60 mt-1">
-                Fully loaded employer-cost value
+                {messages.capacityValueSub}
               </p>
             </div>
           </div>
@@ -299,12 +363,16 @@ export function NexusBusinessImpactPreview({
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1 min-w-0">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-900/80 font-medium truncate">
-                  Capacity Value After Nexus Costs
+                  {messages.afterCostsTitle}
                 </span>
                 <MetricInfoButton
                   id="section-impact-info-net"
                   label="Explain Capacity Value After Known Nexus Costs"
-                  text="Subtracts the illustrative CAD $99/month Nexus subscription from estimated recovered labor capacity value. Does not represent verified profit, realized payroll savings, or guaranteed cash savings."
+                  text={
+                    calculated.totalNexusCosts !== null
+                      ? `Subtracts the illustrative ${formatCurrencyWhole(calculated.totalNexusCosts, calculated.currency, calculated.locale)}/month Nexus subscription from estimated recovered labor capacity value. Does not represent verified profit, realized payroll savings, or guaranteed cash savings.`
+                      : "Official US USD pricing is configured separately and not auto-converted from CAD. Contact Westside Union for USD commercial quotes."
+                  }
                   isOpen={openInfoId === "net"}
                   onToggle={() =>
                     setOpenInfoId((prev) => (prev === "net" ? null : "net"))
@@ -318,10 +386,18 @@ export function NexusBusinessImpactPreview({
             </div>
             <div>
               <div className="text-3xl font-medium text-emerald-950 tracking-tight tabular-nums">
-                {formatCadWhole(calculated.financials.estimatedCapacityValueAfterNexusCosts)}
+                {calculated.financials.estimatedCapacityValueAfterNexusCosts !== null
+                  ? formatCurrencyWhole(
+                    calculated.financials.estimatedCapacityValueAfterNexusCosts,
+                    calculated.currency,
+                    calculated.locale
+                  )
+                  : "Custom USD"}
               </div>
               <p className="text-xs text-emerald-900/75 mt-1">
-                Less CAD ${calculated.totalNexusCostsCad}/mo sample subscription
+                {calculated.totalNexusCosts !== null
+                  ? `Less ${formatCurrencyWhole(calculated.totalNexusCosts, calculated.currency, calculated.locale)}/mo sample subscription`
+                  : messages.afterCostsUnpublishedSub}
               </p>
             </div>
           </div>
@@ -375,7 +451,7 @@ export function NexusBusinessImpactPreview({
                           >
                             {rc.roleTitle}
                             <span className="text-black/40 font-mono text-[10px]">
-                              (${rc.resolvedLaborCost.fullyLoadedHourlyCostCad.toFixed(2)}/h loaded)
+                              ({formatCurrencyExact(rc.resolvedLaborCost.fullyLoadedHourlyCost, calculated.currency, calculated.locale)}/h loaded)
                             </span>
                           </span>
                         ))}
@@ -388,10 +464,10 @@ export function NexusBusinessImpactPreview({
                       {cat.totalWithNexusMinutesPerTask.toFixed(1)} min
                     </td>
                     <td className="py-3.5 px-4 text-right font-mono font-medium text-emerald-800 tabular-nums">
-                      {formatHours(cat.recoveredHours)}
+                      {formatHours(cat.recoveredHours, calculated.locale)}
                     </td>
                     <td className="py-3.5 px-6 text-right font-mono font-medium text-nx-ink tabular-nums">
-                      {formatCadWhole(cat.financialValueCad)}
+                      {formatCurrencyWhole(cat.financialValue, calculated.currency, calculated.locale)}
                     </td>
                   </tr>
                 ))}
@@ -412,10 +488,10 @@ export function NexusBusinessImpactPreview({
                   </div>
                   <div className="text-right shrink-0">
                     <div className="text-sm font-mono font-medium text-nx-ink tabular-nums">
-                      {formatCadWhole(cat.financialValueCad)}
+                      {formatCurrencyWhole(cat.financialValue, calculated.currency, calculated.locale)}
                     </div>
                     <div className="text-[11px] font-mono text-emerald-700 tabular-nums">
-                      {formatHours(cat.recoveredHours)}
+                      {formatHours(cat.recoveredHours, calculated.locale)}
                     </div>
                   </div>
                 </div>
@@ -450,22 +526,20 @@ export function NexusBusinessImpactPreview({
                 <button
                   type="button"
                   onClick={() => setComparisonMode("category")}
-                  className={`px-3 py-1.5 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
-                    comparisonMode === "category"
+                  className={`px-3 py-1.5 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${comparisonMode === "category"
                       ? "bg-white text-nx-ink shadow-2xs border border-black/8"
                       : "text-black/55 hover:text-nx-ink"
-                  }`}
+                    }`}
                 >
                   By task category
                 </button>
                 <button
                   type="button"
                   onClick={() => setComparisonMode("role")}
-                  className={`px-3 py-1.5 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
-                    comparisonMode === "role"
+                  className={`px-3 py-1.5 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${comparisonMode === "role"
                       ? "bg-white text-nx-ink shadow-2xs border border-black/8"
                       : "text-black/55 hover:text-nx-ink"
-                  }`}
+                    }`}
                 >
                   By staff position
                 </button>
@@ -567,15 +641,15 @@ export function NexusBusinessImpactPreview({
                         {role.roleTitle}
                       </div>
                       <div className="text-[10px] font-mono text-black/45">
-                        Base ${role.baseHourlyWageCad.toFixed(2)} + ${role.additionalEmployerCostPerHourCad.toFixed(2)} load = ${role.fullyLoadedHourlyCostCad.toFixed(2)}/hr
+                        Base {formatCurrencyExact(role.baseHourlyWage, calculated.currency, calculated.locale)} + {formatCurrencyExact(role.additionalEmployerCostPerHour, calculated.currency, calculated.locale)} load = {formatCurrencyExact(role.fullyLoadedHourlyCost, calculated.currency, calculated.locale)}/hr
                       </div>
                     </div>
                     <div className="text-right shrink-0">
                       <div className="text-xs font-mono font-semibold text-emerald-800 tabular-nums">
-                        {formatHours(role.recoveredHours)} / mo
+                        {formatHours(role.recoveredHours, calculated.locale)} / mo
                       </div>
                       <div className="text-[10px] font-mono text-black/55 tabular-nums">
-                        {formatCadWhole(role.financialValueCad)}
+                        {formatCurrencyWhole(role.financialValue, calculated.currency, calculated.locale)}
                       </div>
                     </div>
                   </div>
@@ -597,9 +671,8 @@ export function NexusBusinessImpactPreview({
                 >
                   <span>How these estimates were calculated</span>
                   <ChevronDown
-                    className={`w-3.5 h-3.5 transition-transform ${
-                      showMethodology ? "rotate-180" : ""
-                    }`}
+                    className={`w-3.5 h-3.5 transition-transform ${showMethodology ? "rotate-180" : ""
+                      }`}
                     aria-hidden="true"
                   />
                 </button>
@@ -607,8 +680,8 @@ export function NexusBusinessImpactPreview({
                 {showMethodology && (
                   <div className="mt-2.5 p-3.5 rounded-xl bg-nx-alt border border-black/6 text-[11px] text-black/65 leading-relaxed space-y-1.5">
                     <p>
-                      <strong className="text-nx-ink font-medium">Fully loaded employer cost (Simple Mode):</strong>{" "}
-                      Each role&apos;s hourly rate equals Base Hourly Wage + a hypothetical {activeScenario.employerCostAllowancePct}% employer cost allowance (illustrating CPP/CPP2, EI, vacation pay, statutory holidays, workers&apos; comp, and benefits—not a universal Canadian rate).
+                      <strong className="text-nx-ink font-medium">Fully loaded employer cost ({market.countryName} · {calculated.currency}):</strong>{" "}
+                      {market.employerCostNote}
                     </p>
                     <p>
                       <strong className="text-nx-ink font-medium">Role-level task formula:</strong>{" "}
@@ -616,7 +689,14 @@ export function NexusBusinessImpactPreview({
                     </p>
                     <p>
                       <strong className="text-nx-ink font-medium">Separate financial categories:</strong>{" "}
-                      Estimated Recovered Labor Capacity Value ({formatCadWhole(calculated.financials.estimatedRecoveredLaborCapacityValue)}) is tracked separately from Realized Payroll Savings and Additional Revenue. Subtracting the sample CAD ${calculated.totalNexusCostsCad}/mo subscription yields {formatCadWhole(calculated.financials.estimatedCapacityValueAfterNexusCosts)} in illustrative capacity value after Nexus costs—not verified profit or realized cash savings.
+                      Estimated Recovered Labor Capacity Value ({formatCurrencyWhole(calculated.financials.estimatedRecoveredLaborCapacityValue, calculated.currency, calculated.locale)}) is tracked separately from Realized Payroll Savings and Additional Revenue.{" "}
+                      {calculated.financials.estimatedCapacityValueAfterNexusCosts !== null && calculated.totalNexusCosts !== null
+                        ? `Subtracting the sample ${formatCurrencyWhole(calculated.totalNexusCosts, calculated.currency, calculated.locale)}/mo subscription yields ${formatCurrencyWhole(calculated.financials.estimatedCapacityValueAfterNexusCosts, calculated.currency, calculated.locale)} in illustrative capacity value after Nexus costs—not verified profit or realized cash savings.`
+                        : market.pricing.pricingNote}
+                    </p>
+                    <p className="text-black/50">
+                      <strong className="text-nx-ink font-medium">Regional profile ({regionCode}):</strong>{" "}
+                      {market.compliance.taxRegimeLabel} · {market.compliance.privacyFrameworkLabel} · Data residency: {market.compliance.dataResidencyRegion}.
                     </p>
                   </div>
                 )}
