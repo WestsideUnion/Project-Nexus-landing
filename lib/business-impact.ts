@@ -1,19 +1,15 @@
 /**
  * ============================================================================
- * NEXUS BUSINESS IMPACT DATA MODEL & FULLY LOADED LABOR COST ENGINE (V2.4)
+ * NEXUS BUSINESS IMPACT DATA MODEL & ROLE-BASED CALCULATION ENGINE (V2.3)
  *
- * Supports two calculation modes:
- * 1. Simple Mode (Public Homepage):
- *    Base Hourly Wage + Configurable Hypothetical Employer Cost Allowance (%)
- * 2. Detailed Mode (Future Authenticated Customer Dashboard):
- *    Position-specific employer cost components (CPP/CPP2, EI, vacation pay,
- *    statutory holidays, WSIB/workers' comp, EHT, benefits, overhead) with
- *    double-count prevention and province/effective-date metadata.
+ * Designed for dual use:
+ * 1. Public Homepage Section ("Illustrative Demo Data — Not Actual Customer Results")
+ * 2. Future Authenticated Customer Dashboard ("Your Business Impact This Month")
+ *    — swap `DEMO_INDUSTRY_SCENARIOS` with server-authenticated tenant records.
  *
  * CRITICAL NOTICE:
  * Public scenarios below contain purely hypothetical demonstration figures,
  * not verified Nexus customer results, guaranteed savings, or realized ROI.
- * Recovered labor capacity is NOT automatically payroll savings or profit.
  * ============================================================================
  */
 
@@ -30,97 +26,44 @@ export type MeasurementConfidence =
 
 export type DemoIndustryId = "restaurant" | "retail" | "professional"
 
-export interface SimpleLaborCostConfig {
-  mode: "simple"
-  /** Base hourly wage or salary-equivalent hourly rate in CAD. */
-  baseHourlyWageCad: number
-  /** Explicitly hypothetical employer cost allowance percentage (e.g. 20 = 20%). */
-  employerCostAllowancePct: number
-}
-
-export interface DetailedEmployerCostComponents {
-  /** Employer CPP and CPP2 contributions per hour, where applicable. */
-  employerCppHourly?: number
-  /** Employer Employment Insurance premiums per hour. */
-  employerEiHourly?: number
-  /** Vacation pay & paid leave cost per hour, if not already in base rate. */
-  vacationPayHourly?: number
-  /** Statutory holiday cost per hour, if applicable & not already counted. */
-  statutoryHolidayHourly?: number
-  /** WSIB or provincial workers' compensation premiums per hour. */
-  workersCompHourly?: number
-  /** Employer Health Tax per hour, where applicable. */
-  employerHealthTaxHourly?: number
-  /** Employer-funded health, dental, retirement, and other benefits per hour. */
-  benefitsHourly?: number
-  /** Optional separately identified employment overhead per hour. */
-  overheadHourly?: number
-}
-
-export interface DetailedLaborIncludedFlags {
-  vacationIncludedInBase?: boolean
-  statutoryHolidayIncludedInBase?: boolean
-  benefitsIncludedInBase?: boolean
-  payrollContribIncludedInBase?: boolean
-}
-
-export interface DetailedLaborCostConfig {
-  mode: "detailed"
-  provinceCode?: string
-  effectiveDate?: string
-  baseHourlyWageCad: number
-  /**
-   * Optional explicitly configured fully loaded hourly cost from an authorized
-   * owner/admin. Used directly when statutory auto-calculation is not active.
-   */
-  explicitFullyLoadedHourlyCostCad?: number
-  components?: DetailedEmployerCostComponents
-  includedFlags?: DetailedLaborIncludedFlags
-}
-
-export type StaffLaborCostConfig =
-  | SimpleLaborCostConfig
-  | DetailedLaborCostConfig
-
-export interface StaffPosition {
-  id: string
+export interface RoleTaskContribution {
+  roleId: string
   roleTitle: string
-  laborCost: StaffLaborCostConfig
+  /**
+   * Number of staff in this role genuinely participating in a single task.
+   * Defaults to 1; never multiplied arbitrarily by total headcount.
+   */
+  participatingStaffCount: number
+  /** Historical manual handling time in minutes per task for this role. */
+  manualHandlingMinutes: number
+  /** Remaining human handling/review time in minutes per task with Nexus. */
+  withNexusHandlingMinutes: number
+  /** Configured hourly labor cost (CAD) associated with this staff position. */
+  hourlyLaborCostCad: number
 }
 
-export interface RoleTaskAllocation {
-  positionId: string
-  /** Manual baseline handling time in minutes per task for this role. */
-  manualBaselineMinutesPerTask: number
-  /** Actual human handling and review time with Nexus in minutes per task. */
-  actualHumanHandlingMinutesPerTask: number
-}
-
-export interface ImpactWorkflowCategory {
+export interface ImpactTaskCategory {
   id: string
   label: string
-  /** Eligible completed business tasks (counted once; never double-counted across roles). */
+  /** Eligible completed workflows (counted once even if multiple roles participate). */
   eligibleCompletedTasks: number
-  roleAllocations: RoleTaskAllocation[]
-}
-
-export interface HistoricalComparisonData {
-  beforeNexusHours: number
-  withNexusHours: number
-  periodLabel: string
+  /** Role-level time and labor cost contributions for this workflow category. */
+  roleContributions: RoleTaskContribution[]
 }
 
 export interface FinancialBenefitCategories {
-  /** Employer-cost value of staff time potentially freed for other work. */
-  estimatedRecoveredLaborCapacityValue: number
-  /** Actual documented reduction in payroll expenditure (null when unverified). */
-  realizedPayrollSavings: number | null
-  /** Incremental revenue supported by verifiable customer records (null when unverified). */
-  additionalRevenue: number | null
-  /** Estimated recovered labor capacity value minus known Nexus costs (not realized profit). */
-  estimatedValueAfterNexusCosts: number
-  /** Calculated only from verified non-overlapping financial benefits less Nexus/implementation costs. */
-  estimatedNetFinancialBenefit: number | null
+  /** Sum of eligible role-level recovered capacity value across completed tasks. */
+  estimatedLaborCapacityValue: number
+  /** Revenue linked to qualifying business outcomes with sufficient evidence (null when unverified). */
+  verifiedAdditionalRevenue: number | null
+  /** Documented reductions in actual expenditure (null when not tracked/verified). */
+  realizedCashSavings: number | null
+  /** Sample or configured Nexus subscription cost (CAD/mo). */
+  nexusSubscriptionCostCad: number
+  /** Other known incremental operating costs (CAD/mo). */
+  otherKnownNexusCostsCad: number
+  /** Estimated labor capacity value minus known Nexus subscription and operating costs. */
+  estimatedNetFinancialBenefit: number
 }
 
 export interface BusinessImpactDataset {
@@ -130,240 +73,206 @@ export interface BusinessImpactDataset {
   reportingPeriod: string
   source: ImpactMeasurementSource
   confidence: MeasurementConfidence
-  staffPositions: StaffPosition[]
   nexusSubscriptionCostCad: number
   otherKnownNexusCostsCad: number
-  implementationCostCad?: number
-  categories: ImpactWorkflowCategory[]
+  categories: ImpactTaskCategory[]
+  staffParticipationSummary: string
   outcomeSummary: string
-  historicalComparison?: HistoricalComparisonData
-  realizedPayrollSavingsCad?: number | null
-  verifiedAdditionalRevenueCad?: number | null
 }
 
-export interface CalculatedPositionRate {
-  positionId: string
+export interface CalculatedRoleContribution extends RoleTaskContribution {
+  netMinutesRecoveredPerTask: number
+  manualHours: number
+  withNexusHours: number
+  recoveredHours: number
+  financialValueCad: number
+}
+
+export interface CalculatedTaskCategory extends ImpactTaskCategory {
+  roleContributions: CalculatedRoleContribution[]
+  primaryRolesLabel: string
+  totalManualMinutesPerTask: number
+  totalWithNexusMinutesPerTask: number
+  manualHours: number
+  withNexusHours: number
+  recoveredHours: number
+  financialValueCad: number
+}
+
+export interface CalculatedStaffRoleSummary {
+  roleId: string
   roleTitle: string
-  mode: "simple" | "detailed"
-  baseHourlyWageCad: number
-  additionalEmployerCostPerHourCad: number
-  fullyLoadedHourlyCostCad: number
-  employerAllowancePct?: number
-}
-
-export interface CalculatedPositionImpact extends CalculatedPositionRate {
+  hourlyLaborCostCad: number
+  taskCategoriesCount: number
+  manualHours: number
+  withNexusHours: number
   recoveredHours: number
-  recoveredLaborCapacityValueCad: number
-}
-
-export interface CalculatedCategoryImpact {
-  id: string
-  label: string
-  eligibleCompletedTasks: number
-  recoveredHours: number
-  recoveredLaborCapacityValueCad: number
+  financialValueCad: number
 }
 
 export interface CalculatedBusinessImpact {
   totalCompletedTasks: number
+  totalManualHours: number
+  totalWithNexusHours: number
   totalRecoveredHours: number
-  weightedBaseHourlyWageCad: number
-  weightedAdditionalEmployerCostCad: number
-  weightedFullyLoadedHourlyCostCad: number
-  nexusSubscriptionCostCad: number
-  otherKnownNexusCostsCad: number
   totalNexusCostsCad: number
-  positions: CalculatedPositionImpact[]
-  categories: CalculatedCategoryImpact[]
-  maxCategoryHours: number
   financials: FinancialBenefitCategories
+  categories: CalculatedTaskCategory[]
+  staffRoles: CalculatedStaffRoleSummary[]
+  maxCategoryHours: number
+  maxRoleHours: number
 }
 
 /**
- * Computes fully loaded hourly employer labor cost for a staff position.
- * Prevents double-counting components already included in the base rate,
- * and never treats employee income tax withholding as an employer cost.
- */
-export function resolveFullyLoadedHourlyCost(
-  position: StaffPosition
-): CalculatedPositionRate {
-  const { laborCost } = position
-  const base = Math.max(0, laborCost.baseHourlyWageCad)
-
-  if (laborCost.mode === "simple") {
-    const pct = Math.max(0, laborCost.employerCostAllowancePct)
-    const additional = base * (pct / 100)
-    return {
-      positionId: position.id,
-      roleTitle: position.roleTitle,
-      mode: "simple",
-      baseHourlyWageCad: base,
-      additionalEmployerCostPerHourCad: additional,
-      fullyLoadedHourlyCostCad: base + additional,
-      employerAllowancePct: pct,
-    }
-  }
-
-  // Detailed mode: honor explicit authorized fully loaded cost if supplied
-  if (
-    typeof laborCost.explicitFullyLoadedHourlyCostCad === "number" &&
-    laborCost.explicitFullyLoadedHourlyCostCad >= base
-  ) {
-    const fullyLoaded = laborCost.explicitFullyLoadedHourlyCostCad
-    return {
-      positionId: position.id,
-      roleTitle: position.roleTitle,
-      mode: "detailed",
-      baseHourlyWageCad: base,
-      additionalEmployerCostPerHourCad: fullyLoaded - base,
-      fullyLoadedHourlyCostCad: fullyLoaded,
-    }
-  }
-
-  const c = laborCost.components ?? {}
-  const flags = laborCost.includedFlags ?? {}
-
-  const cpp = flags.payrollContribIncludedInBase ? 0 : Math.max(0, c.employerCppHourly ?? 0)
-  const ei = flags.payrollContribIncludedInBase ? 0 : Math.max(0, c.employerEiHourly ?? 0)
-  const vac = flags.vacationIncludedInBase ? 0 : Math.max(0, c.vacationPayHourly ?? 0)
-  const stat = flags.statutoryHolidayIncludedInBase ? 0 : Math.max(0, c.statutoryHolidayHourly ?? 0)
-  const wsib = Math.max(0, c.workersCompHourly ?? 0)
-  const eht = Math.max(0, c.employerHealthTaxHourly ?? 0)
-  const benefits = flags.benefitsIncludedInBase ? 0 : Math.max(0, c.benefitsHourly ?? 0)
-  const overhead = Math.max(0, c.overheadHourly ?? 0)
-
-  const additional = cpp + ei + vac + stat + wsib + eht + benefits + overhead
-
-  return {
-    positionId: position.id,
-    roleTitle: position.roleTitle,
-    mode: "detailed",
-    baseHourlyWageCad: base,
-    additionalEmployerCostPerHourCad: additional,
-    fullyLoadedHourlyCostCad: base + additional,
-  }
-}
-
-/**
- * Computes reconciled task-level, role-level, and summary business impact
- * from unrounded underlying values.
+ * Computes role-based business impact metrics from unrounded underlying values.
+ * - Counts each workflow once as a completed task while calculating each role's
+ *   time and financial contribution separately.
+ * - Clamps negative per-role time deltas to 0 so unsupported negative savings
+ *   are never silently counted as positive value.
  */
 export function calculateBusinessImpact(
   dataset: BusinessImpactDataset
 ): CalculatedBusinessImpact {
-  const positionMap = new Map<string, CalculatedPositionImpact>()
-  for (const pos of dataset.staffPositions) {
-    const rate = resolveFullyLoadedHourlyCost(pos)
-    positionMap.set(pos.id, {
-      ...rate,
-      recoveredHours: 0,
-      recoveredLaborCapacityValueCad: 0,
-    })
-  }
+  const roleMap = new Map<string, CalculatedStaffRoleSummary>()
 
-  const categories: CalculatedCategoryImpact[] = dataset.categories.map((cat) => {
+  const categories: CalculatedTaskCategory[] = dataset.categories.map((cat) => {
     const eligibleTasks = Math.max(0, cat.eligibleCompletedTasks)
-    let categoryHours = 0
-    let categoryValue = 0
 
-    for (const alloc of cat.roleAllocations) {
-      const posImpact = positionMap.get(alloc.positionId)
-      if (!posImpact) continue
+    const calculatedRoles: CalculatedRoleContribution[] =
+      cat.roleContributions.map((role) => {
+        const staffCount = Math.max(1, role.participatingStaffCount)
+        const manualMin = Math.max(0, role.manualHandlingMinutes)
+        const withNexusMin = Math.max(0, role.withNexusHandlingMinutes)
+        const netMinutesRecoveredPerTask = Math.max(0, manualMin - withNexusMin)
 
-      const netMinutes = Math.max(
-        0,
-        alloc.manualBaselineMinutesPerTask - alloc.actualHumanHandlingMinutesPerTask
-      )
-      const roleHours = (eligibleTasks * netMinutes) / 60
-      const roleValue = roleHours * posImpact.fullyLoadedHourlyCostCad
+        const manualHours = (eligibleTasks * staffCount * manualMin) / 60
+        const withNexusHours = (eligibleTasks * staffCount * withNexusMin) / 60
+        const recoveredHours =
+          (eligibleTasks * staffCount * netMinutesRecoveredPerTask) / 60
+        const financialValueCad =
+          recoveredHours * Math.max(0, role.hourlyLaborCostCad)
 
-      posImpact.recoveredHours += roleHours
-      posImpact.recoveredLaborCapacityValueCad += roleValue
+        const existing = roleMap.get(role.roleId)
+        if (existing) {
+          existing.taskCategoriesCount += 1
+          existing.manualHours += manualHours
+          existing.withNexusHours += withNexusHours
+          existing.recoveredHours += recoveredHours
+          existing.financialValueCad += financialValueCad
+        } else {
+          roleMap.set(role.roleId, {
+            roleId: role.roleId,
+            roleTitle: role.roleTitle,
+            hourlyLaborCostCad: role.hourlyLaborCostCad,
+            taskCategoriesCount: 1,
+            manualHours,
+            withNexusHours,
+            recoveredHours,
+            financialValueCad,
+          })
+        }
 
-      categoryHours += roleHours
-      categoryValue += roleValue
-    }
+        return {
+          ...role,
+          netMinutesRecoveredPerTask,
+          manualHours,
+          withNexusHours,
+          recoveredHours,
+          financialValueCad,
+        }
+      })
+
+    const manualHours = calculatedRoles.reduce((s, r) => s + r.manualHours, 0)
+    const withNexusHours = calculatedRoles.reduce(
+      (s, r) => s + r.withNexusHours,
+      0
+    )
+    const recoveredHours = calculatedRoles.reduce(
+      (s, r) => s + r.recoveredHours,
+      0
+    )
+    const financialValueCad = calculatedRoles.reduce(
+      (s, r) => s + r.financialValueCad,
+      0
+    )
+    const totalManualMinutesPerTask = calculatedRoles.reduce(
+      (s, r) => s + r.manualHandlingMinutes * Math.max(1, r.participatingStaffCount),
+      0
+    )
+    const totalWithNexusMinutesPerTask = calculatedRoles.reduce(
+      (s, r) => s + r.withNexusHandlingMinutes * Math.max(1, r.participatingStaffCount),
+      0
+    )
 
     return {
-      id: cat.id,
-      label: cat.label,
+      ...cat,
       eligibleCompletedTasks: eligibleTasks,
-      recoveredHours: categoryHours,
-      recoveredLaborCapacityValueCad: categoryValue,
+      roleContributions: calculatedRoles,
+      primaryRolesLabel: calculatedRoles.map((r) => r.roleTitle).join(" / "),
+      totalManualMinutesPerTask,
+      totalWithNexusMinutesPerTask,
+      manualHours,
+      withNexusHours,
+      recoveredHours,
+      financialValueCad,
     }
   })
 
-  const positions = Array.from(positionMap.values())
+  const staffRoles = Array.from(roleMap.values()).sort(
+    (a, b) => b.recoveredHours - a.recoveredHours
+  )
 
-  // Count each completed business task only once across categories
   const totalCompletedTasks = categories.reduce(
     (sum, c) => sum + c.eligibleCompletedTasks,
     0
   )
-  const totalRecoveredHours = positions.reduce(
-    (sum, p) => sum + p.recoveredHours,
+  const totalManualHours = categories.reduce((sum, c) => sum + c.manualHours, 0)
+  const totalWithNexusHours = categories.reduce(
+    (sum, c) => sum + c.withNexusHours,
     0
   )
-  const estimatedRecoveredLaborCapacityValue = positions.reduce(
-    (sum, p) => sum + p.recoveredLaborCapacityValueCad,
+  const totalRecoveredHours = categories.reduce(
+    (sum, c) => sum + c.recoveredHours,
+    0
+  )
+  const estimatedLaborCapacityValue = categories.reduce(
+    (sum, c) => sum + c.financialValueCad,
     0
   )
 
-  const totalBaseValue = positions.reduce(
-    (sum, p) => sum + p.recoveredHours * p.baseHourlyWageCad,
-    0
-  )
-  const weightedBaseHourlyWageCad =
-    totalRecoveredHours > 0 ? totalBaseValue / totalRecoveredHours : 0
-  const weightedFullyLoadedHourlyCostCad =
-    totalRecoveredHours > 0
-      ? estimatedRecoveredLaborCapacityValue / totalRecoveredHours
-      : 0
-  const weightedAdditionalEmployerCostCad =
-    weightedFullyLoadedHourlyCostCad - weightedBaseHourlyWageCad
-
-  const nexusSubscriptionCostCad = Math.max(0, dataset.nexusSubscriptionCostCad)
-  const otherKnownNexusCostsCad = Math.max(0, dataset.otherKnownNexusCostsCad)
-  const totalNexusCostsCad = nexusSubscriptionCostCad + otherKnownNexusCostsCad
-
-  const estimatedValueAfterNexusCosts =
-    estimatedRecoveredLaborCapacityValue - totalNexusCostsCad
-
-  const realizedPayrollSavings = dataset.realizedPayrollSavingsCad ?? null
-  const additionalRevenue = dataset.verifiedAdditionalRevenueCad ?? null
-  const hasVerifiedFinancials =
-    realizedPayrollSavings !== null || additionalRevenue !== null
-  const estimatedNetFinancialBenefit = hasVerifiedFinancials
-    ? (realizedPayrollSavings ?? 0) +
-      (additionalRevenue ?? 0) -
-      totalNexusCostsCad -
-      Math.max(0, dataset.implementationCostCad ?? 0)
-    : null
+  const nexusSub = Math.max(0, dataset.nexusSubscriptionCostCad)
+  const otherCosts = Math.max(0, dataset.otherKnownNexusCostsCad)
+  const totalNexusCostsCad = nexusSub + otherCosts
+  const estimatedNetFinancialBenefit =
+    estimatedLaborCapacityValue - totalNexusCostsCad
 
   const maxCategoryHours = categories.reduce(
-    (max, c) => Math.max(max, c.recoveredHours),
+    (max, c) => Math.max(max, c.manualHours, c.recoveredHours),
+    0
+  )
+  const maxRoleHours = staffRoles.reduce(
+    (max, r) => Math.max(max, r.manualHours, r.recoveredHours),
     0
   )
 
   return {
     totalCompletedTasks,
+    totalManualHours,
+    totalWithNexusHours,
     totalRecoveredHours,
-    weightedBaseHourlyWageCad,
-    weightedAdditionalEmployerCostCad,
-    weightedFullyLoadedHourlyCostCad,
-    nexusSubscriptionCostCad,
-    otherKnownNexusCostsCad,
     totalNexusCostsCad,
-    positions,
-    categories,
-    maxCategoryHours,
     financials: {
-      estimatedRecoveredLaborCapacityValue,
-      realizedPayrollSavings,
-      additionalRevenue,
-      estimatedValueAfterNexusCosts,
+      estimatedLaborCapacityValue,
+      verifiedAdditionalRevenue: null,
+      realizedCashSavings: null,
+      nexusSubscriptionCostCad: nexusSub,
+      otherKnownNexusCostsCad: otherCosts,
       estimatedNetFinancialBenefit,
     },
+    categories,
+    staffRoles,
+    maxCategoryHours,
+    maxRoleHours,
   }
 }
 
@@ -373,16 +282,8 @@ export function formatCadWhole(amount: number): string {
   return rounded < 0 ? `-CAD $${abs}` : `CAD $${abs}`
 }
 
-export function formatCadExact(amount: number): string {
-  const abs = Math.abs(amount).toLocaleString("en-CA", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })
-  return amount < 0 ? `-CAD $${abs}` : `CAD $${abs}`
-}
-
 export function formatHours(hours: number): string {
-  return `${hours.toFixed(1)} Hours`
+  return `${hours.toFixed(1)} hrs`
 }
 
 export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
@@ -390,228 +291,305 @@ export const DEMO_INDUSTRY_SCENARIOS: BusinessImpactDataset[] = [
     tenantId: "demo-restaurant-hospitality",
     industryId: "restaurant",
     industryLabel: "Restaurant & Hospitality",
-    reportingPeriod: "Your Monthly Business Impact",
+    reportingPeriod: "Monthly Illustrative Scenario",
     source: "illustrative-demo",
     confidence: "illustrative",
     nexusSubscriptionCostCad: 99,
     otherKnownNexusCostsCad: 0,
-    staffPositions: [
-      {
-        id: "host-coordinator",
-        roleTitle: "Front-of-House / Host",
-        laborCost: {
-          mode: "simple",
-          baseHourlyWageCad: 22,
-          employerCostAllowancePct: 20,
-        },
-      },
-      {
-        id: "shift-manager",
-        roleTitle: "Shift Supervisor",
-        laborCost: {
-          mode: "simple",
-          baseHourlyWageCad: 28,
-          employerCostAllowancePct: 20,
-        },
-      },
-    ],
+    staffParticipationSummary:
+      "These workflows typically involve front-desk staff, coordinators, and managers. Nexus could help reduce repetitive administrative work across these roles.",
+    outcomeSummary:
+      "Nexus helps organize incoming requests, reservation follow-ups, and shift coordination—giving your team more time for guests.",
     categories: [
       {
         id: "customer-inquiries",
-        label: "Customer Inquiries",
+        label: "Customer inquiries",
         eligibleCompletedTasks: 180,
-        roleAllocations: [
+        roleContributions: [
           {
-            positionId: "host-coordinator",
-            manualBaselineMinutesPerTask: 4.5,
-            actualHumanHandlingMinutesPerTask: 1.0,
+            roleId: "front-desk-host",
+            roleTitle: "Front desk / Host",
+            participatingStaffCount: 1,
+            manualHandlingMinutes: 4.5,
+            withNexusHandlingMinutes: 1.0,
+            hourlyLaborCostCad: 22,
+          },
+        ],
+      },
+      {
+        id: "reservation-coordination",
+        label: "Reservation coordination",
+        eligibleCompletedTasks: 95,
+        roleContributions: [
+          {
+            roleId: "front-desk-host",
+            roleTitle: "Front desk / Host",
+            participatingStaffCount: 1,
+            manualHandlingMinutes: 3.5,
+            withNexusHandlingMinutes: 1.0,
+            hourlyLaborCostCad: 22,
           },
           {
-            positionId: "shift-manager",
-            manualBaselineMinutesPerTask: 1.0,
-            actualHumanHandlingMinutesPerTask: 0.5,
+            roleId: "shift-manager",
+            roleTitle: "Operations / Shift manager",
+            participatingStaffCount: 1,
+            manualHandlingMinutes: 1.5,
+            withNexusHandlingMinutes: 0.5,
+            hourlyLaborCostCad: 32,
           },
         ],
       },
       {
         id: "customer-follow-ups",
-        label: "Reservation Follow-Ups",
-        eligibleCompletedTasks: 90,
-        roleAllocations: [
+        label: "Customer follow-ups",
+        eligibleCompletedTasks: 75,
+        roleContributions: [
           {
-            positionId: "host-coordinator",
-            manualBaselineMinutesPerTask: 4.0,
-            actualHumanHandlingMinutesPerTask: 1.0,
+            roleId: "customer-service-admin",
+            roleTitle: "Customer service / Admin",
+            participatingStaffCount: 1,
+            manualHandlingMinutes: 4.0,
+            withNexusHandlingMinutes: 1.0,
+            hourlyLaborCostCad: 24,
+          },
+        ],
+      },
+      {
+        id: "marketing-tasks",
+        label: "Marketing tasks",
+        eligibleCompletedTasks: 24,
+        roleContributions: [
+          {
+            roleId: "marketing-coordinator",
+            roleTitle: "Marketing coordinator",
+            participatingStaffCount: 1,
+            manualHandlingMinutes: 12.0,
+            withNexusHandlingMinutes: 3.0,
+            hourlyLaborCostCad: 28,
+          },
+          {
+            roleId: "owner",
+            roleTitle: "Owner",
+            participatingStaffCount: 1,
+            manualHandlingMinutes: 4.0,
+            withNexusHandlingMinutes: 1.5,
+            hourlyLaborCostCad: 45,
+          },
+        ],
+      },
+      {
+        id: "staff-task-coordination",
+        label: "Staff task coordination",
+        eligibleCompletedTasks: 46,
+        roleContributions: [
+          {
+            roleId: "shift-manager",
+            roleTitle: "Operations / Shift manager",
+            participatingStaffCount: 1,
+            manualHandlingMinutes: 5.0,
+            withNexusHandlingMinutes: 1.5,
+            hourlyLaborCostCad: 32,
           },
         ],
       },
     ],
-    outcomeSummary:
-      "Nexus helps organize incoming requests and follow-ups, reducing repetitive administration so your team can focus on guests.",
-    historicalComparison: {
-      beforeNexusHours: 21.0,
-      withNexusHours: 4.5,
-      periodLabel: "Monthly Admin Hours",
-    },
   },
   {
     tenantId: "demo-retail-repair",
     industryId: "retail",
     industryLabel: "Retail & Repair",
-    reportingPeriod: "Your Monthly Business Impact",
+    reportingPeriod: "Monthly Illustrative Scenario",
     source: "illustrative-demo",
     confidence: "illustrative",
     nexusSubscriptionCostCad: 99,
     otherKnownNexusCostsCad: 0,
-    staffPositions: [
-      {
-        id: "service-desk",
-        roleTitle: "Service Counter",
-        laborCost: {
-          mode: "simple",
-          baseHourlyWageCad: 23,
-          employerCostAllowancePct: 20,
-        },
-      },
-      {
-        id: "lead-tech",
-        roleTitle: "Lead Technician",
-        laborCost: {
-          mode: "simple",
-          baseHourlyWageCad: 32,
-          employerCostAllowancePct: 20,
-        },
-      },
-    ],
+    staffParticipationSummary:
+      "These workflows typically involve service counter staff, lead technicians, and store managers. Nexus could help keep repair updates and quotes organized across your team.",
+    outcomeSummary:
+      "Nexus helps keep customers informed and repair-related communication organized, giving staff more time for hands-on service.",
     categories: [
       {
         id: "repair-status-inquiries",
-        label: "Repair Status Inquiries",
+        label: "Repair status inquiries",
         eligibleCompletedTasks: 140,
-        roleAllocations: [
+        roleContributions: [
           {
-            positionId: "service-desk",
-            manualBaselineMinutesPerTask: 5.5,
-            actualHumanHandlingMinutesPerTask: 1.5,
+            roleId: "service-counter",
+            roleTitle: "Service counter",
+            participatingStaffCount: 1,
+            manualHandlingMinutes: 4.5,
+            withNexusHandlingMinutes: 1.0,
+            hourlyLaborCostCad: 23,
           },
         ],
       },
       {
         id: "customer-updates",
-        label: "Customer Updates",
+        label: "Customer updates & pickups",
         eligibleCompletedTasks: 95,
-        roleAllocations: [
+        roleContributions: [
           {
-            positionId: "service-desk",
-            manualBaselineMinutesPerTask: 4.0,
-            actualHumanHandlingMinutesPerTask: 1.0,
+            roleId: "service-counter",
+            roleTitle: "Service counter",
+            participatingStaffCount: 1,
+            manualHandlingMinutes: 3.5,
+            withNexusHandlingMinutes: 1.0,
+            hourlyLaborCostCad: 23,
+          },
+          {
+            roleId: "lead-technician",
+            roleTitle: "Lead technician",
+            participatingStaffCount: 1,
+            manualHandlingMinutes: 1.5,
+            withNexusHandlingMinutes: 0.5,
+            hourlyLaborCostCad: 34,
+          },
+        ],
+      },
+      {
+        id: "product-inquiries",
+        label: "Product & stock inquiries",
+        eligibleCompletedTasks: 70,
+        roleContributions: [
+          {
+            roleId: "sales-associate",
+            roleTitle: "Sales associate",
+            participatingStaffCount: 1,
+            manualHandlingMinutes: 4.0,
+            withNexusHandlingMinutes: 1.0,
+            hourlyLaborCostCad: 21,
           },
         ],
       },
       {
         id: "quote-follow-ups",
-        label: "Quote Follow-Ups",
+        label: "Quote follow-ups",
         eligibleCompletedTasks: 55,
-        roleAllocations: [
+        roleContributions: [
           {
-            positionId: "service-desk",
-            manualBaselineMinutesPerTask: 3.0,
-            actualHumanHandlingMinutesPerTask: 1.0,
+            roleId: "service-advisor",
+            roleTitle: "Service advisor / Admin",
+            participatingStaffCount: 1,
+            manualHandlingMinutes: 5.0,
+            withNexusHandlingMinutes: 1.5,
+            hourlyLaborCostCad: 26,
           },
+        ],
+      },
+      {
+        id: "supplier-inventory-notes",
+        label: "Parts & supplier coordination",
+        eligibleCompletedTasks: 30,
+        roleContributions: [
           {
-            positionId: "lead-tech",
-            manualBaselineMinutesPerTask: 2.0,
-            actualHumanHandlingMinutesPerTask: 0.5,
+            roleId: "store-manager",
+            roleTitle: "Store manager",
+            participatingStaffCount: 1,
+            manualHandlingMinutes: 6.0,
+            withNexusHandlingMinutes: 2.0,
+            hourlyLaborCostCad: 32,
           },
         ],
       },
     ],
-    outcomeSummary:
-      "Nexus helps keep customers informed and repair-related communication organized, giving staff more time for service.",
-    historicalComparison: {
-      beforeNexusHours: 24.0,
-      withNexusHours: 6.7,
-      periodLabel: "Monthly Admin Hours",
-    },
   },
   {
     tenantId: "demo-professional-services",
     industryId: "professional",
     industryLabel: "Professional Services",
-    reportingPeriod: "Your Monthly Business Impact",
+    reportingPeriod: "Monthly Illustrative Scenario",
     source: "illustrative-demo",
     confidence: "illustrative",
     nexusSubscriptionCostCad: 99,
     otherKnownNexusCostsCad: 0,
-    staffPositions: [
-      {
-        id: "admin-coord",
-        roleTitle: "Client Coordinator",
-        laborCost: {
-          mode: "simple",
-          baseHourlyWageCad: 26,
-          employerCostAllowancePct: 22,
-        },
-      },
-      {
-        id: "advisor",
-        roleTitle: "Senior Specialist",
-        laborCost: {
-          mode: "simple",
-          baseHourlyWageCad: 42,
-          employerCostAllowancePct: 22,
-        },
-      },
-    ],
+    staffParticipationSummary:
+      "These workflows typically involve intake staff, administrative coordinators, and practice leads. Nexus could help keep client communication and scheduling moving smoothly.",
+    outcomeSummary:
+      "Nexus helps organize repetitive administrative workflows and keeps important follow-ups visible to the right people.",
     categories: [
       {
         id: "client-intake",
-        label: "Client Intake",
+        label: "Client intake & triage",
         eligibleCompletedTasks: 85,
-        roleAllocations: [
+        roleContributions: [
           {
-            positionId: "admin-coord",
-            manualBaselineMinutesPerTask: 5.5,
-            actualHumanHandlingMinutesPerTask: 1.5,
+            roleId: "intake-reception",
+            roleTitle: "Intake / Reception",
+            participatingStaffCount: 1,
+            manualHandlingMinutes: 5.5,
+            withNexusHandlingMinutes: 1.5,
+            hourlyLaborCostCad: 24,
           },
           {
-            positionId: "advisor",
-            manualBaselineMinutesPerTask: 1.5,
-            actualHumanHandlingMinutesPerTask: 0.5,
+            roleId: "senior-advisor",
+            roleTitle: "Senior advisor",
+            participatingStaffCount: 1,
+            manualHandlingMinutes: 2.0,
+            withNexusHandlingMinutes: 0.5,
+            hourlyLaborCostCad: 48,
           },
         ],
       },
       {
         id: "appointment-coordination",
-        label: "Appointment Coordination",
+        label: "Appointment coordination",
         eligibleCompletedTasks: 110,
-        roleAllocations: [
+        roleContributions: [
           {
-            positionId: "admin-coord",
-            manualBaselineMinutesPerTask: 4.5,
-            actualHumanHandlingMinutesPerTask: 1.0,
+            roleId: "admin-coordinator",
+            roleTitle: "Administrative coordinator",
+            participatingStaffCount: 1,
+            manualHandlingMinutes: 4.5,
+            withNexusHandlingMinutes: 1.0,
+            hourlyLaborCostCad: 25,
           },
         ],
       },
       {
         id: "admin-follow-ups",
-        label: "Administrative Follow-Ups",
+        label: "Administrative follow-ups",
         eligibleCompletedTasks: 75,
-        roleAllocations: [
+        roleContributions: [
           {
-            positionId: "admin-coord",
-            manualBaselineMinutesPerTask: 4.5,
-            actualHumanHandlingMinutesPerTask: 1.0,
+            roleId: "admin-coordinator",
+            roleTitle: "Administrative coordinator",
+            participatingStaffCount: 1,
+            manualHandlingMinutes: 4.5,
+            withNexusHandlingMinutes: 1.0,
+            hourlyLaborCostCad: 25,
+          },
+        ],
+      },
+      {
+        id: "information-organization",
+        label: "Information organization",
+        eligibleCompletedTasks: 40,
+        roleContributions: [
+          {
+            roleId: "office-manager",
+            roleTitle: "Office manager",
+            participatingStaffCount: 1,
+            manualHandlingMinutes: 6.5,
+            withNexusHandlingMinutes: 2.0,
+            hourlyLaborCostCad: 34,
+          },
+        ],
+      },
+      {
+        id: "client-status-updates",
+        label: "Client check-ins & updates",
+        eligibleCompletedTasks: 30,
+        roleContributions: [
+          {
+            roleId: "practice-lead",
+            roleTitle: "Practice lead / Owner",
+            participatingStaffCount: 1,
+            manualHandlingMinutes: 5.0,
+            withNexusHandlingMinutes: 1.5,
+            hourlyLaborCostCad: 52,
           },
         ],
       },
     ],
-    outcomeSummary:
-      "Nexus helps organize repetitive administrative workflows and keeps important follow-ups visible to the right people.",
-    historicalComparison: {
-      beforeNexusHours: 23.5,
-      withNexusHours: 5.6,
-      periodLabel: "Monthly Admin Hours",
-    },
   },
 ]

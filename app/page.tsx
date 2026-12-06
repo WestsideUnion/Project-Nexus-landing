@@ -11,6 +11,7 @@ import { BentoCard, Tag, FaqAccordionItem, BackToTop } from "@/components/shared
 import { PACKAGES, HOMEPAGE_FAQS, INDUSTRIES_DATA, IndustryDetail } from "@/lib/site-data"
 
 // Visual Components
+import { NexusHeroVisual } from "@/components/nexus-visuals/nexus-hero-visual"
 import { NexusBusinessImpactPreview } from "@/components/nexus-visuals/nexus-business-impact-preview"
 import { NexusMessageToOutcome } from "@/components/nexus-visuals/nexus-message-to-outcome"
 import { NexusHowItHelps } from "@/components/nexus-visuals/nexus-how-it-helps"
@@ -143,12 +144,15 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Hero Business Impact Dashboard (6 cols) */}
+          {/* Hero Product Visual (6 cols) */}
           <div className="lg:col-span-6 w-full">
-            <NexusBusinessImpactPreview />
+            <NexusHeroVisual />
           </div>
         </div>
       </section>
+
+      {/* ── 1B. BUSINESS IMPACT SECTION (FULL-WIDTH) ────────────────────────── */}
+      <NexusBusinessImpactPreview />
 
       {/* ── CLIENT LOGOS TRUST BAR ──────────────────────────────────────────── */}
       <ClientLogosSection />
