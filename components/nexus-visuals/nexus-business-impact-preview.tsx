@@ -1,11 +1,20 @@
 "use client"
 
 import React, { useState } from "react"
-import { CheckCircle2, Clock, DollarSign, TrendingUp, Info, BarChart3 } from "lucide-react"
+import {
+  CheckCircle2,
+  Clock,
+  DollarSign,
+  TrendingUp,
+  Info,
+  BarChart3,
+  ChevronDown,
+} from "lucide-react"
 import {
   BusinessImpactDataset,
   DEMO_INDUSTRY_SCENARIOS,
   calculateBusinessImpact,
+  formatCadExact,
   formatCadWhole,
   formatHours,
 } from "@/lib/business-impact"
@@ -77,6 +86,7 @@ export function NexusBusinessImpactPreview({
   const [selectedIndex, setSelectedIndex] = useState(0)
   const [chartView, setChartView] = useState<"categories" | "comparison">("categories")
   const [openInfoId, setOpenInfoId] = useState<"labor" | "net" | null>(null)
+  const [showBreakdown, setShowBreakdown] = useState(false)
 
   if (isLoading) {
     return (
@@ -118,6 +128,8 @@ export function NexusBusinessImpactPreview({
         1
       )
     : 1
+
+  const allowancePct = calculated.positions[0]?.employerAllowancePct
 
   return (
     <div
@@ -215,17 +227,17 @@ export function NexusBusinessImpactPreview({
           </div>
         </div>
 
-        {/* KPI 3 — Financial Value */}
+        {/* KPI 3 — Fully Loaded Labor Capacity Value */}
         <div className="p-3 sm:p-3.5 rounded-xl bg-nx-alt/80 border border-black/6 flex flex-col justify-between space-y-1.5">
           <div className="flex items-center justify-between gap-1.5">
             <div className="flex items-center gap-1 min-w-0">
               <span className="text-[10px] font-mono uppercase tracking-wider text-black/55 font-medium truncate">
-                Financial Value
+                Capacity Value
               </span>
               <MetricInfoButton
                 id="impact-info-labor"
-                label="Explain Estimated Labor Capacity Value"
-                text="Estimated value is based on the number of eligible tasks completed, estimated staff time recovered, and an assumed hourly labor cost. Actual results depend on your business, workload, and existing processes."
+                label="Explain Estimated Recovered Labor Capacity Value"
+                text="Estimated value uses fully loaded employer labor cost (base wage plus hypothetical employer payroll, vacation, and benefit allowance) multiplied by recovered staff hours. It represents freed capacity, not automatically payroll savings."
                 isOpen={openInfoId === "labor"}
                 onToggle={() =>
                   setOpenInfoId((prev) => (prev === "labor" ? null : "labor"))
@@ -237,10 +249,10 @@ export function NexusBusinessImpactPreview({
           </div>
           <div>
             <div className="text-xl sm:text-2xl font-light text-nx-ink tracking-tight tabular-nums">
-              {formatCadWhole(calculated.financials.estimatedLaborCapacityValue)}
+              {formatCadWhole(calculated.financials.estimatedRecoveredLaborCapacityValue)}
             </div>
             <p className="text-[11px] text-black/60 leading-snug mt-0.5">
-              Estimated Labor Capacity Value
+              Recovered Labor Capacity Value
             </p>
           </div>
         </div>
@@ -255,7 +267,7 @@ export function NexusBusinessImpactPreview({
               <MetricInfoButton
                 id="impact-info-net"
                 label="Explain Estimated Value After Subscription"
-                text="This illustration subtracts the sample monthly Nexus subscription fee from estimated labor capacity value. It does not represent guaranteed profit or realized cash savings."
+                text="This illustration subtracts the sample monthly Nexus subscription fee from estimated recovered labor capacity value. It does not represent guaranteed profit or realized cash savings."
                 isOpen={openInfoId === "net"}
                 onToggle={() =>
                   setOpenInfoId((prev) => (prev === "net" ? null : "net"))
@@ -387,14 +399,94 @@ export function NexusBusinessImpactPreview({
         )}
       </div>
 
+      {/* Expandable Transparency Breakdown */}
+      <div className="rounded-xl border border-black/7 bg-nx-alt/45 overflow-hidden">
+        <button
+          type="button"
+          onClick={() => setShowBreakdown((prev) => !prev)}
+          aria-expanded={showBreakdown}
+          className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-[11px] font-medium text-nx-ink hover:bg-black/3 transition-colors cursor-pointer"
+        >
+          <span>
+            How this is calculated · Fully loaded labor cost
+            {typeof allowancePct === "number" ? ` (+${allowancePct}% hypothetical allowance)` : ""}
+          </span>
+          <ChevronDown
+            className={`w-3.5 h-3.5 text-black/50 transition-transform duration-200 motion-reduce:transition-none ${
+              showBreakdown ? "rotate-180" : ""
+            }`}
+            aria-hidden="true"
+          />
+        </button>
+
+        {showBreakdown && (
+          <div className="px-3.5 pb-3.5 pt-2 border-t border-black/6 space-y-2.5 text-[11px]">
+            <div className="space-y-1.5">
+              {calculated.positions.map((pos) => (
+                <div
+                  key={pos.positionId}
+                  className="p-2 rounded-lg bg-white border border-black/5 flex flex-wrap items-center justify-between gap-2"
+                >
+                  <div>
+                    <div className="font-medium text-nx-ink">{pos.roleTitle}</div>
+                    <div className="text-[10px] text-black/55 tabular-nums">
+                      Base {formatCadExact(pos.baseHourlyWageCad)}/hr + Employer cost{" "}
+                      {formatCadExact(pos.additionalEmployerCostPerHourCad)}/hr ={" "}
+                      <span className="font-medium text-nx-ink">
+                        {formatCadExact(pos.fullyLoadedHourlyCostCad)}/hr
+                      </span>
+                    </div>
+                  </div>
+                  <div className="text-right font-mono tabular-nums">
+                    <div className="text-nx-ink font-medium">
+                      {pos.recoveredHours.toFixed(1)} hrs
+                    </div>
+                    <div className="text-[10px] text-black/55">
+                      {formatCadExact(pos.recoveredLaborCapacityValueCad)}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="pt-1.5 border-t border-black/6 space-y-1 text-[10px] text-black/65 tabular-nums">
+              <div className="flex justify-between">
+                <span>Estimated Recovered Labor Capacity Value</span>
+                <span className="font-mono font-medium text-nx-ink">
+                  {formatCadExact(calculated.financials.estimatedRecoveredLaborCapacityValue)}
+                </span>
+              </div>
+              <div className="flex justify-between">
+                <span>Sample Monthly Nexus Subscription</span>
+                <span className="font-mono">
+                  -{formatCadExact(calculated.totalNexusCostsCad)}
+                </span>
+              </div>
+              <div className="flex justify-between font-medium text-emerald-900 pt-1 border-t border-black/5">
+                <span>Estimated Value After Subscription</span>
+                <span className="font-mono">
+                  {formatCadExact(calculated.financials.estimatedValueAfterNexusCosts)}
+                </span>
+              </div>
+            </div>
+
+            <p className="text-[10px] text-black/50 leading-relaxed">
+              Simple Mode uses an illustrative employer-cost allowance (e.g., CPP/CPP2, EI, vacation, statutory holidays, workers&apos; comp, and benefits) and does not represent all Canadian employers. Recovered capacity is not automatically realized payroll savings or profit.
+            </p>
+          </div>
+        )}
+      </div>
+
       {/* Outcome Summary & Transparent Assumptions */}
-      <div className="space-y-1.5 pt-0.5">
+      <div className="space-y-1 pt-0.5">
         <p className="text-xs text-black/70 leading-relaxed">
           {activeScenario.outcomeSummary}
         </p>
         <p className="text-[10px] text-black/45 leading-relaxed">
-          Assumes CAD ${calculated.hourlyLaborCostCad}/hr labor cost &amp; CAD $
-          {calculated.nexusSubscriptionCostCad}/mo sample subscription. Hypothetical demonstration figures, not verified customer results.
+          Weighted avg. fully loaded cost {formatCadExact(calculated.weightedFullyLoadedHourlyCostCad)}/hr
+          {" "}({formatCadExact(calculated.weightedBaseHourlyWageCad)} base +{" "}
+          {formatCadExact(calculated.weightedAdditionalEmployerCostCad)} employer costs) ·{" "}
+          {formatCadWhole(calculated.totalNexusCostsCad)}/mo sample subscription · Hypothetical demo data.
         </p>
       </div>
     </div>
