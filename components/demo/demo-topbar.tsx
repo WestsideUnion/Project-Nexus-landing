@@ -38,7 +38,7 @@ export function DemoTopbar({
             title="Return to Nexus homepage"
           >
             <Image
-              src="/nexus-logo.png"
+              src="/nexus-logo.svg"
               alt="Nexus logo"
               width={28}
               height={28}

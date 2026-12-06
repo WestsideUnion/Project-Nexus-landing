@@ -151,7 +151,7 @@ function AppsToBriefVisual({ isPlaying, reducedMotion }: { isPlaying: boolean; r
           }`}
           title="Nexus"
         >
-          <Image src="/nexus-logo.png" alt="Nexus" width={22} height={22} className="object-contain" />
+          <Image src="/nexus-logo.svg" alt="Nexus" width={22} height={22} className="object-contain" />
           <span
             aria-hidden="true"
             className={`absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full border-2 border-white transition-colors duration-300 ${

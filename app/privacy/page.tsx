@@ -43,7 +43,7 @@ export default function PrivacyPage() {
         <div className="max-w-3xl mx-auto px-6 py-4 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3 group">
             <img
-              src="/nexus-logo.png"
+              src="/nexus-logo.svg"
               alt="Nexus logo"
               className="w-8 h-8 object-contain"
               style={{ imageRendering: "auto" }}

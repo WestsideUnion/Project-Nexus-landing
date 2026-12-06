@@ -124,7 +124,7 @@ export function NexusTeamInfographic() {
           <ArrowRight className="w-3.5 h-3.5 text-black/40 shrink-0" aria-hidden="true" />
 
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-nx-accent-soft border border-blue-200/80 text-nx-ink whitespace-nowrap shrink-0">
-            <Image src="/nexus-logo.png" alt="" width={16} height={16} className="object-contain shrink-0" />
+            <Image src="/nexus-logo.svg" alt="" width={16} height={16} className="object-contain shrink-0" />
             <span className="font-pixel text-[11px] tracking-widest">NEXUS CORE</span>
             <span className="text-[11px] text-black/60 hidden xl:inline">· Routes to workflow</span>
           </div>

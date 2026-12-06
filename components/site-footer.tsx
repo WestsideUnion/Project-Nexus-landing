@@ -47,7 +47,7 @@ export function SiteFooter() {
         {/* Brand column */}
         <div className="md:col-span-4 space-y-3">
           <Link href="/" className="inline-flex items-center gap-3 group">
-            <Image src="/nexus-logo.png" alt="Nexus logo" width={36} height={36} className="object-contain" />
+            <Image src="/nexus-logo.svg" alt="Nexus logo" width={36} height={36} className="object-contain" />
             <NexusWordmark className="h-2.5 w-auto text-nx-ink/75 group-hover:text-nx-ink transition-colors" />
           </Link>
           <p className="text-[11px] text-black/65 tracking-widest font-mono">

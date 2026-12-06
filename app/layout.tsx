@@ -17,10 +17,10 @@ export const metadata: Metadata = {
   authors: [{ name: 'Westside Union' }],
   icons: {
     icon: [
-      { url: '/nexus-logo-sm.png', sizes: '512x512', type: 'image/png' },
+      { url: '/icon.svg', type: 'image/svg+xml' },
     ],
     apple: [
-      { url: '/nexus-logo.png', sizes: '1024x1024', type: 'image/png' },
+      { url: '/nexus-logo.svg', type: 'image/svg+xml' },
     ],
   },
   openGraph: {

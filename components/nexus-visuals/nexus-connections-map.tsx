@@ -117,7 +117,7 @@ export function NexusConnectionsMap({
         {/* Center Column: Nexus Core (3 cols) */}
         <div className="md:col-span-3 flex flex-col items-center justify-center p-4 my-2 md:my-0">
           <div className="relative flex flex-col items-center text-center p-6 rounded-2xl bg-white text-nx-ink shadow-[0_8px_24px_rgba(0,0,0,0.08)] border border-black/8 w-full max-w-[220px]">
-            <Image src="/nexus-logo.png" alt="Nexus" width={48} height={48} className="object-contain mb-3" />
+            <Image src="/nexus-logo.svg" alt="Nexus" width={48} height={48} className="object-contain mb-3" />
             <NexusWordmark className="h-2.5 w-auto text-nx-ink my-0.5" />
             <span className="text-[11px] text-black/65 mt-1">Managed Assistant Core</span>
 
