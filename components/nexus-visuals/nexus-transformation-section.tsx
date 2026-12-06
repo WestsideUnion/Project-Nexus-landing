@@ -76,12 +76,12 @@ export function NexusTransformationSection() {
   ]
 
   return (
-    <section id="transformation" className="py-24 px-6 md:px-12 lg:px-20 border-t border-black/[0.06] bg-[#FAF9F5]">
+    <section id="transformation" className="py-24 px-6 md:px-12 lg:px-20 border-t border-black/6 bg-nx-alt">
       <div className="max-w-6xl mx-auto">
         {/* Section Header */}
         <div className="text-center mb-12">
           <Tag>THE TRANSFORMATION</Tag>
-          <RevealText className="mt-4 text-3xl sm:text-4xl md:text-5xl font-light text-[#111] tracking-tight leading-[1.08]">
+          <RevealText className="mt-4 text-3xl sm:text-4xl md:text-5xl font-light text-nx-ink tracking-tight leading-[1.08]">
             {"Your business runs, even when you sleep."}
           </RevealText>
           <p className="mt-4 text-xs sm:text-sm text-black/65 max-w-2xl mx-auto leading-relaxed font-light">
@@ -91,15 +91,15 @@ export function NexusTransformationSection() {
 
         {/* 3 Outcome Switcher Tabs */}
         <div className="flex justify-center mb-10">
-          <div className="inline-flex flex-wrap justify-center p-1.5 rounded-2xl bg-white border border-black/[0.08] shadow-xs gap-1 max-w-full">
+          <div className="inline-flex flex-wrap justify-center p-1.5 rounded-2xl bg-white border border-black/8 shadow-xs gap-1 max-w-full">
             {outcomes.map((o) => (
               <button
                 key={o.id}
                 onClick={() => setActiveTab(o.id as 0 | 1 | 2)}
                 className={`px-4 sm:px-6 py-2.5 rounded-xl text-xs font-medium transition-all duration-200 cursor-pointer ${
                   activeTab === o.id
-                    ? "bg-[#111] text-white shadow-xs"
-                    : "text-black/60 hover:text-black hover:bg-black/[0.04]"
+                    ? "bg-nx-accent text-nx-accent-text shadow-xs"
+                    : "text-black/60 hover:text-black hover:bg-black/4"
                 }`}
                 aria-selected={activeTab === o.id}
                 role="tab"

@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { Geist, Geist_Mono, IBM_Plex_Sans } from 'next/font/google'
 import { Courier_Prime } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import { MarketProvider } from '@/components/market-provider'
 import './globals.css'
 
 const _geist = Geist({ subsets: ["latin"] });
@@ -17,10 +18,10 @@ export const metadata: Metadata = {
   authors: [{ name: 'Westside Union' }],
   icons: {
     icon: [
-      { url: '/nexus-logo-sm.png', sizes: '512x512', type: 'image/png' },
+      { url: '/icon.svg', type: 'image/svg+xml' },
     ],
     apple: [
-      { url: '/nexus-logo.png', sizes: '1024x1024', type: 'image/png' },
+      { url: '/nexus-logo.svg', type: 'image/svg+xml' },
     ],
   },
   openGraph: {
@@ -42,9 +43,9 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <body className={`font-sans antialiased`}>
-        {children}
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <body className="font-sans antialiased" suppressHydrationWarning>
+        <MarketProvider>{children}</MarketProvider>
         <Analytics />
       </body>
     </html>

@@ -22,18 +22,28 @@ export async function POST(req: NextRequest) {
     const body = await req.json()
 
     const {
+      submissionType,
       name,
       business,
       email,
       phone,
       city,
+      countryProvince,
       industry,
       package: selectedPackage,
+      selected_plan,
+      market,
+      currency,
+      price_book_version,
+      productInterest,
+      participationInterest,
       locations,
       channel,
       problem,
       tools,
       deployment,
+      marketingConsent,
+      modelImprovementConsent,
     } = body
 
     // Basic server-side validation
@@ -49,25 +59,33 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Invalid email address." }, { status: 400 })
     }
 
+    const isEarlyAccess = Boolean(submissionType)
+    const headingTitle = isEarlyAccess ? submissionType : "New Nexus Fit Session Request"
+
     const html = `
       <table style="font-family:system-ui,sans-serif;font-size:14px;color:#111;max-width:600px;width:100%;border-collapse:collapse;">
         <tr><td colspan="2" style="padding:20px 0 8px;border-bottom:1px solid #e5e5e5;font-size:18px;font-weight:300;">
-          New Nexus Fit Session Request
+          ${headingTitle}
         </td></tr>
         ${row("Name", name)}
         ${row("Business", business)}
         ${row("Email", email)}
         ${row("Phone", phone || "—")}
         ${row("Industry", industry || "—")}
-        ${row("Package", selectedPackage || body.package || "—")}
-        ${row("City", city || "—")}
+        ${row("Package / Program", selected_plan || selectedPackage || body.package || "—")}
+        ${market || currency ? row("Market / Currency", `${market || "—"} / ${currency || "—"} (Price Book v${price_book_version || "1.1"})`) : ""}
+        ${productInterest ? row("Product Interest", productInterest) : ""}
+        ${participationInterest ? row("Participation", participationInterest) : ""}
+        ${row("Country / Province / City", countryProvince || city || "—")}
         ${row("Locations", locations || "—")}
         ${row("Primary channel", channel || "—")}
         ${row("Deployment preference", deployment || "—")}
-        ${row("Problem / goal", problem || "—", true)}
+        ${row("Application / Goal", problem || "—", true)}
         ${row("Current tools", tools || "—", true)}
+        ${isEarlyAccess ? row("Marketing Opt-In", marketingConsent ? "Yes" : "No") : ""}
+        ${isEarlyAccess ? row("Model Improvement Opt-In", modelImprovementConsent ? "Yes" : "No") : ""}
         <tr><td colspan="2" style="padding:16px 0 0;color:#999;font-size:11px;">
-          Submitted via projectnexus.ca contact form
+          Submitted via nexus.westside-union.com
         </td></tr>
       </table>
     `
@@ -76,7 +94,7 @@ export async function POST(req: NextRequest) {
       from: FROM_EMAIL,
       to: TO_EMAIL,
       replyTo: email,
-      subject: `Nexus Fit Session — ${name} · ${business}`,
+      subject: `${isEarlyAccess ? "Nexus Early Access" : "Nexus Fit Session"} — ${name} · ${business}`,
       html,
     })
 

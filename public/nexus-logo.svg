@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="100%" height="100%" viewBox="0 0 358 273" version="1.1" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+  <g transform="matrix(1,0,0,1,-448,-438)">
+    <g transform="matrix(1,0,0,1,0,12)">
+      <g id="n-symbol" fill="#111111">
+        <path id="diagonal-ribbon" d="M480,454L560,454C571,454 577,458 585,466L752,631L752,596L709,550L709,501C717,501 723,503 729,509L778,557L778,683L724,683C718,683 714,681 710,677L480,454Z" style="fill-rule:nonzero;"/>
+        <path id="left-upright" d="M480,502L544,565L544,657L480,599L480,502Z" style="fill-rule:nonzero;"/>
+        <path id="upper-right-bracket" d="M733,426L806,426L806,494L800,494L800,432L733,432L733,426Z" style="fill-rule:nonzero;"/>
+        <path id="lower-left-bracket" d="M448,629L454,629L454,692L517,692L517,699L448,699L448,629Z" style="fill-rule:nonzero;"/>
+      </g>
+    </g>
+  </g>
+</svg>

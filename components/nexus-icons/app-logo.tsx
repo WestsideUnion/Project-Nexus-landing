@@ -122,7 +122,6 @@ export const APP_SIMPLE_ICONS: Record<string, string> = {
   "shopify-pos": "shopify",
   woocommerce: "woocommerce",
   bigcommerce: "bigcommerce",
-  magento: "adobe",
   "amazon-seller": "amazon",
   ebay: "ebay",
   etsy: "etsy",
@@ -137,6 +136,7 @@ export const APP_SIMPLE_ICONS: Record<string, string> = {
   "lemon-squeezy": "lemonsqueezy",
   paddle: "paddle",
   chargebee: "chargebee",
+  "chargebee-billing": "chargebee",
   recurly: "recurly",
   eventbrite: "eventbrite",
   "cal-com": "caldotcom",
@@ -288,6 +288,7 @@ export const APP_DOMAINS: Record<string, string> = {
   paddle: "paddle.com",
   fastspring: "fastspring.com",
   chargebee: "chargebee.com",
+  "chargebee-billing": "chargebee.com",
   recurly: "recurly.com",
   recharge: "rechargepayments.com",
   "bold-commerce": "boldcommerce.com",
@@ -551,6 +552,7 @@ export interface AppLogoProps {
   id?: string
   name: string
   iconType?: string
+  logoUrl?: string
   className?: string
 }
 
@@ -558,6 +560,7 @@ export function AppLogo({
   id = "",
   name = "",
   iconType = "",
+  logoUrl,
   className = "w-5 h-5",
 }: AppLogoProps) {
   const [errorStep, setErrorStep] = useState(0)
@@ -609,6 +612,9 @@ export function AppLogo({
   const slug = APP_SIMPLE_ICONS[key]
 
   const sources: string[] = []
+  if (logoUrl) {
+    sources.push(logoUrl)
+  }
   if (slug) {
     sources.push(`https://cdn.simpleicons.org/${slug}`)
   }

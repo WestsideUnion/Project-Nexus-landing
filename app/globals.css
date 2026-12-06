@@ -114,6 +114,16 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Nexus site palette (Apple-style): edit here to retheme the whole site */
+  --color-nx-bg: #ffffff;
+  --color-nx-alt: #f5f5f7;
+  --color-nx-ink: #1d1d1f;
+  --color-nx-ink-2: #3a3a3c;
+  --color-nx-accent: #0071e3; /* Apple blue */
+  --color-nx-accent-hover: #0077ed;
+  --color-nx-accent-text: #ffffff; /* Text on accent buttons */
+  --color-nx-accent-soft: #e8f2fd; /* Light accent tint for chips/badges */
 }
 
 @layer base {
@@ -211,4 +221,41 @@ html {
 @keyframes marqueeRight {
   from { transform: translateX(-33.333%); }
   to   { transform: translateX(0); }
+}
+
+/* Westside-style ambient float & voice animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+@keyframes voice-ring {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
+
+.animate-voice-ring {
+  animation: voice-ring 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes voice-wave {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.animate-voice-wave {
+  animation: voice-wave 0.9s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-voice-ring,
+  .animate-voice-wave {
+    animation: none !important;
+  }
 }

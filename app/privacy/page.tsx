@@ -1,6 +1,7 @@
 import React from "react"
 import type { Metadata } from "next"
 import Link from "next/link"
+import { NexusWordmark } from "@/components/nexus-icons/nexus-icons"
 
 export const metadata: Metadata = {
   title: "Privacy Policy — Nexus",
@@ -38,18 +39,16 @@ export default function PrivacyPage() {
   return (
     <div className="min-h-screen bg-white">
       {/* ── Header ──────────────────────────────────────────────────────────── */}
-      <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-black/[0.06]">
+      <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-black/6">
         <div className="max-w-3xl mx-auto px-6 py-4 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3 group">
             <img
-              src="/nexus-logo.png"
+              src="/nexus-logo.svg"
               alt="Nexus logo"
               className="w-8 h-8 object-contain"
               style={{ imageRendering: "auto" }}
             />
-            <span className="font-pixel text-xs tracking-[0.25em] text-black/70 group-hover:text-black transition-colors">
-              NEXUS
-            </span>
+            <NexusWordmark className="h-2.5 w-auto text-nx-ink/75 group-hover:text-nx-ink transition-colors" />
           </Link>
           <Link
             href="/"
@@ -67,7 +66,7 @@ export default function PrivacyPage() {
           <p className="text-[10px] tracking-[0.3em] text-black/30 uppercase mb-3">
             Legal
           </p>
-          <h1 className="text-2xl md:text-3xl font-light text-[#111] tracking-tight mb-4">
+          <h1 className="text-2xl md:text-3xl font-light text-nx-ink tracking-tight mb-4">
             Privacy Policy
           </h1>
           <p className="text-xs text-black/30 tracking-widest">
@@ -192,7 +191,7 @@ export default function PrivacyPage() {
                   </tr>
                 </thead>
                 <tbody className="text-black/55">
-                  <tr className="border-b border-black/[0.04]">
+                  <tr className="border-b border-black/4">
                     <td className="py-2.5 pr-4 text-black/70 font-medium">
                       Vercel
                     </td>
@@ -201,7 +200,7 @@ export default function PrivacyPage() {
                       Anonymized usage data, web vitals
                     </td>
                   </tr>
-                  <tr className="border-b border-black/[0.04]">
+                  <tr className="border-b border-black/4">
                     <td className="py-2.5 pr-4 text-black/70 font-medium">
                       Resend
                     </td>
@@ -322,7 +321,7 @@ export default function PrivacyPage() {
               If you have questions or concerns about this Privacy Policy or
               your personal information, contact us at:
             </p>
-            <div className="bg-black/[0.02] border border-black/[0.06] rounded-xl px-5 py-4 space-y-1 text-xs text-black/60">
+            <div className="bg-black/2 border border-black/6 rounded-xl px-5 py-4 space-y-1 text-xs text-black/60">
               <p className="text-black/80 font-medium">
                 Westside Union — Nexus
               </p>
@@ -342,7 +341,7 @@ export default function PrivacyPage() {
       </main>
 
       {/* ── Footer ──────────────────────────────────────────────────────────── */}
-      <footer className="py-10 px-6 border-t border-black/[0.06]">
+      <footer className="py-10 px-6 border-t border-black/6">
         <div className="max-w-3xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <span className="text-xs text-black/20">
             © 2026 Westside Union. All rights reserved.
