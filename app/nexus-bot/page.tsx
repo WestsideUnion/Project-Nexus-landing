@@ -118,13 +118,13 @@ export default function NexusBotPage() {
                 </span>
               </div>
 
-              <div className="relative w-full h-[380px] sm:h-[440px] rounded-xl bg-gradient-to-b from-nx-alt/60 to-white border border-black/6 overflow-hidden">
+              <div className="relative w-full h-[320px] sm:h-[380px] rounded-xl bg-white border border-black/6 overflow-hidden">
                 <Image
                   src="/images/nexus-bot-prototype.jpg"
                   alt="Nexus Bot experimental prototype unit"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover object-top"
+                  className="object-contain p-4"
                   priority
                 />
               </div>
