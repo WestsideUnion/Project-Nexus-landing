@@ -203,7 +203,7 @@ export function NexusMultiLocationInfographic() {
 
         <div className="flex items-center justify-between gap-4 pt-1">
           <span className="text-xs text-black/65">
-            Custom permissions per manager or branch.
+            Custom permissions per manager or branch (Planned · Edge &amp; Enterprise).
           </span>
           <a
             href="#contact"

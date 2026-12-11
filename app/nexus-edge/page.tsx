@@ -10,6 +10,7 @@ import { ConsultationForm } from "@/components/consultation-form"
 import { BentoCard, Tag, BackToTop } from "@/components/shared-ui"
 import { PACKAGES, EDGE_AGREEMENT } from "@/lib/site-data"
 import { NexusEdgeEmblem } from "@/components/nexus-visuals/nexus-package-emblems"
+import { NexusTeamAccessSection } from "@/components/nexus-visuals/nexus-team-access-section"
 import { useMarket } from "@/components/market-provider"
 import { MarketSelector } from "@/components/market-selector"
 
@@ -37,7 +38,7 @@ export default function NexusEdgePage() {
             {"More room for the work your business depends on."}
           </RevealText>
           <p className="text-sm sm:text-base text-black/65 max-w-2xl mx-auto leading-relaxed font-light">
-            Nexus Edge gives growing businesses dedicated managed AI capacity, deeper workflow configuration, and priority operational support — hosted, monitored, and maintained by Westside Union.
+            Nexus Edge gives growing businesses dedicated managed AI capacity, deeper workflow configuration, and planned multi-user employee access with owner-controlled permissions — hosted, monitored, and maintained by Westside Union.
           </p>
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
@@ -85,8 +86,8 @@ export default function NexusEdgePage() {
                 desc: "Dedicated managed capacity hosted by Westside Union keeps your business knowledge and workflows isolated and responsive.",
               },
               {
-                title: "More Connected Tools",
-                desc: "Coordinate across multiple business systems, calendars, or communication channels with guided configuration.",
+                title: "Optional Team Access (Planned)",
+                desc: "Extend Nexus beyond the owner to authorized employees with separate identities, roles, and owner-defined permissions.",
               },
               {
                 title: "Zero Hardware to House",
@@ -170,6 +171,9 @@ export default function NexusEdgePage() {
           </div>
         </div>
       </section>
+
+      {/* ── 3B. PLANNED TEAM ACCESS & PERMISSIONS ──────────────────────────── */}
+      <NexusTeamAccessSection compact showCta={false} />
 
       {/* ── 4. WHAT IS INCLUDED & 5. COMMERCIAL SUMMARY ──────────────────────── */}
       <section className="py-24 px-6 md:px-12 lg:px-20 bg-nx-alt border-b border-black/6">

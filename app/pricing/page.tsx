@@ -46,7 +46,7 @@ export default function PricingPage() {
             {"Simple plans for the way\nyour business works."}
           </RevealText>
           <p className="text-sm sm:text-base text-black/65 max-w-2xl mx-auto leading-relaxed font-light">
-            Start with <strong>Nexus Cloud</strong> ($0 mandatory setup), step up to <strong>Nexus Edge</strong> for dedicated capacity, or tailor <strong>Nexus Enterprise</strong> around multi-location operations.
+            Start with <strong>Nexus Cloud</strong> for one business-owner account ($0 mandatory setup), step up to <strong>Nexus Edge</strong> for dedicated hosted capacity and planned multi-user team access, or tailor <strong>Nexus Enterprise</strong> around multi-location permissions and custom scope.
           </p>
           <div className="pt-2">
             <MarketSelector showRegionSelect={false} />

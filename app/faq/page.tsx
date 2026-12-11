@@ -33,7 +33,7 @@ export default function FaqPage() {
             {"Plain-English answers for busy owners."}
           </RevealText>
           <p className="text-sm sm:text-base text-black/65 max-w-2xl mx-auto leading-relaxed font-light">
-            Everything you need to know about how Nexus works, how your team uses it day to day, plans and billing, and optional connected devices.
+            Everything you need to know about how Nexus works for business owners on Cloud, planned team access and permissions on Edge and Enterprise, plans and billing, and optional connected devices.
           </p>
         </div>
       </section>

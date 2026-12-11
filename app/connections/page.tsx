@@ -637,11 +637,16 @@ export default function ConnectionsPage() {
           )}
 
           {/* Single compatibility disclosure */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-white border border-black/6 text-xs text-black/65 leading-relaxed flex items-start gap-3">
-            <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" aria-hidden="true" />
-            <p>
-              <strong>Compatibility &amp; custom connectors:</strong> Everyday integrations are switched on during onboarding. If your business relies on a custom database, industry-specific software, or private API, a Westside Union DevOps engineer scopes and builds the connector with you.
-            </p>
+          <div className="p-4 sm:p-5 rounded-2xl bg-white border border-black/6 text-xs text-black/65 leading-relaxed space-y-2.5">
+            <div className="flex items-start gap-3">
+              <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" aria-hidden="true" />
+              <p>
+                <strong>Composio integrations &amp; compatibility:</strong> Nexus uses Composio as its preferred external integration provider behind Nexus-governed tool and permission controls. Everyday integrations are configured during onboarding, and custom connectors can be scoped with a Westside Union engineer. Not all third-party software or Composio toolkits support every requested function; exact actions are confirmed before setup.
+              </p>
+            </div>
+            <div className="pl-7 pt-2 border-t border-black/5 text-[11px] text-black/55">
+              <strong>Team tool permissions (Planned · Edge &amp; Enterprise):</strong> On Nexus Cloud, connected tools run through the primary business-owner account. On Nexus Edge and Enterprise, owners are planned to control which employees can access specific connected applications and actions. Customer voice reception remains a separate, scope-dependent capability—callers do not become authorized employee accounts.
+            </div>
           </div>
         </div>
       </section>

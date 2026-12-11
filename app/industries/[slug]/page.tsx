@@ -130,8 +130,191 @@ export default async function IndustryDetailPage({
         </div>
       </section>
 
+      {/* ── 1B. OPERATIONAL CHALLENGE, TIER BREAKDOWN & TEAM PERMISSIONS ─────── */}
+      <section className="py-20 px-6 md:px-12 lg:px-20 bg-nx-alt border-b border-black/6">
+        <div className="max-w-6xl mx-auto space-y-10">
+          {/* 1. Real Operational Challenge */}
+          <div className="rounded-2xl bg-white border border-black/7 p-6 sm:p-8 shadow-2xs space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <Tag>THE OPERATIONAL CHALLENGE</Tag>
+              <span className="text-[10px] font-mono uppercase tracking-wider text-black/45">
+                {industry.name}
+              </span>
+            </div>
+            <p className="text-sm sm:text-base text-nx-ink/85 leading-relaxed max-w-4xl">
+              {industry.operationalChallenge}
+            </p>
+          </div>
+
+          {/* 2–4. Cloud (Owner) vs. Edge (Team) vs. Enterprise (Multi-Site) */}
+          <div className="space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div>
+                <Tag>OWNER &amp; TEAM EXPERIENCES</Tag>
+                <h2
+                  className="text-2xl sm:text-3xl font-light text-nx-ink tracking-tight mt-2"
+                  style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}
+                >
+                  Start with the owner. Extend to the team as you grow.
+                </h2>
+              </div>
+              <span className="text-[11px] font-mono text-black/50">
+                Illustrative configurations · Team access planned for Edge &amp; Enterprise
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+              {/* Cloud */}
+              <div className="rounded-2xl bg-white border border-black/7 p-6 flex flex-col justify-between gap-4 shadow-2xs">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-pixel text-[11px] tracking-widest text-black/50 uppercase">
+                      NEXUS CLOUD
+                    </span>
+                    <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/70 font-medium">
+                      For the Owner
+                    </span>
+                  </div>
+                  <h3 className="text-base font-medium text-nx-ink">
+                    One business-owner account
+                  </h3>
+                  <p className="text-xs sm:text-sm text-black/68 leading-relaxed">
+                    {industry.tierScenarios.cloud}
+                  </p>
+                </div>
+                <p className="text-[11px] text-black/50 pt-3 border-t border-black/6">
+                  No employee logins on Cloud · Upgrade to Edge or Enterprise anytime
+                </p>
+              </div>
+
+              {/* Edge */}
+              <div className="rounded-2xl bg-white border border-nx-accent/30 p-6 flex flex-col justify-between gap-4 shadow-xs">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-pixel text-[11px] tracking-widest text-nx-accent uppercase font-semibold">
+                      NEXUS EDGE
+                    </span>
+                    <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-nx-accent-soft text-nx-accent border border-nx-accent/25 font-medium">
+                      For the Team · Planned
+                    </span>
+                  </div>
+                  <h3 className="text-base font-medium text-nx-ink">
+                    Authorized staff with owner-defined roles
+                  </h3>
+                  <p className="text-xs sm:text-sm text-black/72 leading-relaxed">
+                    {industry.tierScenarios.edge}
+                  </p>
+                </div>
+                <p className="text-[11px] text-nx-accent/85 pt-3 border-t border-black/6 font-medium">
+                  Hosted by Westside Union · Dedicated capacity + planned role permissions
+                </p>
+              </div>
+
+              {/* Enterprise */}
+              <div className="rounded-2xl bg-white border border-black/7 p-6 flex flex-col justify-between gap-4 shadow-2xs">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-pixel text-[11px] tracking-widest text-black/50 uppercase">
+                      NEXUS ENTERPRISE
+                    </span>
+                    <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-nx-alt text-black/70 border border-black/10 font-medium">
+                      Multi-Site · Planned
+                    </span>
+                  </div>
+                  <h3 className="text-base font-medium text-nx-ink">
+                    Departments, branches &amp; custom scope
+                  </h3>
+                  <p className="text-xs sm:text-sm text-black/68 leading-relaxed">
+                    {industry.tierScenarios.enterprise}
+                  </p>
+                </div>
+                <p className="text-[11px] text-black/50 pt-3 border-t border-black/6">
+                  Includes Edge team access + advanced organizational governance
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* 5. Realistic Employee Permissions Example */}
+          <div className="rounded-2xl bg-white border border-black/8 p-6 sm:p-8 shadow-2xs space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-black/6">
+              <div>
+                <span className="text-[10px] font-mono uppercase tracking-widest text-nx-accent font-semibold block mb-1">
+                  ILLUSTRATIVE PERMISSIONS CONFIGURATION
+                </span>
+                <h3 className="text-lg sm:text-xl font-medium text-nx-ink">
+                  {industry.permissionExample.title}
+                </h3>
+              </div>
+              <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-nx-accent-soft text-nx-accent border border-nx-accent/20 self-start sm:self-center">
+                Planned · Edge &amp; Enterprise
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {industry.permissionExample.roles.map((r) => (
+                <div
+                  key={r.role}
+                  className="rounded-xl bg-nx-alt border border-black/6 p-4 flex flex-col justify-between gap-3"
+                >
+                  <div className="space-y-2.5">
+                    <h4 className="text-sm font-medium text-nx-ink">{r.role}</h4>
+                    <div className="space-y-1">
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-800 font-semibold block">
+                        Permitted Scope
+                      </span>
+                      <p className="text-xs text-black/75 leading-relaxed">{r.allowed}</p>
+                    </div>
+                  </div>
+                  <div className="pt-2.5 border-t border-black/6 space-y-1">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-amber-800 font-semibold block">
+                      Restricted / Approval Required
+                    </span>
+                    <p className="text-xs text-black/65 leading-relaxed">{r.restricted}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {industry.permissionExample.note && (
+              <div className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80 text-xs text-amber-950 leading-relaxed">
+                <strong>Important Boundary:</strong> {industry.permissionExample.note}
+              </div>
+            )}
+
+            <p className="text-[11px] text-black/50 leading-relaxed">
+              Illustrative configuration only—not a depiction of an existing deployment or guaranteed outcome. Multi-user team permissions are planned for Nexus Edge and Enterprise and are enforced by Nexus policy controls rather than prompt instructions alone.
+            </p>
+          </div>
+
+          {/* 6. Product-Tier CTA Bar */}
+          <div className="rounded-2xl bg-nx-accent-soft/65 border border-nx-accent/20 p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div className="space-y-1">
+              <h3 className="text-base sm:text-lg font-medium text-nx-ink">
+                {industry.tierCta.headline}
+              </h3>
+              <p className="text-xs text-black/65">{industry.tierCta.recommendedPath}</p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <Link
+                href="/nexus-edge"
+                className="px-5 py-2.5 rounded-xl bg-nx-accent text-nx-accent-text text-[11px] font-medium uppercase tracking-wider hover:bg-nx-accent-hover transition-colors shadow-xs"
+              >
+                Explore Nexus Edge →
+              </Link>
+              <Link
+                href="/pricing"
+                className="px-5 py-2.5 rounded-xl bg-white border border-black/15 text-nx-ink text-[11px] font-medium uppercase tracking-wider hover:border-black/35 transition-colors"
+              >
+                Compare Cloud &amp; Edge
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ── 2. THREE REAL-WORLD CASES (PROBLEM → HELP → BENEFIT) ────────────── */}
-      <section id="cases" className="py-24 px-6 md:px-12 lg:px-20 bg-nx-alt border-b border-black/6">
+      <section id="cases" className="py-24 px-6 md:px-12 lg:px-20 bg-white border-b border-black/6">
         <div className="max-w-6xl mx-auto space-y-12">
           <div className="max-w-3xl space-y-3">
             <PixelIcon type="workflow" size={40} />

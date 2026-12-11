@@ -29,7 +29,7 @@ export default function IndustriesIndexPage() {
             Solutions that make sense for your business.
           </h1>
           <p className="text-sm sm:text-base text-black/65 max-w-2xl mx-auto leading-relaxed font-light">
-            Every industry has its own challenges, but the goal is familiar: less time on repetitive work, clearer information, and better service. Explore how Nexus could help with the work you do every day.
+            Nexus Cloud helps the business owner stay ahead of everyday workflows, while planned team access on Nexus Edge and Enterprise extends scoped assistance to authorized staff. Explore how Nexus fits your industry.
           </p>
         </div>
       </section>

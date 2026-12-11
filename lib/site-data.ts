@@ -35,24 +35,24 @@ export const PACKAGES: Record<"cloud" | "edge" | "custom", PlanData> = {
     priceDisplay: "From CAD $99",
     priceSubtext: "/month",
     onboardingLabel: "No mandatory setup fee · Standard onboarding included",
-    tagline: "A simpler way to put Nexus to work.",
+    tagline: "Managed AI assistance for the business owner.",
     description:
-      "A managed starting point for businesses ready to spend less time on repetitive work. Standard onboarding is included; optional assisted setup is available by quote.",
+      "One primary business-owner account for everyday workflows, shift notes, and approved connections. Standard onboarding is included; no employee logins. Upgrade to Edge or Enterprise anytime.",
     compactBullets: [
-      "Main Nexus business assistant",
-      "Supported everyday workflows & follow-ups",
-      "Standard guided onboarding included",
-      "Compatible integrations subject to scope",
+      "One primary business-owner account (no employee logins)",
+      "Managed AI workflows, shift notes & approved connections",
+      "Standard guided onboarding included ($0 mandatory setup)",
+      "Upgrade anytime to Edge or Enterprise for team access",
     ],
     fullFeatures: [
-      { text: "Main Nexus business assistant" },
-      { text: "Supported everyday workflows and task organization" },
+      { text: "One primary business-owner account with managed AI assistance" },
+      { text: "Supported everyday workflows, shift notes, and owner-shared instructions" },
       { text: "Standard guided onboarding included (no mandatory setup fee)" },
       { text: "Optional hands-on assisted setup available by quote" },
       { text: "Compatible integrations subject to confirmed scope" },
-      { text: "Management and support appropriate to plan" },
+      { text: "No employee invitations or individual staff accounts (upgradeable to Edge or Enterprise)" },
     ],
-    note: "No mandatory setup fee. Standard onboarding is included; optional assisted setup is available by quote. Included usage and integrations are subject to confirmed scope.",
+    note: "Nexus Cloud includes one primary business-owner account and does not include employee logins or staff-specific permissions. Standard onboarding is included; optional assisted setup is available by quote.",
     ctaText: "Get Started",
     ctaHref: "#contact",
   },
@@ -66,24 +66,24 @@ export const PACKAGES: Record<"cloud" | "edge" | "custom", PlanData> = {
     priceDisplay: "From CAD $499",
     priceSubtext: "/month",
     onboardingLabel: "One-time setup fee applies: CAD $1,499",
-    tagline: "More room for the work your business depends on.",
+    tagline: "Dedicated capacity and governed team access for growing businesses.",
     description:
-      "A managed service designed for businesses that need more dedicated capacity, deeper workflow setup and closer operational support — hosted and managed by Westside Union.",
+      "Hosted and managed by Westside Union for businesses needing dedicated capacity, deeper workflow setup, and planned multi-user employee access with owner-controlled roles and permissions.",
     compactBullets: [
       "Dedicated managed capacity hosted by Westside Union",
-      "Tailored workflow setup and business configuration",
-      "Supported business integrations and workflows",
-      "Plan-specific operational support and management",
+      "Optional employee AI accounts & owner-managed roles (Planned)",
+      "Per-employee data, tool & approval permissions (Planned)",
+      "Tailored workflow setup & priority operational support",
     ],
     fullFeatures: [
       { text: "Dedicated managed capacity hosted and maintained by Westside Union", highlight: true },
-      { text: "Tailored setup around your business workflows", highlight: true },
-      { text: "Supported business integrations and multi-step coordination", highlight: true },
-      { text: "Plan-specific operational support and ongoing management" },
-      { text: "Proactive monitoring, updates, and infrastructure care" },
-      { text: "Clear approval boundaries and business activity summaries" },
+      { text: "Optional multi-user employee AI access with separate identities & conversation boundaries (Planned)", highlight: true },
+      { text: "Owner-controlled staff invitations, roles, and per-tool / Composio permissions (Planned)", highlight: true },
+      { text: "Custom employee action & management approval policies (Planned)", highlight: true },
+      { text: "Tailored setup around your business workflows and supported integrations" },
+      { text: "Proactive monitoring, updates, and priority operational support" },
     ],
-    note: "Nexus Edge infrastructure is hosted and managed by Westside Union. One-time setup fee applies separately from recurring monthly or annual service.",
+    note: "Nexus Edge infrastructure is hosted and managed by Westside Union (no on-site hardware required). Multi-user employee accounts and role-based permissions are planned and currently in development. One-time setup fee applies separately from recurring monthly or annual service.",
     ctaText: "Talk to Us",
     ctaHref: "/nexus-edge",
   },
@@ -97,24 +97,24 @@ export const PACKAGES: Record<"cloud" | "edge" | "custom", PlanData> = {
     priceDisplay: "Custom quote",
     priceSubtext: "Scoped to your organization",
     onboardingLabel: "Mandatory one-time implementation fee, quoted separately",
-    tagline: "Built around your organization.",
+    tagline: "Governed AI built around your organization.",
     description:
-      "Custom workflows, integrations, operational needs and managed infrastructure shaped around your agreed scope.",
+      "Includes Edge team-access capabilities plus planned department and location-specific permissions, multi-site approval hierarchies, and custom integrations shaped around your agreement.",
     compactBullets: [
-      "Custom workflows and system integrations",
-      "Multi-team or multi-location design",
-      "Tailored managed infrastructure options",
-      "Implementation and governance options",
+      "Includes Edge employee access & role permissions (Planned)",
+      "Advanced department & location-specific policies (Planned)",
+      "Multi-location operations & complex approval hierarchies",
+      "Custom workflows, integrations & deployment options",
     ],
     fullFeatures: [
-      { text: "Custom business workflows and integrations" },
-      { text: "Multi-team or multi-location operational design" },
+      { text: "Includes Nexus Edge multi-user employee access and role permissions (Planned)", highlight: true },
+      { text: "Advanced organizational roles, department permissions, and location-specific access (Planned)", highlight: true },
+      { text: "Support for larger organizations, multi-location businesses, and complex approval hierarchies" },
+      { text: "Custom business workflows, Composio and bespoke integrations per agreement" },
       { text: "Tailored managed infrastructure scoped to your organization" },
-      { text: "Advanced permissions, governance, and approval options" },
-      { text: "Custom reporting and executive summaries" },
-      { text: "Dedicated implementation and ongoing service plan" },
+      { text: "Dedicated implementation, governance options, and executive reporting" },
     ],
-    note: "All Enterprise plans and one-time implementation fees are scoped and quoted around your organization's confirmed requirements.",
+    note: "All Enterprise plans and one-time implementation fees are scoped and quoted around your organization's confirmed requirements. Multi-user team management and advanced organizational permissions are planned and currently in development.",
     ctaText: "Contact Sales",
     ctaHref: "#contact",
   },
@@ -296,10 +296,10 @@ export const ADD_ON_CATEGORIES: AddOnCategory[] = [
         desc: "Separate operating hours, address, and localized knowledge",
       },
       {
-        name: "Specialized assistant",
+        name: "Specialized AI workflow",
         price: "From CAD $79/month",
         type: "monthly",
-        desc: "Dedicated internal-only assistant for staff coordination",
+        desc: "Dedicated specialist AI workflow for a focused business function (owner-scoped on Cloud; employee accounts require Edge or Enterprise)",
       },
       {
         name: "Custom workflow build",
@@ -3414,6 +3414,12 @@ export interface IndustryCase {
   img: string
 }
 
+export interface IndustryPermissionRole {
+  role: string
+  allowed: string
+  restricted: string
+}
+
 export interface IndustryDetail {
   slug: string
   name: string
@@ -3424,6 +3430,22 @@ export interface IndustryDetail {
   heroH1: string
   heroLead: string
   coverImg: string
+  operationalChallenge: string
+  tierScenarios: {
+    cloud: string
+    edge: string
+    enterprise: string
+  }
+  permissionExample: {
+    title: string
+    roles: IndustryPermissionRole[]
+    note?: string
+  }
+  tierCta: {
+    headline: string
+    recommendedPath: string
+    edgeHref?: string
+  }
   cases: IndustryCase[]
   illustrativeExchange: {
     owner: string
@@ -3439,15 +3461,49 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     slug: "restaurants",
     name: "Restaurants & Hospitality",
     shortName: "Restaurants & Cafés",
-    cardHeadline: "From customer requests to daily priorities, keep busy teams moving.",
+    cardHeadline: "From owner-managed daily summaries to role-scoped floor and manager workflows.",
     cardOutcome:
-      "Nexus helps handle customer inquiries, review replies, follow-ups and approved social promotions while you focus on serving guests.",
+      "Start with Cloud for booking inquiries, closing summaries, and review drafts—or extend to hosts and managers with planned Edge & Enterprise permissions.",
     cardCta: "See How Nexus Helps",
     heroH1: "More time for guests. Less time managing the busywork.",
     heroLead:
-      "Restaurants move quickly. Nexus can help owners and managers organize everyday information, customer communication and tasks without making the technology another job.",
+      "Restaurants move quickly. Nexus Cloud helps the owner stay on top of inquiries, reviews, and closing summaries—while planned team access on Nexus Edge and Enterprise extends scoped assistance to hosts, managers, and multiple locations.",
     coverImg: "/images/industry-restaurants.png",
     delay: 0,
+    operationalChallenge:
+      "Guest inquiries, reservation changes, shift handovers, and online reviews arrive continuously across busy service windows—while financial records, payroll, and refund approvals must stay tightly controlled by ownership.",
+    tierScenarios: {
+      cloud:
+        "The business owner receives booking and catering inquiries, closing summaries, review response drafts, and reminders—and can prepare shift notes to share with staff.",
+      edge:
+        "The host checks reservations and guest notes, the manager receives operational handovers and shift checklists, and the owner retains exclusive control over financial data, payroll, and sensitive actions like refunds.",
+      enterprise:
+        "Multi-location restaurant groups coordinate branch and department managers within their authorized scopes, with executive rollups for ownership.",
+    },
+    permissionExample: {
+      title: "Illustrative Hospitality Permission Setup (Planned · Edge & Enterprise)",
+      roles: [
+        {
+          role: "Host",
+          allowed: "Check tonight's reservations, party notes, and table availability via connected booking tools.",
+          restricted: "No access to payroll, daily revenue totals, vendor invoices, or refund actions.",
+        },
+        {
+          role: "Shift Manager",
+          allowed: "Review operational handovers, open shift checklists, and guest issue summaries.",
+          restricted: "Issuing customer refunds or changing pricing/policies requires owner approval.",
+        },
+        {
+          role: "Owner",
+          allowed: "Full visibility across financial summaries, connected POS/accounting records, staff roles, and final approvals.",
+          restricted: "Sets and updates all team permission policies.",
+        },
+      ],
+    },
+    tierCta: {
+      headline: "Start with Cloud for the owner, or plan Edge for your dining-room team.",
+      recommendedPath: "Single-owner oversight on Nexus Cloud · Host & manager team access planned on Nexus Edge",
+    },
     cases: [
       {
         title: "Customer questions and follow-ups",
@@ -3488,15 +3544,49 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     slug: "automotive",
     name: "Automotive & Dealerships",
     shortName: "Dealerships",
-    cardHeadline: "Keep leads, customer questions and follow-ups from getting lost.",
+    cardHeadline: "Keep leads, test drives, and service follow-ups organized—from owner to showroom floor.",
     cardOutcome:
-      "Nexus helps dealership teams manage inquiries, organize leads and keep service or sales follow-ups on track when connected to the right systems.",
+      "Cloud keeps owner-managed inquiries and follow-ups moving; planned Edge & Enterprise access separates sales reps, service advisors, and management.",
     cardCta: "See How Nexus Helps",
     heroH1: "Keep every opportunity moving.",
     heroLead:
-      "Customers ask questions at all hours. Nexus can help dealership teams manage inquiries, organize leads and keep follow-ups on track when connected to the right systems.",
+      "Car buyers and service customers reach out at all hours. Nexus Cloud helps owners manage inquiries, test-drive requests, and follow-ups—while planned Edge and Enterprise team access gives sales and service staff scoped access without exposing sensitive dealership financials.",
     coverImg: "/images/industry-automotive.png",
     delay: 60,
+    operationalChallenge:
+      "Vehicle inquiries, test-drive requests, and service bay follow-ups get lost between departments, while sensitive customer financing details, margin data, and dealership-wide reporting must remain restricted to management.",
+    tierScenarios: {
+      cloud:
+        "Owner-managed customer inquiries, test-drive requests, and lead follow-ups organized in one primary assistant account.",
+      edge:
+        "Sales representatives access their assigned leads and test-drive schedules, service advisors handle service-related follow-ups, and management controls sensitive customer, financing, and financial information.",
+      enterprise:
+        "Multi-branch dealership groups operate with department-specific and location-specific permissions across sales, service, and regional leadership.",
+    },
+    permissionExample: {
+      title: "Illustrative Dealership Permission Setup (Planned · Edge & Enterprise)",
+      roles: [
+        {
+          role: "Sales Representative",
+          allowed: "View assigned buyer leads, draft follow-ups, and schedule test drives in connected CRM tools.",
+          restricted: "No access to other reps' leads, financing records, dealer margin data, or trade-in approvals.",
+        },
+        {
+          role: "Service Advisor",
+          allowed: "Track service appointment follow-ups, recall reminders, and approved customer status updates.",
+          restricted: "No access to showroom sales pipelines, billing configuration, or dealership financials.",
+        },
+        {
+          role: "General Manager / Owner",
+          allowed: "Full oversight across department summaries, approval policies, and connected DMS/CRM tools.",
+          restricted: "Controls role assignments and approval thresholds.",
+        },
+      ],
+    },
+    tierCta: {
+      headline: "Organize inquiries on Cloud, or scope sales & service roles on Edge.",
+      recommendedPath: "Owner-managed lead follow-up on Nexus Cloud · Sales & service role separation planned on Nexus Edge",
+    },
     cases: [
       {
         title: "New customer inquiries",
@@ -3533,15 +3623,49 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     slug: "home-services",
     name: "Home Services & Trades",
     shortName: "Home Services",
-    cardHeadline: "Respond to new inquiries, coordinate work and follow up more consistently.",
+    cardHeadline: "Capture requests, coordinate field jobs, and protect business finances.",
     cardOutcome:
-      "For plumbers, HVAC companies and field-service teams, Nexus helps capture incoming requests, organize scheduling handoffs and keep quotes visible.",
+      "Cloud helps the owner manage requests, estimates, and scheduling; planned Edge & Enterprise access separates dispatchers, technicians, and ownership.",
     cardCta: "See How Nexus Helps",
     heroH1: "More time on the job. Less time chasing the next one.",
     heroLead:
-      "For plumbers, HVAC companies and field-service teams, missed calls, scattered job notes and inconsistent follow-ups can make a busy day harder than it needs to be.",
+      "For plumbers, HVAC companies, and field-service trades, Nexus Cloud helps the owner manage incoming requests, estimates, and scheduling follow-ups—while planned Edge and Enterprise team access connects dispatchers and technicians without opening sensitive finances.",
     coverImg: "/images/industry-trades.png",
     delay: 120,
+    operationalChallenge:
+      "Job requests arrive while crews are on site, dispatch details get scattered across texts and calendars, and owners need field teams informed without exposing company accounting, pricing margins, or system settings.",
+    tierScenarios: {
+      cloud:
+        "Owner-managed customer requests, estimate follow-ups, and scheduling reminders handled through one primary account, with job summaries the owner can forward to crews.",
+      edge:
+        "Dispatchers coordinate approved jobs and customer ETA updates, technicians access assigned work order details, and the owner retains exclusive control over sensitive finances, pricing rules, and business configuration.",
+      enterprise:
+        "Multi-team field operations coordinate across regions with regional managers, branch-scoped dispatch workflows, and tiered approvals.",
+    },
+    permissionExample: {
+      title: "Illustrative Field-Service Permission Setup (Planned · Edge & Enterprise)",
+      roles: [
+        {
+          role: "Field Technician",
+          allowed: "View assigned work order notes, site addresses, and job checklists for today's route.",
+          restricted: "No access to other crews' schedules, customer billing history, payroll, or estimate pricing rules.",
+        },
+        {
+          role: "Dispatcher",
+          allowed: "Coordinate approved job slots, assign open tickets, and draft customer arrival updates.",
+          restricted: "Discount approvals, invoice adjustments, and accounting tools remain restricted to ownership.",
+        },
+        {
+          role: "Owner",
+          allowed: "Full access to estimates, invoicing tools, financial recaps, and team permission rules.",
+          restricted: "Retains final approval over commercial terms and system configuration.",
+        },
+      ],
+    },
+    tierCta: {
+      headline: "Keep estimates moving on Cloud, or connect dispatch & crews on Edge.",
+      recommendedPath: "Owner-run job capture on Nexus Cloud · Dispatcher & technician access planned on Nexus Edge",
+    },
     cases: [
       {
         title: "New job requests",
@@ -3578,15 +3702,49 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     slug: "professional-services",
     name: "Agencies, Firms & Professional Services",
     shortName: "Professional Services",
-    cardHeadline: "Stay on top of requests, schedules, documents and next steps.",
+    cardHeadline: "Keep client workflows organized while protecting confidential files and commercial decisions.",
     cardOutcome:
-      "Nexus organizes inquiries, action items, meeting recaps, follow-ups and recurring summaries so client work stays focused.",
+      "Cloud handles owner-managed inquiries and meeting summaries; planned Edge & Enterprise access scopes account managers to assigned clients only.",
     cardCta: "See How Nexus Helps",
     heroH1: "Stay on top of the details your clients depend on.",
     heroLead:
-      "Client work should not be interrupted by the administration surrounding it. Nexus helps firms and agencies organize intake, follow-ups, schedules and recurring updates across connected tools.",
+      "Client work shouldn't be buried under administration. Nexus Cloud supports the principal or owner with inquiries, meeting summaries, and follow-ups—while planned Edge and Enterprise access lets account managers work within assigned client scopes while confidential files stay protected.",
     coverImg: "/images/industry-agency.png",
     delay: 180,
+    operationalChallenge:
+      "Agencies and firms juggle concurrent client deliverables, meeting action items, and strict confidentiality boundaries—where staff must access their own accounts without viewing other clients' files or commercial fee terms.",
+    tierScenarios: {
+      cloud:
+        "Owner-managed new client inquiries, meeting summaries, action-item tracking, and administrative follow-ups from one primary account.",
+      edge:
+        "Account managers access their assigned client workflows, meeting recaps, and approved deliverables, while confidential firm records, other client accounts, and commercial decisions remain restricted.",
+      enterprise:
+        "Multi-department agencies and firms enforce practice-group and client-team boundaries with controlled access to client data, connected workspace tools, and partner approvals.",
+    },
+    permissionExample: {
+      title: "Illustrative Agency & Firm Permission Setup (Planned · Edge & Enterprise)",
+      roles: [
+        {
+          role: "Account Manager",
+          allowed: "Summarize meeting notes, track action items, and draft status updates for assigned client accounts only.",
+          restricted: "No access to unassigned client folders, firm billing/retainer margins, or contract approvals.",
+        },
+        {
+          role: "Operations / Project Lead",
+          allowed: "View cross-project timelines, resource checklists, and approved internal workflow status.",
+          restricted: "Commercial proposals, pricing changes, and sensitive client agreements require partner approval.",
+        },
+        {
+          role: "Managing Partner / Owner",
+          allowed: "Full oversight across client workspaces, commercial records, connected tools, and governance rules.",
+          restricted: "Defines client-boundary policies and approval rules.",
+        },
+      ],
+    },
+    tierCta: {
+      headline: "Streamline principal admin on Cloud, or scope account teams on Edge.",
+      recommendedPath: "Owner-managed follow-ups on Nexus Cloud · Assigned client boundaries planned on Nexus Edge",
+    },
     cases: [
       {
         title: "Client intake and follow-ups",
@@ -3625,15 +3783,49 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     slug: "retail",
     name: "Retail & Local Commerce",
     shortName: "Retail",
-    cardHeadline: "Support customer communication, promotions and day-to-day organization.",
+    cardHeadline: "Support shoppers, inventory lookups, and store operations—with clear owner controls.",
     cardOutcome:
-      "Help organize customer questions, draft seasonal promotions and summarize available digital store records.",
+      "Cloud assists the owner with customer inquiries, promos, and sales recaps; planned Edge & Enterprise access extends scoped tools to associates and managers.",
     cardCta: "See How Nexus Helps",
     heroH1: "Make everyday retail work a little lighter.",
     heroLead:
-      "Between helping shoppers in person, answering online questions and planning promotions, retail owners wear every hat. Nexus helps keep daily communication and tasks organized.",
+      "Between helping shoppers in person, answering online questions, and managing stock, retail owners wear every hat. Nexus Cloud supports the owner directly—while planned Edge and Enterprise access gives store associates and managers the exact tools they need without exposing store financials.",
     coverImg: "/images/industry-coffee.png",
     delay: 240,
+    operationalChallenge:
+      "Shoppers ask about stock and hours across channels while floor staff are busy at the counter—and store owners need associates to check inventory without accessing supplier costs, cash-flow reports, or discount overrides.",
+    tierScenarios: {
+      cloud:
+        "Owner-managed customer inquiries, seasonal promotional drafts, review replies, and daily sales summaries from connected digital records.",
+      edge:
+        "Store associates access authorized inventory and product information, managers handle permitted store operations and checklists, and owners retain exclusive access to sensitive financial and accounting data.",
+      enterprise:
+        "Multi-store retail groups operate with branch-level and regional manager permissions across storefronts and inventory systems.",
+    },
+    permissionExample: {
+      title: "Illustrative Retail Store Permission Setup (Planned · Edge & Enterprise)",
+      roles: [
+        {
+          role: "Store Associate",
+          allowed: "Check authorized product stock levels, store policies, and opening/closing checklists.",
+          restricted: "No access to daily margin reports, supplier pricing, payroll, or refund overrides.",
+        },
+        {
+          role: "Store Manager",
+          allowed: "Review daily operational tasks, low-stock alerts, and draft local promotional updates.",
+          restricted: "Vendor purchase orders above threshold and financial exports require owner approval.",
+        },
+        {
+          role: "Owner",
+          allowed: "Full oversight across POS sales recaps, accounting connections, pricing, and staff permissions.",
+          restricted: "Controls all connected store tools and approval limits.",
+        },
+      ],
+    },
+    tierCta: {
+      headline: "Run owner-managed retail ops on Cloud, or empower store staff on Edge.",
+      recommendedPath: "Owner inquiries & sales summaries on Nexus Cloud · Associate & manager scopes planned on Nexus Edge",
+    },
     cases: [
       {
         title: "Customer inquiries and product questions",
@@ -3672,15 +3864,49 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     slug: "barbershops-salons",
     name: "Barbershops & Salons",
     shortName: "Barbershops & Salons",
-    cardHeadline: "An unanswered booking question can become an empty chair.",
+    cardHeadline: "Keep chairs full and schedules clear—while protecting business records.",
     cardOutcome:
-      "Nexus helps answer booking questions, share approved information and prepare social content that keeps your services visible.",
+      "Cloud handles owner-managed bookings and promos; planned Edge & Enterprise access gives reception and stylists scoped schedule views.",
     cardCta: "See How Nexus Helps",
     heroH1: "Keep your chairs full without interrupting your service.",
     heroLead:
-      "When your hands are busy with a client, you can't stop to answer texts or DM inquiries. Nexus helps organize booking questions, reminders and review replies around your shop's schedule.",
+      "When your hands are busy with a client, you can't stop to answer texts or DMs. Nexus Cloud helps shop owners manage booking inquiries and promotions—while planned Edge and Enterprise access lets reception staff and stylists view relevant appointments while business records stay owner-only.",
     coverImg: "/images/industry-barbershop.png",
     delay: 300,
+    operationalChallenge:
+      "Booking questions, reschedules, and walk-in requests arrive mid-service, while multi-chair shops need stylists and reception coordinated without exposing commission splits, payroll, or shop financials.",
+    tierScenarios: {
+      cloud:
+        "Owner-managed booking inquiries, client reminders, cancellation policy replies, and promotional or review drafts in one owner account.",
+      edge:
+        "Reception staff handle permitted appointment lookups and scheduling updates, stylists or barbers view their own relevant schedules, and owners manage restricted business and financial records.",
+      enterprise:
+        "Multi-location salons and barbershop brands coordinate reception and managers with location-specific roles and permissions.",
+    },
+    permissionExample: {
+      title: "Illustrative Salon & Barbershop Permission Setup (Planned · Edge & Enterprise)",
+      roles: [
+        {
+          role: "Stylist / Barber",
+          allowed: "View their own daily appointment schedule, service notes, and booking reminders.",
+          restricted: "No access to other stylists' books, shop revenue reports, commission payroll, or client list exports.",
+        },
+        {
+          role: "Receptionist",
+          allowed: "Check chair availability, share approved booking links, and handle permitted appointment reschedules.",
+          restricted: "No access to shop accounting, pricing changes, or policy exceptions without owner approval.",
+        },
+        {
+          role: "Shop Owner",
+          allowed: "Full oversight across all chairs, POS summaries, marketing drafts, and staff role permissions.",
+          restricted: "Retains control over financial records and business configuration.",
+        },
+      ],
+    },
+    tierCta: {
+      headline: "Manage solo or owner-led bookings on Cloud, or add reception & stylists on Edge.",
+      recommendedPath: "Owner booking & promo support on Nexus Cloud · Reception & stylist schedules planned on Nexus Edge",
+    },
     cases: [
       {
         title: "Booking and walk-in inquiries",
@@ -3717,15 +3943,50 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     slug: "clinics-wellness",
     name: "Clinics & Wellness Practices",
     shortName: "Clinics & Wellness",
-    cardHeadline: "Patient and client questions do not stop when the front desk gets busy.",
+    cardHeadline: "Support front-desk administration with strict non-clinical boundaries.",
     cardOutcome:
-      "Nexus helps with approved administrative FAQs, appointment reminders and follow-ups while sensitive decisions remain with your staff.",
+      "Cloud assists with approved administrative communication and reminders; planned Edge & Enterprise access scopes reception teams to non-clinical scheduling.",
     cardCta: "See How Nexus Helps",
     heroH1: "Support your front desk while keeping care personal.",
     heroLead:
-      "Front-desk teams juggle check-ins, phones and administrative follow-ups all day. Nexus helps handle routine non-clinical questions and reminders so staff can focus on patients and clients in the clinic.",
+      "Front-desk teams juggle check-ins, phones, and administrative follow-ups all day. Nexus Cloud assists the practice owner with approved administrative communication and reminders—while planned Edge and Enterprise access scopes reception staff to authorized non-clinical scheduling, subject to privacy and regulatory review.",
     coverImg: "/images/industry-clinics.png",
     delay: 360,
+    operationalChallenge:
+      "Clinics face heavy routine administrative inquiry volume—hours, parking, intake logistics, and rescheduling—while strict privacy, security, and regulatory boundaries prohibit unrestricted access to patient health records or clinical decisions.",
+    tierScenarios: {
+      cloud:
+        "Owner-managed approved administrative communication, appointment reminders, clinic FAQ responses, and general operational assistance.",
+      edge:
+        "Reception teams access authorized non-clinical scheduling and administrative information within owner-defined boundaries—without unrestricted patient-record access or clinical functionality.",
+      enterprise:
+        "Department and location-level administrative permissions for multi-site practices, subject to appropriate privacy, security, and regulatory assessment before deployment.",
+    },
+    permissionExample: {
+      title: "Illustrative Non-Clinical Administrative Setup (Planned · Edge & Enterprise)",
+      roles: [
+        {
+          role: "Front-Desk Reception",
+          allowed: "Access authorized non-clinical scheduling availability, clinic hours/parking FAQs, and reminder coordination.",
+          restricted: "No unrestricted patient health record access, no clinical advice, and no billing or admin configuration changes.",
+        },
+        {
+          role: "Practice Manager",
+          allowed: "Review administrative inquiry queues, front-desk checklists, and non-clinical operational summaries.",
+          restricted: "Clinical decisions remain strictly with licensed practitioners; system changes require owner approval.",
+        },
+        {
+          role: "Practice Owner / Director",
+          allowed: "Governs approved administrative workflows, non-clinical tool connections, and staff access policies.",
+          restricted: "All workflows remain subject to applicable privacy, security, and regulatory assessment.",
+        },
+      ],
+      note: "Nexus does not provide medical advice, make autonomous clinical decisions, or grant unrestricted access to protected health records. Any healthcare workflow requires explicit privacy, security, and regulatory review.",
+    },
+    tierCta: {
+      headline: "Simplify administrative communication on Cloud, or scope front-desk teams on Edge.",
+      recommendedPath: "Approved admin workflows on Nexus Cloud · Non-clinical reception scopes planned on Nexus Edge",
+    },
     cases: [
       {
         title: "Routine administrative and intake FAQs",
@@ -3765,15 +4026,49 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     slug: "creators-studios",
     name: "Artists, Creators & Studios",
     shortName: "Creators & Studios",
-    cardHeadline: "Creative work should not disappear beneath inquiries and administration.",
+    cardHeadline: "Protect creative focus—from solo artists on Cloud to multi-role studios on Edge.",
     cardOutcome:
-      "Nexus organizes commissions, bookings and client follow-ups while helping prepare portfolio updates and promotional drafts.",
+      "Cloud helps independent artists manage commissions and bookings; planned Edge & Enterprise access lets studio assistants handle checklists while pricing stays restricted.",
     cardCta: "See How Nexus Helps",
     heroH1: "Protect your creative focus from everyday admin.",
     heroLead:
-      "For independent artists, DJs, designers and creative studios, managing booking inquiries, commission specs and release promotions can overtake the creative work itself.",
+      "For independent artists, DJs, designers, and creative studios, managing commissions, bookings, and release prep can overtake creative work. Nexus Cloud supports independent creators directly—while planned Edge and Enterprise access lets studio assistants coordinate production without accessing confidential rates or financials.",
     coverImg: "/images/industry-creators.png",
     delay: 420,
+    operationalChallenge:
+      "Booking inquiries, commission specs, and release schedules pull creators out of the studio—and growing studios need assistants to manage production checklists without exposing confidential client rates, contracts, or studio finances.",
+    tierScenarios: {
+      cloud:
+        "Independent artists and solo creators manage inquiries, commissions, scheduling, and portfolio administration from one primary owner account.",
+      edge:
+        "Studio assistants access assigned bookings, production checklists, and approved client communications, while pricing negotiations, contracts, and confidential business information remain restricted to the principal.",
+      enterprise:
+        "Larger creative studios, labels, and production organizations coordinate multiple departments and locations with scoped team permissions.",
+    },
+    permissionExample: {
+      title: "Illustrative Creative Studio Permission Setup (Planned · Edge & Enterprise)",
+      roles: [
+        {
+          role: "Studio Assistant",
+          allowed: "View assigned booking schedules, production checklists, and draft approved client logistics replies.",
+          restricted: "No access to confidential fee structures, contract terms, studio accounting, or final rate approvals.",
+        },
+        {
+          role: "Production Manager",
+          allowed: "Coordinate multi-project timelines, vendor checklists, and approved release schedules.",
+          restricted: "Commercial agreements, licensing terms, and financial payouts require principal approval.",
+        },
+        {
+          role: "Artist / Studio Principal",
+          allowed: "Full oversight across commissions, rate cards, connected tools, and team access boundaries.",
+          restricted: "Controls all client pricing and final creative/commercial approvals.",
+        },
+      ],
+    },
+    tierCta: {
+      headline: "Run solo studio admin on Cloud, or bring studio assistants into Edge.",
+      recommendedPath: "Independent creator ops on Nexus Cloud · Scoped studio assistant access planned on Nexus Edge",
+    },
     cases: [
       {
         title: "Commission and project inquiries",
@@ -3870,7 +4165,15 @@ export const HOMEPAGE_FAQS: FaqItemData[] = [
     isHomepageTop3: true,
     question: "What is the difference between Cloud, Edge and Enterprise?",
     answer:
-      "Cloud is an approachable managed starting point. Edge provides more dedicated managed capacity and tailored setup. Enterprise is designed around an agreed scope for larger or more complex organizations.",
+      "Nexus Cloud provides one primary business-owner account for everyday workflows and approved connections (no employee logins). Nexus Edge adds dedicated hosted capacity, deeper workflow setup, and planned multi-user employee access with owner-managed roles and permissions. Nexus Enterprise builds on Edge with planned department and location-specific policies, multi-site governance, and custom integrations scoped to your organization.",
+  },
+  {
+    id: "can-employees-have-accounts",
+    category: "Plans & Billing",
+    isHomepageTop3: true,
+    question: "Can my employees have their own Nexus accounts?",
+    answer:
+      "Employee AI accounts and role-based permissions are a planned capability exclusive to Nexus Edge and Nexus Enterprise (currently in development). Nexus Cloud includes one primary business-owner account only—though Cloud can still help the owner draft shift notes, instructions, and communications to share with staff. You can upgrade from Cloud to Edge or Enterprise as your team needs grow.",
   },
   {
     id: "is-there-a-setup-fee",
@@ -3977,7 +4280,29 @@ export const ALL_FAQS: FaqItemData[] = [
     isHomepageTop3: true,
     question: "What is the difference between Cloud, Edge and Enterprise?",
     answer:
-      "Cloud is an approachable managed starting point. Edge provides more dedicated managed capacity and tailored setup. Enterprise is designed around an agreed scope for larger or more complex organizations.",
+      "Nexus Cloud provides one primary business-owner account for everyday workflows and approved connections (no employee logins). Nexus Edge adds dedicated hosted capacity, deeper workflow setup, and planned multi-user employee access with owner-managed roles and permissions. Nexus Enterprise builds on Edge with planned department and location-specific policies, multi-site governance, and custom integrations scoped to your organization.",
+  },
+  {
+    id: "can-employees-have-accounts",
+    category: "Plans & Billing",
+    isHomepageTop3: true,
+    question: "Can my employees have their own Nexus accounts?",
+    answer:
+      "Employee AI accounts and role-based permissions are a planned capability exclusive to Nexus Edge and Nexus Enterprise (currently in development). Nexus Cloud includes one primary business-owner account only—though Cloud can still prepare shift notes, checklists, and updates for the owner to distribute. Separate from human employee accounts, all plans use specialist AI workflows behind the scenes to organize tasks.",
+  },
+  {
+    id: "how-team-permissions-work",
+    category: "Using Nexus",
+    question: "How will team permissions work on Nexus Edge and Enterprise?",
+    answer:
+      "Planned team access on Edge and Enterprise is designed around three layers enforced by Nexus itself—not just by asking the AI to follow instructions: (1) Data Permissions controlling which records an employee can see, (2) Connector & Tool Permissions controlling which Composio-connected apps and actions they can use, and (3) Action & Approval Permissions defining what staff can do independently, what requires manager or owner approval, and what is restricted.",
+  },
+  {
+    id: "team-access-hardware-or-voice",
+    category: "Tools & Devices",
+    question: "Do I need Nexus Sense, Nexus Bot, local hardware, or voice reception for team access?",
+    answer:
+      "No. Planned team access is a software capability for hosted Nexus Edge and Enterprise—it does not require on-site computing hardware, Nexus Sense, Nexus Bot, or voice reception. Customer voice reception and phone handling are separate, scope-dependent capabilities; a customer calling your business never becomes an authorized employee account.",
   },
   {
     id: "is-there-a-setup-fee",

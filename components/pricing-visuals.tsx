@@ -28,7 +28,7 @@ export function PricingTierArchitectureVisual() {
       borderTint: "border-cyan-200/70",
       barColor: "bg-cyan-600",
       capacityPct: 35,
-      nodes: ["1 Main Assistant", "Standard Onboarding", "Everyday Workflows", "Core Channels"],
+      nodes: ["1 Owner Account", "Standard Onboarding", "Everyday Workflows", "Core Channels"],
       architectureLabel: "Managed Shared Cloud Environment",
       emblem: <NexusCloudEmblem className="w-11 h-11" />,
     },
@@ -46,7 +46,7 @@ export function PricingTierArchitectureVisual() {
       borderTint: "border-emerald-200/70",
       barColor: "bg-emerald-600",
       capacityPct: 75,
-      nodes: ["Dedicated Instance", "Tailored Workflow Mapping", "Higher Daily Volume", "Priority Support"],
+      nodes: ["Dedicated Instance", "Employee Access (Planned)", "Role Permissions (Planned)", "Priority Support"],
       architectureLabel: "Dedicated Managed Environment · Hosted by Westside Union",
       emblem: <NexusEdgeEmblem className="w-11 h-11" />,
     },
@@ -61,7 +61,7 @@ export function PricingTierArchitectureVisual() {
       borderTint: "border-purple-200/70",
       barColor: "bg-nx-accent",
       capacityPct: 100,
-      nodes: ["Multi-Location Rollup", "Custom API & POS Sync", "Role-Based Governance", "Dedicated Account Team"],
+      nodes: ["Multi-Location Rollup", "Dept. & Site Policies (Planned)", "Custom API & POS Sync", "Dedicated Account Team"],
       architectureLabel: "Custom Multi-Site Architecture · Managed by Westside Union",
       emblem: <NexusEnterpriseEmblem className="w-11 h-11" />,
     },
@@ -209,6 +209,27 @@ const CheckBadge = () => (
 
 const DashBadge = () => <span className="text-black/25 font-mono text-xs">—</span>
 
+const StatusPill = ({
+  label,
+  tone = "neutral",
+}: {
+  label: string
+  tone?: "included" | "planned" | "muted" | "neutral"
+}) => {
+  const styles = {
+    included: "bg-emerald-50 text-emerald-800 border-emerald-200/70 font-medium",
+    planned: "bg-nx-accent-soft text-nx-accent border-nx-accent/25 font-medium",
+    muted: "bg-black/3 text-black/45 border-black/8",
+    neutral: "bg-nx-alt text-black/70 border-black/10",
+  }[tone]
+
+  return (
+    <span className={`inline-block text-[11px] px-2.5 py-0.5 rounded-full border leading-snug ${styles}`}>
+      {label}
+    </span>
+  )
+}
+
 export function PlanComparisonVisual() {
   const { regionalPricing } = useMarket()
   const edgeSetupDisplay =
@@ -217,6 +238,54 @@ export function PlanComparisonVisual() {
       : "US$1,199 one-time"
 
   const rows: { label: string; cells: React.ReactNode[] }[] = [
+    {
+      label: "Owner AI access",
+      cells: [
+        <StatusPill key="c" label="Included" tone="included" />,
+        <StatusPill key="e" label="Included" tone="included" />,
+        <StatusPill key="n" label="Included" tone="included" />,
+      ],
+    },
+    {
+      label: "Employee AI accounts",
+      cells: [
+        <StatusPill key="c" label="Not included" tone="muted" />,
+        <StatusPill key="e" label="Planned" tone="planned" />,
+        <StatusPill key="n" label="Planned" tone="planned" />,
+      ],
+    },
+    {
+      label: "Owner-managed roles",
+      cells: [
+        <StatusPill key="c" label="Not included" tone="muted" />,
+        <StatusPill key="e" label="Planned" tone="planned" />,
+        <StatusPill key="n" label="Planned" tone="planned" />,
+      ],
+    },
+    {
+      label: "Individual tool permissions",
+      cells: [
+        <StatusPill key="c" label="Not included" tone="muted" />,
+        <StatusPill key="e" label="Planned" tone="planned" />,
+        <StatusPill key="n" label="Planned" tone="planned" />,
+      ],
+    },
+    {
+      label: "Custom employee approval policies",
+      cells: [
+        <StatusPill key="c" label="Not included" tone="muted" />,
+        <StatusPill key="e" label="Planned" tone="planned" />,
+        <StatusPill key="n" label="Planned" tone="planned" />,
+      ],
+    },
+    {
+      label: "Department/location-specific policies",
+      cells: [
+        <StatusPill key="c" label="Not included" tone="muted" />,
+        <StatusPill key="e" label="Scope-dependent" tone="neutral" />,
+        <StatusPill key="n" label="Planned advanced" tone="planned" />,
+      ],
+    },
     {
       label: "Mandatory setup fee",
       cells: [
@@ -300,6 +369,9 @@ export function PlanComparisonVisual() {
           ))}
         </div>
       </div>
+      <p className="text-[11px] text-black/55 leading-relaxed px-1">
+        <strong>Team access availability:</strong> Multi-user employee accounts, owner-managed roles, and per-tool or approval policies are planned exclusively for Nexus Edge and Enterprise and are currently in development. Nexus Cloud is a single business-owner account.
+      </p>
       <p className="text-[11px] text-black/55 leading-relaxed px-1">
         With an eligible private on-site setup (separately assessed where supported), supported Nexus tasks can run within your business without relying on a continuous internet connection. Standard hosted plans operate online, and features requiring external services or cloud connections always need internet access.
       </p>
@@ -532,14 +604,14 @@ export function UpgradePathVisual() {
     {
       name: "Nexus Cloud",
       price: `From ${regionalPricing.cloud.priceDisplay}/mo`,
-      sub: "Start with 1 core workflow & $0 mandatory setup",
+      sub: "1 business-owner account, core workflows & $0 mandatory setup",
       emblem: <NexusCloudEmblem className="w-10 h-10" />,
       dots: 2,
     },
     {
       name: "Nexus Edge",
       price: `${regionalPricing.edge.priceDisplay}/mo`,
-      sub: "Dedicated capacity & deeper workflow setup",
+      sub: "Dedicated hosted capacity & planned multi-user team access",
       emblem: <NexusEdgeEmblem className="w-10 h-10" />,
       dots: 4,
       featured: true,
@@ -547,7 +619,7 @@ export function UpgradePathVisual() {
     {
       name: "Nexus Enterprise",
       price: "Custom Quote",
-      sub: "Multi-location & custom operational scope",
+      sub: "Multi-location scope & planned department/site governance",
       emblem: <NexusEnterpriseEmblem className="w-10 h-10" />,
       dots: 5,
     },

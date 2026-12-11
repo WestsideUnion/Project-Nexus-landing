@@ -167,6 +167,26 @@ export function IndustryQuickPreviewModal({
 
         {/* Alternating Visual Scenario Cards */}
         <div className="p-6 space-y-4">
+          {/* Cloud vs. Edge Quick Summary */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="rounded-xl bg-white border border-black/7 p-4 space-y-1.5 shadow-2xs">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-800 font-semibold block">
+                Nexus Cloud · For the Owner
+              </span>
+              <p className="text-xs text-black/72 leading-relaxed">
+                {industry.tierScenarios.cloud}
+              </p>
+            </div>
+            <div className="rounded-xl bg-nx-accent-soft/60 border border-nx-accent/20 p-4 space-y-1.5 shadow-2xs">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-nx-accent font-semibold block">
+                Edge &amp; Enterprise · For the Team (Planned)
+              </span>
+              <p className="text-xs text-black/75 leading-relaxed">
+                {industry.tierScenarios.edge}
+              </p>
+            </div>
+          </div>
+
           {industry.cases.map((c, i) => {
             const imgLeft = i % 2 === 0
             return (

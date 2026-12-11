@@ -21,6 +21,7 @@ import { NexusCloudEmblem, NexusEdgeEmblem, NexusEnterpriseEmblem } from "@/comp
 import { ClientLogosSection } from "@/components/client-logos-section"
 import { NexusEcosystemSection } from "@/components/nexus-visuals/nexus-ecosystem-section"
 import { NexusTeamInfographic } from "@/components/nexus-visuals/nexus-team-infographic"
+import { NexusTeamAccessSection } from "@/components/nexus-visuals/nexus-team-access-section"
 import { NexusWorkflowInfographic, NexusMultiLocationInfographic } from "@/components/nexus-visuals/nexus-workflow-infographic"
 import { IndustryQuickPreviewModal } from "@/components/industry-quick-preview"
 import { useMarket } from "@/components/market-provider"
@@ -228,7 +229,10 @@ export default function HomePage() {
                 {"One assistant to talk to. Specialist workflows behind it."}
               </RevealText>
               <p className="mt-4 text-sm sm:text-base text-black/68 leading-relaxed max-w-xl">
-                You message a single Nexus assistant in WhatsApp, SMS, or Slack—while Nexus also handles inbound and outbound customer voice calls. Behind the scenes, Nexus routes each request to specialist workflows configured around your tools, plan, and approval rules.
+                You message a single Nexus assistant in WhatsApp, SMS, or Slack—while optional voice reception can handle customer calls separately. Behind the scenes, Nexus routes each request to specialist AI workflows configured around your tools, plan, and approval rules.
+              </p>
+              <p className="mt-2.5 text-xs text-black/55 leading-relaxed max-w-xl">
+                These specialist AI workflows work behind the scenes on every plan. Separate human employee accounts with individual permissions are a planned capability exclusive to Nexus Edge and Enterprise.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0 self-start lg:self-auto">
@@ -403,6 +407,9 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ── 6B. TEAM ACCESS & PERMISSIONS (EDGE & ENTERPRISE) ──────────────── */}
+      <NexusTeamAccessSection />
+
       {/* ── 7. FIND THE RIGHT WAY TO WORK WITH NEXUS (PLANS) ────────────────── */}
       <section id="pricing" className="py-24 px-6 md:px-12 lg:px-20 border-t border-black/6 bg-white">
         <div className="max-w-6xl mx-auto">
@@ -413,7 +420,7 @@ export default function HomePage() {
               {"Find the right way to work with Nexus."}
             </RevealText>
             <p className="mt-3 text-xs sm:text-sm text-black/60 max-w-xl leading-relaxed">
-              Start with Cloud, explore the greater flexibility of Edge, or create an Enterprise solution around your organization. Choose the service approach that suits your work today.
+              Nexus Cloud is built for the business owner. Nexus Edge and Enterprise are designed to extend governed AI assistance to your authorized team—with dedicated capacity and custom scope as you grow.
             </p>
             <div className="mt-4">
               <MarketSelector showRegionSelect={false} />
@@ -447,7 +454,7 @@ export default function HomePage() {
                   {PACKAGES.cloud.tagline}
                 </p>
                 <p className="text-xs text-black/60 mb-4 leading-relaxed">
-                  A managed starting point for businesses ready to spend less time on repetitive work.
+                  One primary business-owner account with managed AI workflows and approved connections. No employee logins—upgrade to Edge or Enterprise anytime.
                 </p>
 
                 <ul className="space-y-2 mb-6 pt-3 border-t border-black/5">
@@ -496,7 +503,7 @@ export default function HomePage() {
                   {PACKAGES.edge.tagline}
                 </p>
                 <p className="text-xs text-black/60 mb-4 leading-relaxed">
-                  Designed for businesses that need more dedicated capacity, deeper workflow setup and closer operational support.
+                  Dedicated hosted capacity, deeper workflow setup, and planned multi-user employee access with owner-controlled roles and permissions.
                 </p>
 
                 <ul className="space-y-2 mb-6 pt-3 border-t border-black/5">
@@ -537,7 +544,7 @@ export default function HomePage() {
                   {PACKAGES.custom.tagline}
                 </p>
                 <p className="text-xs text-black/60 mb-4 leading-relaxed">
-                  Custom workflows, integrations, operational needs and infrastructure shaped around your scope.
+                  Includes Edge team-access features plus planned department and location-specific permissions, multi-site governance, and custom integrations.
                 </p>
 
                 <ul className="space-y-2 mb-6 pt-3 border-t border-black/5">
