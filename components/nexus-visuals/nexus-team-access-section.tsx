@@ -94,12 +94,18 @@ const PERMISSION_LAYERS = [
 ] as const
 
 export function NexusTeamAccessSection({
+  mode = "full",
   compact = false,
+  showHeader = true,
   showCta = true,
 }: {
+  mode?: "teaser" | "full"
   compact?: boolean
+  showHeader?: boolean
   showCta?: boolean
 }) {
+  const isTeaser = mode === "teaser"
+
   return (
     <section
       id="team-access"
@@ -107,54 +113,55 @@ export function NexusTeamAccessSection({
         compact ? "py-20" : "py-24 sm:py-28"
       } px-6 md:px-12 lg:px-20 border-t border-black/8 bg-white`}
     >
-      <div className="max-w-6xl mx-auto space-y-12 sm:space-y-14">
+      <div className="max-w-6xl mx-auto space-y-10 sm:space-y-12">
         {/* ── HEADER ────────────────────────────────────────────────────────── */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-          <div className="max-w-2xl space-y-4">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <PixelIcon type="agents" size={34} />
-              <Tag>NEXUS EDGE &amp; ENTERPRISE</Tag>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider bg-nx-accent-soft text-nx-accent border border-nx-accent/20 font-medium">
-                <span className="w-1.5 h-1.5 rounded-full bg-nx-accent" aria-hidden="true" />
-                Planned Capability
-              </span>
-            </div>
+        {showHeader && (
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+            <div className="max-w-2xl space-y-4">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <PixelIcon type="agents" size={34} />
+                <Tag>NEXUS EDGE &amp; ENTERPRISE</Tag>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider bg-nx-accent-soft text-nx-accent border border-nx-accent/20 font-medium">
+                  <span className="w-1.5 h-1.5 rounded-full bg-nx-accent" aria-hidden="true" />
+                  Planned Capability
+                </span>
+              </div>
 
-            <RevealText className="text-3xl sm:text-4xl md:text-5xl font-light tracking-tight leading-[1.08] text-nx-ink text-balance">
-              {"One business. One AI ecosystem. Your entire team."}
-            </RevealText>
+              <RevealText className="text-3xl sm:text-4xl md:text-5xl font-light tracking-tight leading-[1.08] text-nx-ink text-balance">
+                {"One business. One AI ecosystem. Your entire team."}
+              </RevealText>
 
-            <div className="space-y-2.5 text-sm sm:text-base text-black/68 leading-relaxed max-w-xl">
-              <p className="font-medium text-nx-ink/85">
-                Your business doesn&apos;t run on one person. Your AI shouldn&apos;t have to, either.
-              </p>
-              <p>
-                Nexus Cloud gives the business owner a dedicated managed assistant. With{" "}
-                <strong className="font-medium text-nx-ink">Nexus Edge and Enterprise</strong>, you
-                can extend AI assistance to authorized employees—while keeping access,
-                responsibilities, and approvals under your control.
+              <p className="text-sm sm:text-base text-black/68 leading-relaxed max-w-xl">
+                Your business doesn&apos;t run on one person. With{" "}
+                <strong className="font-medium text-nx-ink">Nexus Edge and Enterprise</strong>,
+                extend AI assistance beyond the business owner to authorized employees—while keeping
+                data, tools, and approvals under your control.
               </p>
             </div>
+
+            {showCta && (
+              <div className="flex flex-col items-start lg:items-end gap-2 shrink-0">
+                <Link
+                  href={isTeaser ? "/team-access" : "/nexus-edge"}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-nx-accent text-nx-accent-text text-[11px] font-semibold uppercase tracking-[0.14em] hover:bg-nx-accent-hover transition-colors shadow-sm"
+                >
+                  <span>
+                    {isTeaser
+                      ? "Explore More About Team Access"
+                      : "Explore Team Access with Nexus Edge"}
+                  </span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </Link>
+                <span className="text-[11px] text-black/50">
+                  Exclusive to Nexus Edge &amp; Enterprise · In active development
+                </span>
+              </div>
+            )}
           </div>
-
-          {showCta && (
-            <div className="flex flex-col items-start lg:items-end gap-2 shrink-0">
-              <Link
-                href="/nexus-edge"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-nx-accent text-nx-accent-text text-[11px] font-semibold uppercase tracking-[0.14em] hover:bg-nx-accent-hover transition-colors shadow-sm"
-              >
-                <span>Explore Team Access with Nexus Edge</span>
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </Link>
-              <span className="text-[11px] text-black/50">
-                Exclusive to Nexus Edge &amp; Enterprise · In active development
-              </span>
-            </div>
-          )}
-        </div>
+        )}
 
         {/* ── VISUAL ARCHITECTURE ILLUSTRATION (NOT A PRODUCT SCREENSHOT) ───── */}
-        <div className="rounded-3xl border border-black/8 bg-nx-alt p-5 sm:p-8 shadow-[0_8px_30px_rgba(0,0,0,0.03)] space-y-6">
+        <div className="rounded-3xl border border-black/8 bg-nx-alt p-5 sm:p-8 shadow-[0_8px_30px_rgba(0,0,0,0.03)] space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-black/6">
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-lg bg-nx-accent-soft border border-nx-accent/20 flex items-center justify-center">
@@ -203,24 +210,26 @@ export function NexusTeamAccessSection({
                     </div>
                   </div>
 
-                  <ul className="space-y-1.5 pt-3 border-t border-black/6">
-                    {tier.capabilities.map((cap) => (
-                      <li key={cap} className="flex items-start gap-2 text-[11px] text-black/75">
-                        <span
-                          className="w-1.5 h-1.5 rounded-full bg-nx-accent mt-1.5 shrink-0"
-                          aria-hidden="true"
-                        />
-                        <span>{cap}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  {!isTeaser && (
+                    <ul className="space-y-1.5 pt-3 border-t border-black/6">
+                      {tier.capabilities.map((cap) => (
+                        <li key={cap} className="flex items-start gap-2 text-[11px] text-black/75">
+                          <span
+                            className="w-1.5 h-1.5 rounded-full bg-nx-accent mt-1.5 shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span>{cap}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               )
             })}
           </div>
 
           {/* Connector Bridge Indicator */}
-          <div className="flex items-center justify-center gap-3 py-1" aria-hidden="true">
+          <div className="flex items-center justify-center gap-3 py-0.5" aria-hidden="true">
             <div className="h-px flex-1 bg-gradient-to-r from-transparent via-black/12 to-nx-accent/30" />
             <span className="px-3 py-1 rounded-full bg-nx-accent-soft border border-nx-accent/25 text-[10px] font-mono uppercase tracking-widest text-nx-accent font-semibold">
               Governed by Individual Permissions
@@ -244,28 +253,39 @@ export function NexusTeamAccessSection({
                   </span>
                 </div>
                 <p className="text-xs text-black/65 leading-relaxed max-w-2xl">
-                  Your business knowledge, Composio-connected applications, and operational workflows
-                  live in one managed environment—while each employee only sees the data, tools, and
-                  actions you authorize.
+                  {isTeaser
+                    ? "Enforced across three permission layers—Data, Connected Tools, and Action Approvals—so every team member sees only what you authorize."
+                    : "Your business knowledge, Composio-connected applications, and operational workflows live in one managed environment—while each employee only sees the data, tools, and actions you authorize."}
                 </p>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
-              {["Separate Identities", "Scoped Conversations", "Approval Gates"].map((pill) => (
-                <span
-                  key={pill}
-                  className="text-[11px] px-3 py-1.5 rounded-full bg-nx-alt border border-black/7 text-nx-ink font-medium"
-                >
-                  {pill}
-                </span>
-              ))}
-            </div>
+            {isTeaser ? (
+              <Link
+                href="/team-access"
+                className="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-nx-alt border border-black/12 text-xs font-medium text-nx-ink hover:border-black/30 transition-colors self-start lg:self-center"
+              >
+                <span>See Permission Layers &amp; Examples</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
+            ) : (
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                {["Separate Identities", "Scoped Conversations", "Approval Gates"].map((pill) => (
+                  <span
+                    key={pill}
+                    className="text-[11px] px-3 py-1.5 rounded-full bg-nx-alt border border-black/7 text-nx-ink font-medium"
+                  >
+                    {pill}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
-        {/* ── THREE PERMISSION LAYERS ───────────────────────────────────────── */}
-        <div className="space-y-6">
+        {/* ── THREE PERMISSION LAYERS (FULL MODE ONLY) ──────────────────────── */}
+        {!isTeaser && (
+          <div className="space-y-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
               <Tag>HOW PERMISSIONS WORK (PLANNED)</Tag>
@@ -341,6 +361,7 @@ export function NexusTeamAccessSection({
             </Link>
           </div>
         </div>
+        )}
       </div>
     </section>
   )

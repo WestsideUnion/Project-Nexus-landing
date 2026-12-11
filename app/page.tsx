@@ -13,16 +13,14 @@ import { PACKAGES, HOMEPAGE_FAQS, INDUSTRIES_DATA, IndustryDetail } from "@/lib/
 // Visual Components
 import { NexusHeroVisual } from "@/components/nexus-visuals/nexus-hero-visual"
 import { NexusBusinessImpactSummary } from "@/components/nexus-visuals/nexus-business-impact-summary"
-import { NexusMessageToOutcome } from "@/components/nexus-visuals/nexus-message-to-outcome"
 import { NexusHowItHelps } from "@/components/nexus-visuals/nexus-how-it-helps"
-import { NexusTaskProgress } from "@/components/nexus-visuals/nexus-task-progress"
 import { NexusConnectionsAndSense } from "@/components/nexus-visuals/nexus-sense-panel"
 import { NexusCloudEmblem, NexusEdgeEmblem, NexusEnterpriseEmblem } from "@/components/nexus-visuals/nexus-package-emblems"
 import { ClientLogosSection } from "@/components/client-logos-section"
 import { NexusEcosystemSection } from "@/components/nexus-visuals/nexus-ecosystem-section"
 import { NexusTeamInfographic } from "@/components/nexus-visuals/nexus-team-infographic"
 import { NexusTeamAccessSection } from "@/components/nexus-visuals/nexus-team-access-section"
-import { NexusWorkflowInfographic, NexusMultiLocationInfographic } from "@/components/nexus-visuals/nexus-workflow-infographic"
+import { NexusWorkflowInfographic } from "@/components/nexus-visuals/nexus-workflow-infographic"
 import { IndustryQuickPreviewModal } from "@/components/industry-quick-preview"
 import { useMarket } from "@/components/market-provider"
 import { MarketSelector } from "@/components/market-selector"
@@ -271,14 +269,23 @@ export default function HomePage() {
           {/* 01-03 Onboarding Steps */}
           <NexusWorkflowInfographic />
 
-          {/* Interactive 4-Stage Workflow Demonstration (Relocated from Hero) */}
-          <NexusMessageToOutcome />
-
-          {/* Single-Task Live Flow Strip */}
-          <NexusTaskProgress />
-
-          {/* Multi-Location Summary */}
-          <NexusMultiLocationInfographic />
+          {/* Link to full interactive How It Works page */}
+          <div className="p-6 rounded-2xl border border-black/7 bg-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-2xs">
+            <div className="space-y-1">
+              <h3 className="text-sm font-medium text-nx-ink">
+                Want to see a message move from intake to 1-tap approval—and across multiple locations?
+              </h3>
+              <p className="text-xs text-black/60">
+                Walk through the interactive 4-stage flow, live task progress, and multi-site daily briefs.
+              </p>
+            </div>
+            <Link
+              href="/how-it-works"
+              className="shrink-0 inline-flex items-center justify-center px-5 py-3 rounded-xl bg-nx-accent text-nx-accent-text text-[11px] font-semibold uppercase tracking-[0.14em] hover:bg-nx-accent-hover transition-colors shadow-sm"
+            >
+              Explore More About How It Works →
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -408,7 +415,7 @@ export default function HomePage() {
       </section>
 
       {/* ── 6B. TEAM ACCESS & PERMISSIONS (EDGE & ENTERPRISE) ──────────────── */}
-      <NexusTeamAccessSection />
+      <NexusTeamAccessSection mode="teaser" />
 
       {/* ── 7. FIND THE RIGHT WAY TO WORK WITH NEXUS (PLANS) ────────────────── */}
       <section id="pricing" className="py-24 px-6 md:px-12 lg:px-20 border-t border-black/6 bg-white">
