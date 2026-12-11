@@ -645,7 +645,7 @@ export default function ConnectionsPage() {
               </p>
             </div>
             <div className="pl-7 pt-2 border-t border-black/5 text-[11px] text-black/55">
-              <strong>Team tool permissions (Planned · Edge &amp; Enterprise):</strong> On Nexus Cloud, connected tools run through the primary business-owner account. On Nexus Edge and Enterprise, owners are planned to control which employees can access specific connected applications and actions. Customer voice reception remains a separate, scope-dependent capability—callers do not become authorized employee accounts.
+              <strong>Team tool permissions (Edge &amp; Enterprise):</strong> On Nexus Cloud, connected tools run through the primary business-owner account. On Nexus Edge and Enterprise, owners can control which employees can access specific connected applications and actions. Customer voice reception remains a separate, scope-dependent capability—callers do not become authorized employee accounts.
             </div>
           </div>
         </div>

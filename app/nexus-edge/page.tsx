@@ -86,7 +86,7 @@ export default function NexusEdgePage() {
                 desc: "Dedicated managed capacity hosted by Westside Union keeps your business knowledge and workflows isolated and responsive.",
               },
               {
-                title: "Optional Team Access (Planned)",
+                title: "Optional Team Access",
                 desc: "Extend Nexus beyond the owner to authorized employees with separate identities, roles, and owner-defined permissions.",
               },
               {

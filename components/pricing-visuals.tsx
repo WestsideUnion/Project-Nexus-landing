@@ -46,7 +46,7 @@ export function PricingTierArchitectureVisual() {
       borderTint: "border-emerald-200/70",
       barColor: "bg-emerald-600",
       capacityPct: 75,
-      nodes: ["Dedicated Instance", "Employee Access (Planned)", "Role Permissions (Planned)", "Priority Support"],
+      nodes: ["Dedicated Instance", "Employee Access", "Role Permissions", "Priority Support"],
       architectureLabel: "Dedicated Managed Environment · Hosted by Westside Union",
       emblem: <NexusEdgeEmblem className="w-11 h-11" />,
     },
@@ -61,7 +61,7 @@ export function PricingTierArchitectureVisual() {
       borderTint: "border-purple-200/70",
       barColor: "bg-nx-accent",
       capacityPct: 100,
-      nodes: ["Multi-Location Rollup", "Dept. & Site Policies (Planned)", "Custom API & POS Sync", "Dedicated Account Team"],
+      nodes: ["Multi-Location Rollup", "Dept. & Site Policies", "Custom API & POS Sync", "Dedicated Account Team"],
       architectureLabel: "Custom Multi-Site Architecture · Managed by Westside Union",
       emblem: <NexusEnterpriseEmblem className="w-11 h-11" />,
     },
@@ -250,32 +250,32 @@ export function PlanComparisonVisual() {
       label: "Employee AI accounts",
       cells: [
         <StatusPill key="c" label="Not included" tone="muted" />,
-        <StatusPill key="e" label="Planned" tone="planned" />,
-        <StatusPill key="n" label="Planned" tone="planned" />,
+        <StatusPill key="e" label="Included" tone="planned" />,
+        <StatusPill key="n" label="Included" tone="planned" />,
       ],
     },
     {
       label: "Owner-managed roles",
       cells: [
         <StatusPill key="c" label="Not included" tone="muted" />,
-        <StatusPill key="e" label="Planned" tone="planned" />,
-        <StatusPill key="n" label="Planned" tone="planned" />,
+        <StatusPill key="e" label="Included" tone="planned" />,
+        <StatusPill key="n" label="Included" tone="planned" />,
       ],
     },
     {
       label: "Individual tool permissions",
       cells: [
         <StatusPill key="c" label="Not included" tone="muted" />,
-        <StatusPill key="e" label="Planned" tone="planned" />,
-        <StatusPill key="n" label="Planned" tone="planned" />,
+        <StatusPill key="e" label="Included" tone="planned" />,
+        <StatusPill key="n" label="Included" tone="planned" />,
       ],
     },
     {
       label: "Custom employee approval policies",
       cells: [
         <StatusPill key="c" label="Not included" tone="muted" />,
-        <StatusPill key="e" label="Planned" tone="planned" />,
-        <StatusPill key="n" label="Planned" tone="planned" />,
+        <StatusPill key="e" label="Included" tone="planned" />,
+        <StatusPill key="n" label="Included" tone="planned" />,
       ],
     },
     {
@@ -283,7 +283,7 @@ export function PlanComparisonVisual() {
       cells: [
         <StatusPill key="c" label="Not included" tone="muted" />,
         <StatusPill key="e" label="Scope-dependent" tone="neutral" />,
-        <StatusPill key="n" label="Planned advanced" tone="planned" />,
+        <StatusPill key="n" label="Advanced" tone="planned" />,
       ],
     },
     {
@@ -338,8 +338,8 @@ export function PlanComparisonVisual() {
       label: "Nexus Sense & Bot hardware (Closed Beta)",
       cells: [
         <DashBadge key="c" />,
-        <span key="e" className="text-[11px] font-mono text-black/65">Eligible (Planned)</span>,
-        <span key="n" className="text-[11px] font-mono text-black/65">Eligible (Planned)</span>,
+        <span key="e" className="text-[11px] font-mono text-black/65">Eligible</span>,
+        <span key="n" className="text-[11px] font-mono text-black/65">Eligible</span>,
       ],
     },
   ]
@@ -370,7 +370,7 @@ export function PlanComparisonVisual() {
         </div>
       </div>
       <p className="text-[11px] text-black/55 leading-relaxed px-1">
-        <strong>Team access availability:</strong> Multi-user employee accounts, owner-managed roles, and per-tool or approval policies are planned exclusively for Nexus Edge and Enterprise and are currently in development. Nexus Cloud is a single business-owner account.
+        <strong>Team access availability:</strong> Multi-user employee accounts, owner-managed roles, and per-tool or approval policies are exclusive to Nexus Edge and Enterprise. Nexus Cloud is a single business-owner account.
       </p>
       <p className="text-[11px] text-black/55 leading-relaxed px-1">
         With an eligible private on-site setup (separately assessed where supported), supported Nexus tasks can run within your business without relying on a continuous internet connection. Standard hosted plans operate online, and features requiring external services or cloud connections always need internet access.

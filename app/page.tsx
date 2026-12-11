@@ -230,7 +230,7 @@ export default function HomePage() {
                 You message a single Nexus assistant in WhatsApp, SMS, or Slack—while optional voice reception can handle customer calls separately. Behind the scenes, Nexus routes each request to specialist AI workflows configured around your tools, plan, and approval rules.
               </p>
               <p className="mt-2.5 text-xs text-black/55 leading-relaxed max-w-xl">
-                These specialist AI workflows work behind the scenes on every plan. Separate human employee accounts with individual permissions are a planned capability exclusive to Nexus Edge and Enterprise.
+                These specialist AI workflows work behind the scenes on every plan. Separate human employee accounts with individual permissions are exclusive to Nexus Edge and Enterprise.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0 self-start lg:self-auto">

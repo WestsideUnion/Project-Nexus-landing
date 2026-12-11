@@ -71,19 +71,19 @@ export const PACKAGES: Record<"cloud" | "edge" | "custom", PlanData> = {
       "Hosted and managed by Westside Union for businesses needing dedicated capacity, deeper workflow setup, and planned multi-user employee access with owner-controlled roles and permissions.",
     compactBullets: [
       "Dedicated managed capacity hosted by Westside Union",
-      "Optional employee AI accounts & owner-managed roles (Planned)",
-      "Per-employee data, tool & approval permissions (Planned)",
+      "Optional employee AI accounts & owner-managed roles",
+      "Per-employee data, tool & approval permissions",
       "Tailored workflow setup & priority operational support",
     ],
     fullFeatures: [
       { text: "Dedicated managed capacity hosted and maintained by Westside Union", highlight: true },
-      { text: "Optional multi-user employee AI access with separate identities & conversation boundaries (Planned)", highlight: true },
-      { text: "Owner-controlled staff invitations, roles, and per-tool / Composio permissions (Planned)", highlight: true },
-      { text: "Custom employee action & management approval policies (Planned)", highlight: true },
+      { text: "Optional multi-user employee AI access with separate identities & conversation boundaries", highlight: true },
+      { text: "Owner-controlled staff invitations, roles, and per-tool / Composio permissions", highlight: true },
+      { text: "Custom employee action & management approval policies", highlight: true },
       { text: "Tailored setup around your business workflows and supported integrations" },
       { text: "Proactive monitoring, updates, and priority operational support" },
     ],
-    note: "Nexus Edge infrastructure is hosted and managed by Westside Union (no on-site hardware required). Multi-user employee accounts and role-based permissions are planned and currently in development. One-time setup fee applies separately from recurring monthly or annual service.",
+    note: "Nexus Edge infrastructure is hosted and managed by Westside Union (no on-site hardware required). One-time setup fee applies separately from recurring monthly or annual service.",
     ctaText: "Talk to Us",
     ctaHref: "/nexus-edge",
   },
@@ -101,20 +101,20 @@ export const PACKAGES: Record<"cloud" | "edge" | "custom", PlanData> = {
     description:
       "Includes Edge team-access capabilities plus planned department and location-specific permissions, multi-site approval hierarchies, and custom integrations shaped around your agreement.",
     compactBullets: [
-      "Includes Edge employee access & role permissions (Planned)",
-      "Advanced department & location-specific policies (Planned)",
+      "Includes Edge employee access & role permissions",
+      "Advanced department & location-specific policies",
       "Multi-location operations & complex approval hierarchies",
       "Custom workflows, integrations & deployment options",
     ],
     fullFeatures: [
-      { text: "Includes Nexus Edge multi-user employee access and role permissions (Planned)", highlight: true },
-      { text: "Advanced organizational roles, department permissions, and location-specific access (Planned)", highlight: true },
+      { text: "Includes Nexus Edge multi-user employee access and role permissions", highlight: true },
+      { text: "Advanced organizational roles, department permissions, and location-specific access", highlight: true },
       { text: "Support for larger organizations, multi-location businesses, and complex approval hierarchies" },
       { text: "Custom business workflows, Composio and bespoke integrations per agreement" },
       { text: "Tailored managed infrastructure scoped to your organization" },
       { text: "Dedicated implementation, governance options, and executive reporting" },
     ],
-    note: "All Enterprise plans and one-time implementation fees are scoped and quoted around your organization's confirmed requirements. Multi-user team management and advanced organizational permissions are planned and currently in development.",
+    note: "All Enterprise plans and one-time implementation fees are scoped and quoted around your organization's confirmed requirements.",
     ctaText: "Contact Sales",
     ctaHref: "#contact",
   },
@@ -3481,7 +3481,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
         "Multi-location restaurant groups coordinate branch and department managers within their authorized scopes, with executive rollups for ownership.",
     },
     permissionExample: {
-      title: "Illustrative Hospitality Permission Setup (Planned · Edge & Enterprise)",
+      title: "Hospitality Permission Setup (Edge & Enterprise)",
       roles: [
         {
           role: "Host",
@@ -3564,7 +3564,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
         "Multi-branch dealership groups operate with department-specific and location-specific permissions across sales, service, and regional leadership.",
     },
     permissionExample: {
-      title: "Illustrative Dealership Permission Setup (Planned · Edge & Enterprise)",
+      title: "Dealership Permission Setup (Edge & Enterprise)",
       roles: [
         {
           role: "Sales Representative",
@@ -3643,7 +3643,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
         "Multi-team field operations coordinate across regions with regional managers, branch-scoped dispatch workflows, and tiered approvals.",
     },
     permissionExample: {
-      title: "Illustrative Field-Service Permission Setup (Planned · Edge & Enterprise)",
+      title: "Field-Service Permission Setup (Edge & Enterprise)",
       roles: [
         {
           role: "Field Technician",
@@ -3722,7 +3722,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
         "Multi-department agencies and firms enforce practice-group and client-team boundaries with controlled access to client data, connected workspace tools, and partner approvals.",
     },
     permissionExample: {
-      title: "Illustrative Agency & Firm Permission Setup (Planned · Edge & Enterprise)",
+      title: "Agency & Firm Permission Setup (Edge & Enterprise)",
       roles: [
         {
           role: "Account Manager",
@@ -3803,7 +3803,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
         "Multi-store retail groups operate with branch-level and regional manager permissions across storefronts and inventory systems.",
     },
     permissionExample: {
-      title: "Illustrative Retail Store Permission Setup (Planned · Edge & Enterprise)",
+      title: "Retail Store Permission Setup (Edge & Enterprise)",
       roles: [
         {
           role: "Store Associate",
@@ -3884,7 +3884,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
         "Multi-location salons and barbershop brands coordinate reception and managers with location-specific roles and permissions.",
     },
     permissionExample: {
-      title: "Illustrative Salon & Barbershop Permission Setup (Planned · Edge & Enterprise)",
+      title: "Salon & Barbershop Permission Setup (Edge & Enterprise)",
       roles: [
         {
           role: "Stylist / Barber",
@@ -3963,7 +3963,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
         "Department and location-level administrative permissions for multi-site practices, subject to appropriate privacy, security, and regulatory assessment before deployment.",
     },
     permissionExample: {
-      title: "Illustrative Non-Clinical Administrative Setup (Planned · Edge & Enterprise)",
+      title: "Non-Clinical Administrative Setup (Edge & Enterprise)",
       roles: [
         {
           role: "Front-Desk Reception",
@@ -4046,7 +4046,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
         "Larger creative studios, labels, and production organizations coordinate multiple departments and locations with scoped team permissions.",
     },
     permissionExample: {
-      title: "Illustrative Creative Studio Permission Setup (Planned · Edge & Enterprise)",
+      title: "Creative Studio Permission Setup (Edge & Enterprise)",
       roles: [
         {
           role: "Studio Assistant",
@@ -4173,7 +4173,7 @@ export const HOMEPAGE_FAQS: FaqItemData[] = [
     isHomepageTop3: true,
     question: "Can my employees have their own Nexus accounts?",
     answer:
-      "Employee AI accounts and role-based permissions are a planned capability exclusive to Nexus Edge and Nexus Enterprise (currently in development). Nexus Cloud includes one primary business-owner account only—though Cloud can still help the owner draft shift notes, instructions, and communications to share with staff. You can upgrade from Cloud to Edge or Enterprise as your team needs grow.",
+      "Employee AI accounts and role-based permissions are exclusive to Nexus Edge and Nexus Enterprise. Nexus Cloud includes one primary business-owner account only—though Cloud can still help the owner draft shift notes, instructions, and communications to share with staff. You can upgrade from Cloud to Edge or Enterprise as your team needs grow.",
   },
   {
     id: "is-there-a-setup-fee",
@@ -4288,7 +4288,7 @@ export const ALL_FAQS: FaqItemData[] = [
     isHomepageTop3: true,
     question: "Can my employees have their own Nexus accounts?",
     answer:
-      "Employee AI accounts and role-based permissions are a planned capability exclusive to Nexus Edge and Nexus Enterprise (currently in development). Nexus Cloud includes one primary business-owner account only—though Cloud can still prepare shift notes, checklists, and updates for the owner to distribute. Separate from human employee accounts, all plans use specialist AI workflows behind the scenes to organize tasks.",
+      "Employee AI accounts and role-based permissions are exclusive to Nexus Edge and Nexus Enterprise. Nexus Cloud includes one primary business-owner account only—though Cloud can still prepare shift notes, checklists, and updates for the owner to distribute. Separate from human employee accounts, all plans use specialist AI workflows behind the scenes to organize tasks.",
   },
   {
     id: "how-team-permissions-work",

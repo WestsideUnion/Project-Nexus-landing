@@ -159,7 +159,7 @@ export default async function IndustryDetailPage({
                 </h2>
               </div>
               <span className="text-[11px] font-mono text-black/50">
-                Illustrative configurations · Team access planned for Edge &amp; Enterprise
+                Team access exclusive to Edge &amp; Enterprise
               </span>
             </div>
 
@@ -195,7 +195,7 @@ export default async function IndustryDetailPage({
                       NEXUS EDGE
                     </span>
                     <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-nx-accent-soft text-nx-accent border border-nx-accent/25 font-medium">
-                      For the Team · Planned
+                      For the Team
                     </span>
                   </div>
                   <h3 className="text-base font-medium text-nx-ink">
@@ -206,7 +206,7 @@ export default async function IndustryDetailPage({
                   </p>
                 </div>
                 <p className="text-[11px] text-nx-accent/85 pt-3 border-t border-black/6 font-medium">
-                  Hosted by Westside Union · Dedicated capacity + planned role permissions
+                  Hosted by Westside Union · Dedicated capacity + role permissions
                 </p>
               </div>
 
@@ -218,7 +218,7 @@ export default async function IndustryDetailPage({
                       NEXUS ENTERPRISE
                     </span>
                     <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-nx-alt text-black/70 border border-black/10 font-medium">
-                      Multi-Site · Planned
+                      Multi-Site
                     </span>
                   </div>
                   <h3 className="text-base font-medium text-nx-ink">
@@ -247,7 +247,7 @@ export default async function IndustryDetailPage({
                 </h3>
               </div>
               <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-nx-accent-soft text-nx-accent border border-nx-accent/20 self-start sm:self-center">
-                Planned · Edge &amp; Enterprise
+                Edge &amp; Enterprise
               </span>
             </div>
 
@@ -283,7 +283,7 @@ export default async function IndustryDetailPage({
             )}
 
             <p className="text-[11px] text-black/50 leading-relaxed">
-              Illustrative configuration only—not a depiction of an existing deployment or guaranteed outcome. Multi-user team permissions are planned for Nexus Edge and Enterprise and are enforced by Nexus policy controls rather than prompt instructions alone.
+              Example configuration only—not a depiction of an existing deployment or guaranteed outcome. Multi-user team permissions are exclusive to Nexus Edge and Enterprise and are enforced by Nexus policy controls rather than prompt instructions alone.
             </p>
           </div>
 

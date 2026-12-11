@@ -121,10 +121,6 @@ export function NexusTeamAccessSection({
               <div className="flex flex-wrap items-center gap-2.5">
                 <PixelIcon type="agents" size={34} />
                 <Tag>NEXUS EDGE &amp; ENTERPRISE</Tag>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider bg-nx-accent-soft text-nx-accent border border-nx-accent/20 font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-nx-accent" aria-hidden="true" />
-                  Planned Capability
-                </span>
               </div>
 
               <RevealText className="text-3xl sm:text-4xl md:text-5xl font-light tracking-tight leading-[1.08] text-nx-ink text-balance">
@@ -153,7 +149,7 @@ export function NexusTeamAccessSection({
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>
                 <span className="text-[11px] text-black/50">
-                  Exclusive to Nexus Edge &amp; Enterprise · In active development
+                  Exclusive to Nexus Edge &amp; Enterprise
                 </span>
               </div>
             )}
@@ -177,7 +173,7 @@ export function NexusTeamAccessSection({
               </div>
             </div>
             <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-white border border-black/8 text-black/55">
-              Illustrative Concept · Planned for Edge &amp; Enterprise
+              Edge &amp; Enterprise
             </span>
           </div>
 
@@ -288,7 +284,7 @@ export function NexusTeamAccessSection({
           <div className="space-y-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
-              <Tag>HOW PERMISSIONS WORK (PLANNED)</Tag>
+              <Tag>HOW PERMISSIONS WORK</Tag>
               <h3 className="text-2xl sm:text-3xl font-light tracking-tight text-nx-ink">
                 Three layers of control—enforced by Nexus.
               </h3>
@@ -345,9 +341,9 @@ export function NexusTeamAccessSection({
                   issuing a customer refund still requires the owner&apos;s approval.
                 </p>
                 <p className="text-[11px] text-black/55">
-                  Team accounts and role-based permissions are planned exclusively for Nexus Edge
-                  and Nexus Enterprise and are currently in development. Nexus Cloud remains a
-                  single business-owner account—and you can upgrade anytime as your team grows.
+                  Team accounts and role-based permissions are exclusive to Nexus Edge and Nexus
+                  Enterprise. Nexus Cloud remains a single business-owner account—and you can
+                  upgrade anytime as your team grows.
                 </p>
               </div>
             </div>

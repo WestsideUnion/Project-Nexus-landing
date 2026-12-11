@@ -179,7 +179,7 @@ export function IndustryQuickPreviewModal({
             </div>
             <div className="rounded-xl bg-nx-accent-soft/60 border border-nx-accent/20 p-4 space-y-1.5 shadow-2xs">
               <span className="text-[10px] font-mono uppercase tracking-wider text-nx-accent font-semibold block">
-                Edge &amp; Enterprise · For the Team (Planned)
+                Edge &amp; Enterprise · For the Team
               </span>
               <p className="text-xs text-black/75 leading-relaxed">
                 {industry.tierScenarios.edge}

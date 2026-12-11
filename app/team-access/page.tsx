@@ -32,13 +32,7 @@ export default function TeamAccessPage() {
             </Link>
           </div>
           <PixelIcon type="agents" size={40} />
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            <Tag>NEXUS EDGE &amp; ENTERPRISE</Tag>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider bg-nx-accent-soft text-nx-accent border border-nx-accent/20 font-medium">
-              <span className="w-1.5 h-1.5 rounded-full bg-nx-accent" aria-hidden="true" />
-              Planned Capability
-            </span>
-          </div>
+          <Tag>NEXUS EDGE &amp; ENTERPRISE</Tag>
           <h1
             className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight text-nx-ink leading-[1.08] text-balance"
             style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}
@@ -48,7 +42,7 @@ export default function TeamAccessPage() {
           <p className="text-sm sm:text-base text-black/65 max-w-2xl mx-auto leading-relaxed font-light">
             Nexus Cloud is built for one primary business-owner account. With{" "}
             <strong className="font-medium text-nx-ink">Nexus Edge and Enterprise</strong>, owners
-            are planned to invite authorized employees with separate identities and three layers of
+            can invite authorized employees with separate identities and three layers of
             Nexus-enforced permissions.
           </p>
           <div className="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3">
