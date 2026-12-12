@@ -287,11 +287,11 @@ export function PlanComparisonVisual() {
       ],
     },
     {
-      label: "Nexus Knowledge Library",
+      label: "Nexus Industry Knowledge",
       cells: [
         <StatusPill key="c" label="Not included" tone="muted" />,
-        <StatusPill key="e" label="Upcoming (Premium)" tone="planned" />,
-        <StatusPill key="n" label="Upcoming (Governed)" tone="planned" />,
+        <StatusPill key="e" label="Available" tone="included" />,
+        <StatusPill key="n" label="Available (Governed)" tone="included" />,
       ],
     },
     {
@@ -386,7 +386,7 @@ export function PlanComparisonVisual() {
         </div>
       </div>
       <p className="text-[11px] text-black/55 leading-relaxed px-1">
-        <strong>Team access &amp; Knowledge Library availability:</strong> Multi-user employee accounts, role-based permissions, and upcoming premium Nexus Knowledge Library collections are exclusive to Nexus Edge and Enterprise. Nexus Cloud is a single business-owner account.
+        <strong>Entitlements note:</strong> Nexus Industry Knowledge is available exclusively on Nexus Edge and Enterprise. Multi-user employee permissions and optional on-site Private Data Library configurations are exclusive to Edge and Enterprise. Nexus Cloud is a single business-owner account.
       </p>
       <p className="text-[11px] text-black/55 leading-relaxed px-1">
         With an eligible private on-site setup (separately assessed where supported), supported Nexus tasks can run within your business without relying on a continuous internet connection. Standard hosted plans operate online, and features requiring external services or cloud connections always need internet access.

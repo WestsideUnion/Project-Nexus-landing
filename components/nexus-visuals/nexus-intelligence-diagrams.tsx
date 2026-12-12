@@ -1,6 +1,7 @@
 "use client"
 
 import React from "react"
+import Image from "next/image"
 import {
   ArrowRight,
   Bot,
@@ -19,6 +20,7 @@ import {
   ShieldCheck,
   Sparkles,
   Users,
+  Utensils,
 } from "lucide-react"
 
 /* ───────────────────── VISUAL A: NEXUS RESEARCH AI (4B + 753B) ───────────────────── */
@@ -237,25 +239,25 @@ export function NexusKnowledgePrivacyVisual() {
       aria-label="Comparison between Nexus Industry Knowledge Library and Your Private Business Data Library"
     >
       {/* Left Card: Nexus Industry Knowledge */}
-      <div className="rounded-3xl bg-white border border-black/8 p-6 sm:p-7 shadow-xs flex flex-col justify-between gap-6">
+      <div className="rounded-3xl bg-white border border-emerald-200/80 p-6 sm:p-7 shadow-xs flex flex-col justify-between gap-6">
         <div className="space-y-4">
           <div className="flex items-center justify-between gap-2">
-            <div className="w-10 h-10 rounded-xl bg-nx-accent-soft border border-nx-accent/20 flex items-center justify-center shrink-0">
-              <BookOpen className="w-5 h-5 text-nx-accent" aria-hidden="true" />
+            <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200/80 flex items-center justify-center shrink-0">
+              <BookOpen className="w-5 h-5 text-emerald-700" aria-hidden="true" />
             </div>
-            <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-nx-accent-soft text-nx-accent border border-nx-accent/20 font-medium">
-              Planned · Edge &amp; Enterprise
+            <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/80 font-semibold">
+              Available — Edge &amp; Enterprise
             </span>
           </div>
 
           <div>
-            <span className="text-[10px] font-mono uppercase tracking-widest text-black/45 block">
-              CURATED BY NEXUS RESEARCH &amp; CONTRIBUTORS
+            <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-800/80 block font-semibold">
+              MAINTAINED BY NEXUS RESEARCH
             </span>
             <h3 className="text-xl font-medium text-nx-ink mt-1">Nexus Industry Knowledge</h3>
             <p className="text-xs sm:text-sm text-black/65 leading-relaxed mt-1.5">
-              Maintained professional reference collections updated independently of AI-model
-              retraining as rules and practices evolve.
+              Ready-to-use industry reference collections maintained and continuously expanded—updated
+              independently of AI-model retraining.
             </p>
           </div>
 
@@ -281,8 +283,9 @@ export function NexusKnowledgePrivacyVisual() {
         </div>
 
         <div className="pt-4 border-t border-black/6 text-[11px] text-black/55 leading-relaxed">
-          Scoped by jurisdiction (e.g., Ontario rules do not apply nationwide). Assists preparation
-          and review—does not replace licensed legal, tax, or clinical professionals.
+          Available exclusively on Edge and Enterprise. Individual collections vary by jurisdiction,
+          coverage, and update schedule—assisting research and preparation rather than replacing
+          licensed legal, tax, or clinical professionals.
         </div>
       </div>
 
@@ -293,24 +296,24 @@ export function NexusKnowledgePrivacyVisual() {
       >
         <div className="space-y-4">
           <div className="flex items-center justify-between gap-2">
-            <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200/80 flex items-center justify-center shrink-0">
-              <Server className="w-5 h-5 text-emerald-700" aria-hidden="true" />
+            <div className="w-10 h-10 rounded-xl bg-nx-accent-soft border border-nx-accent/20 flex items-center justify-center shrink-0">
+              <Server className="w-5 h-5 text-nx-accent" aria-hidden="true" />
             </div>
-            <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/80 font-medium">
+            <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-nx-accent-soft text-nx-accent border border-nx-accent/20 font-medium">
               Optional · Edge &amp; Enterprise
             </span>
           </div>
 
           <div>
-            <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-800/80 block font-semibold">
-              CUSTOMER-OWNED CONFIDENTIAL ENVIRONMENT
+            <span className="text-[10px] font-mono uppercase tracking-widest text-nx-accent/80 block font-semibold">
+              SEPARATE CUSTOMER-OWNED ENVIRONMENT
             </span>
             <h3 className="text-xl font-medium text-nx-ink mt-1">
-              Your Private Business Library
+              Nexus Private Data Library
             </h3>
             <p className="text-xs sm:text-sm text-black/65 leading-relaxed mt-1.5">
-              Store and retrieve internal documents, SOPs, financial records, and proprietary
-              know-how inside your approved local environment.
+              Store and retrieve confidential company documents, procedures, and internal knowledge
+              inside your approved on-site environment.
             </p>
           </div>
 
@@ -356,6 +359,245 @@ export function NexusKnowledgePrivacyVisual() {
             not require on-site equipment, and a private data library does not automatically mean
             fully offline AI inference.
           </span>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/* ───────────────────── VISUAL D: AI AGENT COLLABORATION ───────────────────── */
+
+interface ExternalAgentNode {
+  id: string
+  name: string
+  vendor: string
+  logoSrc: string
+  logoAlt: string
+  status: "verified" | "planned"
+  statusLabel: string
+  mechanism: string
+}
+
+const EXTERNAL_AGENTS: ExternalAgentNode[] = [
+  {
+    id: "dots",
+    name: "OpenAI Dots",
+    vendor: "OpenAI",
+    logoSrc: "/logos/openai.svg",
+    logoAlt: "OpenAI official logo",
+    status: "planned",
+    statusLabel: "Planned",
+    mechanism: "Authorized channel or connector handoff when supported",
+  },
+  {
+    id: "duet",
+    name: "Claude Duet",
+    vendor: "Anthropic",
+    logoSrc: "/logos/claude.svg",
+    logoAlt: "Claude official logo",
+    status: "planned",
+    statusLabel: "Planned",
+    mechanism: "Authorized workspace or API handoff when supported",
+  },
+  {
+    id: "muse",
+    name: "Meta Muse",
+    vendor: "Meta",
+    logoSrc: "/logos/meta.svg",
+    logoAlt: "Meta official logo",
+    status: "planned",
+    statusLabel: "Planned",
+    mechanism: "Authorized creative & marketing workflow handoff",
+  },
+  {
+    id: "grok",
+    name: "Grok Bot",
+    vendor: "xAI",
+    logoSrc: "/logos/grok.svg",
+    logoAlt: "Grok official logo",
+    status: "planned",
+    statusLabel: "Planned",
+    mechanism: "Authorized multi-bot task exchange when supported",
+  },
+]
+
+const COLLAB_STEPS = [
+  { n: "01", text: "Owner gives Nexus a task" },
+  { n: "02", text: "Nexus checks whether an external agent fits" },
+  { n: "03", text: "Verifies permissions & data-sharing rules" },
+  { n: "04", text: "Sends authorized task via supported integration" },
+  { n: "05", text: "External agent executes on its own platform" },
+  { n: "06", text: "Nexus receives result/status for owner review" },
+] as const
+
+export function NexusAgentCollaborationVisual() {
+  return (
+    <div
+      className="space-y-6"
+      role="region"
+      aria-label="Nexus AI Agent Collaboration diagram connecting Nexus AI Orchestrator with OpenAI Dots, Claude Duet, Meta Muse, and Grok Bot"
+    >
+      {/* Hub & Spoke Diagram */}
+      <div className="rounded-3xl bg-white border border-black/8 p-5 sm:p-8 shadow-xs space-y-6">
+        {/* Top Flow Pill + Legend */}
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-black/6">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-nx-accent-soft border border-nx-accent/25 text-[11px] font-mono uppercase tracking-wider text-nx-accent font-semibold">
+            <span>Assign</span>
+            <ArrowRight className="w-3 h-3" aria-hidden="true" />
+            <span>Collaborate</span>
+            <ArrowRight className="w-3 h-3" aria-hidden="true" />
+            <span>Report Back</span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-4 text-[11px] text-black/60">
+            <span className="inline-flex items-center gap-2">
+              <span className="w-6 border-t-2 border-solid border-emerald-600" aria-hidden="true" />
+              <span>Verified supported integration</span>
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <span className="w-6 border-t-2 border-dashed border-nx-accent/65" aria-hidden="true" />
+              <span>Planned / in development</span>
+            </span>
+          </div>
+        </div>
+
+        {/* Center Hub + Surrounding 4 Agents */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          {/* Left Pair: OpenAI Dots & Claude Duet */}
+          <div className="lg:col-span-4 space-y-3">
+            {EXTERNAL_AGENTS.slice(0, 2).map((agent) => (
+              <div
+                key={agent.id}
+                className="relative rounded-2xl bg-nx-alt border border-black/7 p-4 flex items-center justify-between gap-3"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-10 h-10 rounded-xl bg-white border border-black/8 flex items-center justify-center shrink-0 p-2 shadow-2xs">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={agent.logoSrc}
+                      alt={agent.logoAlt}
+                      width={22}
+                      height={22}
+                      className="w-5 h-5 object-contain"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-xs sm:text-sm font-medium text-nx-ink truncate">
+                      {agent.name}
+                    </div>
+                    <div className="text-[11px] text-black/55 truncate">{agent.mechanism}</div>
+                  </div>
+                </div>
+                <span className="shrink-0 text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-nx-accent-soft text-nx-accent border border-nx-accent/20">
+                  {agent.statusLabel}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          {/* Center: Nexus AI Orchestrator Hub with dashed directional lines */}
+          <div className="lg:col-span-4 flex flex-col items-center justify-center py-2">
+            <div className="w-full flex items-center justify-center gap-2">
+              <div
+                className="hidden lg:block flex-1 border-t-2 border-dashed border-nx-accent/55"
+                aria-hidden="true"
+              />
+              <div className="w-full lg:w-auto lg:min-w-[210px] rounded-2xl bg-nx-accent-soft/75 border-2 border-nx-accent/35 p-5 text-center space-y-2 shadow-xs">
+                <div className="w-12 h-12 rounded-2xl bg-white border border-black/8 flex items-center justify-center mx-auto shadow-2xs">
+                  <Image
+                    src="/nexus-logo.svg"
+                    alt="Nexus official logo"
+                    width={28}
+                    height={28}
+                    className="object-contain"
+                  />
+                </div>
+                <div className="text-sm font-semibold text-nx-ink">Nexus AI Orchestrator</div>
+                <p className="text-[11px] text-black/65 leading-snug">
+                  Permission-checked task handoff &amp; result review
+                </p>
+              </div>
+              <div
+                className="hidden lg:block flex-1 border-t-2 border-dashed border-nx-accent/55"
+                aria-hidden="true"
+              />
+            </div>
+          </div>
+
+          {/* Right Pair: Meta Muse & Grok Bot */}
+          <div className="lg:col-span-4 space-y-3">
+            {EXTERNAL_AGENTS.slice(2, 4).map((agent) => (
+              <div
+                key={agent.id}
+                className="relative rounded-2xl bg-nx-alt border border-black/7 p-4 flex items-center justify-between gap-3"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-10 h-10 rounded-xl bg-white border border-black/8 flex items-center justify-center shrink-0 p-2 shadow-2xs">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={agent.logoSrc}
+                      alt={agent.logoAlt}
+                      width={22}
+                      height={22}
+                      className="w-5 h-5 object-contain"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-xs sm:text-sm font-medium text-nx-ink truncate">
+                      {agent.name}
+                    </div>
+                    <div className="text-[11px] text-black/55 truncate">{agent.mechanism}</div>
+                  </div>
+                </div>
+                <span className="shrink-0 text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-nx-accent-soft text-nx-accent border border-nx-accent/20">
+                  {agent.statusLabel}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* 6-Step Compact Intended Workflow Strip */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-2 border-t border-black/6">
+          {COLLAB_STEPS.map((st) => (
+            <div key={st.n} className="p-3 rounded-xl bg-nx-alt border border-black/5 space-y-1">
+              <span className="text-[10px] font-mono text-nx-accent font-semibold block">
+                {st.n}
+              </span>
+              <p className="text-[11px] text-nx-ink/85 leading-snug">{st.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Illustrative Example: Restaurant Marketing */}
+      <div className="rounded-2xl bg-white border border-black/8 p-5 sm:p-6 shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div className="flex items-start gap-3.5 max-w-3xl">
+          <div className="w-10 h-10 rounded-xl bg-nx-accent-soft border border-nx-accent/20 flex items-center justify-center shrink-0 mt-0.5">
+            <Utensils className="w-4 h-4 text-nx-accent" aria-hidden="true" />
+          </div>
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="text-sm font-medium text-nx-ink">
+                Example: Restaurant Weekend Campaign
+              </h3>
+              <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-nx-alt border border-black/8 text-black/55">
+                Illustrative Workflow
+              </span>
+            </div>
+            <p className="text-xs text-black/68 leading-relaxed">
+              A restaurant owner asks Nexus to prepare a weekend campaign. Nexus organizes the
+              business requirements and, when a compatible authorized connection is available, hands
+              off a suitable creative task to an external agent such as Meta Muse. Once the
+              deliverable returns through the supported workflow, Nexus asks the owner for approval
+              before any sensitive publication action.
+            </p>
+          </div>
+        </div>
+
+        <div className="text-[11px] text-black/55 lg:max-w-[240px] lg:border-l lg:border-black/8 lg:pl-5 leading-relaxed shrink-0">
+          Model APIs and autonomous-agent integrations are separate: connecting an OpenAI or
+          Anthropic API does not automatically connect Dots or Duet.
         </div>
       </div>
     </div>

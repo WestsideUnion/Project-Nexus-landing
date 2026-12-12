@@ -81,7 +81,7 @@ export const PACKAGES: Record<"cloud" | "edge" | "custom", PlanData> = {
       { text: "Owner-controlled staff invitations, roles, and per-tool / Composio permissions", highlight: true },
       { text: "Custom employee action & management approval policies", highlight: true },
       { text: "Tailored setup around your business workflows and supported integrations" },
-      { text: "Access to upcoming premium Nexus Knowledge Library collections (Edge & Enterprise)" },
+      { text: "Nexus Industry Knowledge collections (Available — Edge & Enterprise)" },
       { text: "Proactive monitoring, updates, and priority operational support" },
     ],
     note: "Nexus Edge infrastructure is hosted and managed by Westside Union (no on-site hardware required). One-time setup fee applies separately from recurring monthly or annual service.",
@@ -113,7 +113,7 @@ export const PACKAGES: Record<"cloud" | "edge" | "custom", PlanData> = {
       { text: "Support for larger organizations, multi-location businesses, and complex approval hierarchies" },
       { text: "Custom business workflows, Composio and bespoke integrations per agreement" },
       { text: "Tailored managed infrastructure scoped to your organization" },
-      { text: "Advanced knowledge-governance and upcoming Nexus Knowledge Library options per contract" },
+      { text: "Nexus Industry Knowledge and customized private data deployments per contract" },
       { text: "Dedicated implementation, governance options, and executive reporting" },
     ],
     note: "All Enterprise plans and one-time implementation fees are scoped and quoted around your organization's confirmed requirements.",
@@ -3510,7 +3510,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     knowledgeLibraryExample: {
       focus: "Food-service operating procedures & jurisdiction-specific regulatory references",
       description:
-        "An upcoming Nexus Knowledge Library collection for Edge and Enterprise could organize food-handling checklists, shift SOPs, and source-backed municipal or provincial hospitality regulatory references for staff and managers to search quickly.",
+        "Nexus Industry Knowledge on Edge and Enterprise helps organize food-handling checklists, shift SOPs, and jurisdiction-specific hospitality references for staff and managers, with coverage confirmed by region.",
       jurisdictionNote:
         "Food-safety, liquor, and employment rules vary by province and municipality—Ontario regulations are never assumed to apply across all of Canada. Reference material supports preparation and review, not legal or regulatory counsel.",
     },
@@ -3600,7 +3600,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     knowledgeLibraryExample: {
       focus: "Sales documentation & applicable consumer-protection references",
       description:
-        "An upcoming Nexus Knowledge Library collection for Edge and Enterprise could help sales and management teams locate dealership documentation checklists, trade-in procedures, and jurisdiction-specific automotive consumer-protection reference material.",
+        "Nexus Industry Knowledge on Edge and Enterprise helps sales and management teams locate dealership documentation checklists, trade-in procedures, and jurisdiction-specific automotive consumer-protection references.",
       jurisdictionNote:
         "Dealer licensing, disclosure, and consumer-protection rules differ by province and state. References help staff prepare checklists and questions for compliance officers or legal counsel, not replace legal advice.",
     },
@@ -3686,7 +3686,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     knowledgeLibraryExample: {
       focus: "Trade-specific procedures & workplace safety reference material",
       description:
-        "An upcoming Nexus Knowledge Library collection for Edge and Enterprise could provide technicians and dispatchers with structured trade SOPs, inspection checklists, and source-backed occupational safety reference documents.",
+        "Nexus Industry Knowledge on Edge and Enterprise provides technicians and dispatchers with structured trade SOPs, inspection checklists, and occupational safety references scoped to applicable jurisdictions.",
       jurisdictionNote:
         "Trade licensing, building codes, and workplace safety rules vary by province, state, and municipality. Reference material assists field preparation and does not replace certified safety officers or licensed trade inspectors.",
     },
@@ -3772,7 +3772,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     knowledgeLibraryExample: {
       focus: "Authorized document libraries, professional workflows & reviewed references",
       description:
-        "An upcoming Nexus Knowledge Library capability for Edge and Enterprise could combine your firm's authorized internal playbooks and templates with source-backed regulatory, accounting, or administrative reference collections scoped by practice area.",
+        "Nexus Industry Knowledge on Edge and Enterprise combines authorized internal playbooks with maintained regulatory, accounting, and administrative references scoped by practice area and jurisdiction.",
       jurisdictionNote:
         "All tax, accounting, and legal reference material is scoped by jurisdiction and effective date and is designed to assist research and document preparation—never to replace licensed lawyers, accountants, or tax advisers.",
     },
@@ -3860,7 +3860,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     knowledgeLibraryExample: {
       focus: "Inventory playbooks & jurisdiction-specific employment-policy references",
       description:
-        "An upcoming Nexus Knowledge Library collection for Edge and Enterprise could organize store inventory procedures, return-policy playbooks, and source-backed retail employment-standards references for owners and store managers.",
+        "Nexus Industry Knowledge on Edge and Enterprise helps organize store inventory procedures, return-policy playbooks, and jurisdiction-specific retail employment-standards references for owners and managers.",
       jurisdictionNote:
         "Employment standards, scheduling rules, and sales-tax obligations differ across Canadian provinces and U.S. states. Reference material helps owners prepare policies and questions for HR or accounting professionals.",
     },
@@ -3948,7 +3948,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     knowledgeLibraryExample: {
       focus: "Sanitation checklists & applicable local/provincial licensing references",
       description:
-        "An upcoming Nexus Knowledge Library collection for Edge and Enterprise could give shop owners and managers quick access to sanitation procedures, tool-sterilization checklists, and jurisdiction-specific personal-services licensing references.",
+        "Nexus Industry Knowledge on Edge and Enterprise gives shop owners and managers quick access to sanitation procedures, tool-sterilization checklists, and jurisdiction-specific personal-services licensing references.",
       jurisdictionNote:
         "Public health inspection standards and cosmetology or barbering licensing rules vary by province, state, and local health authority. Reference material supports internal readiness and does not replace official regulator guidance.",
     },
@@ -4035,7 +4035,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     knowledgeLibraryExample: {
       focus: "Non-clinical administrative references with privacy & regulatory safeguards",
       description:
-        "An upcoming Nexus Knowledge Library collection for Edge and Enterprise could organize approved front-desk intake procedures, non-clinical administrative checklists, and clinic operations references under strict access and privacy boundaries.",
+        "Nexus Industry Knowledge on Edge and Enterprise helps organize approved front-desk intake procedures, non-clinical administrative checklists, and clinic operations references under strict privacy boundaries.",
       jurisdictionNote:
         "Healthcare privacy and clinic administration rules vary by province and state. Nexus does not provide medical advice, clinical decision support, or unrestricted access to patient health records.",
     },
@@ -4124,7 +4124,7 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     knowledgeLibraryExample: {
       focus: "Contract administration, licensing references & creative business workflows",
       description:
-        "An upcoming Nexus Knowledge Library collection for Edge and Enterprise could help studios organize standard booking workflows, usage-rights checklists, and source-backed licensing or business-administration reference material.",
+        "Nexus Industry Knowledge on Edge and Enterprise helps studios organize standard booking workflows, usage-rights checklists, and licensing or business-administration references.",
       jurisdictionNote:
         "Copyright, talent licensing, and independent-contractor rules vary by jurisdiction. Reference material helps organize checklists and questions for qualified entertainment lawyers or accountants, not replace legal or tax advice.",
     },
@@ -4203,7 +4203,7 @@ export const AI_PRODUCT_COMPARISON: AiProductComparisonRow[] = [
   {
     product: "Nexus",
     positioning:
-      "Managed business AI ecosystem with tailored industry workflows, upcoming specialized knowledge resources, and Edge/Enterprise organizational access",
+      "Managed business AI ecosystem with tailored industry workflows, available Edge/Enterprise industry knowledge, and organizational access",
     href: "/pricing",
     external: false,
     highlight: true,
@@ -4279,7 +4279,7 @@ export const HOMEPAGE_FAQS: FaqItemData[] = [
     isHomepageTop3: true,
     question: "What is the difference between Cloud, Edge, and Enterprise?",
     answer:
-      "Cloud is managed AI assistance for one business-owner account ($0 mandatory setup). Edge adds dedicated hosted capacity, tailored workflows, and upcoming team permissions and industry knowledge. Enterprise adds multi-location governance and custom integration scope.",
+      "Cloud is managed AI assistance for one business-owner account ($0 mandatory setup). Edge adds dedicated hosted capacity, tailored workflows, available Nexus Industry Knowledge, and planned team permissions. Enterprise adds multi-location governance and customized private deployments.",
     link: { label: "Compare plans & pricing", href: "/pricing" },
   },
 ]
@@ -4345,10 +4345,10 @@ export const ALL_FAQS: FaqItemData[] = [
   {
     id: "what-is-nexus-knowledge-library",
     category: "Nexus Intelligence & AI",
-    question: "What is the Nexus Knowledge Library?",
+    question: "What is Nexus Industry Knowledge?",
     answer:
-      "The Nexus Knowledge Library is our upcoming premium Edge and Enterprise module of source-backed, jurisdiction-scoped industry references (tax, accounting, legal and compliance, HR, and operations) updated over time without retraining the underlying AI model.",
-    link: { label: "Explore the Knowledge Library", href: "/solutions/nexus-intelligence#knowledge-library" },
+      "Nexus Industry Knowledge is available exclusively on Nexus Edge and Enterprise, providing Nexus-maintained industry references and procedures updated over time without retraining the underlying AI model. Edge and Enterprise also support a separate, optional on-site Nexus Private Data Library for confidential company files.",
+    link: { label: "Explore Industry Knowledge & Private Data", href: "/solutions/nexus-intelligence#knowledge-library" },
   },
   {
     id: "can-nexus-provide-legal-or-tax-advice",
@@ -4442,7 +4442,7 @@ export const ALL_FAQS: FaqItemData[] = [
     isHomepageTop3: true,
     question: "Which Nexus plan is right for my business?",
     answer:
-      "Cloud is designed for an independent owner looking for managed AI assistance with no mandatory setup fee. Edge is intended for businesses needing dedicated hosted capacity, tailored workflows, and upcoming team-access and Knowledge Library capabilities. Enterprise is designed for multi-location governance and custom integration requirements.",
+      "Cloud is designed for an independent owner looking for managed AI assistance with no mandatory setup fee. Edge is intended for businesses needing dedicated hosted capacity, tailored workflows, available Nexus Industry Knowledge, and planned team-access capabilities. Enterprise is designed for multi-location governance and custom deployments.",
     link: { label: "Compare Cloud, Edge & Enterprise", href: "/pricing" },
   },
   {

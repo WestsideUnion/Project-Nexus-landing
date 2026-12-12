@@ -28,8 +28,9 @@ export function NexusIntelligenceVisual() {
           Our intelligence. Your knowledge. The world&apos;s leading AI.
         </h2>
         <p className="text-xs sm:text-sm md:text-base text-black/65 max-w-2xl leading-relaxed font-light">
-          Nexus brings together our own AI, specialized business knowledge, and leading AI
-          models—designed to work around your business.
+          Nexus combines its own AI, ready-to-use industry knowledge, and the flexibility to work
+          with leading AI models and supported external agents—all within one managed business
+          ecosystem.
         </p>
       </div>
 

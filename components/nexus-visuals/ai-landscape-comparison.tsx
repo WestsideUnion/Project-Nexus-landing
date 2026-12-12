@@ -8,6 +8,8 @@ interface CompetitorProduct {
   id: "dots" | "duet" | "grok" | "muse" | "nexus"
   name: string
   vendor: string
+  logoSrc: string
+  logoAlt: string
   href: string
   external: boolean
   featured?: boolean
@@ -18,6 +20,8 @@ const PRODUCTS: CompetitorProduct[] = [
     id: "dots",
     name: "OpenAI Dots",
     vendor: "OpenAI",
+    logoSrc: "/logos/openai.svg",
+    logoAlt: "OpenAI official logo",
     href: "https://chatgpt.com/dots",
     external: true,
   },
@@ -25,6 +29,8 @@ const PRODUCTS: CompetitorProduct[] = [
     id: "duet",
     name: "Claude Duet",
     vendor: "Anthropic",
+    logoSrc: "/logos/claude.svg",
+    logoAlt: "Claude official logo",
     href: "https://claude.com",
     external: true,
   },
@@ -32,6 +38,8 @@ const PRODUCTS: CompetitorProduct[] = [
     id: "grok",
     name: "Grok Bot",
     vendor: "xAI",
+    logoSrc: "/logos/grok.svg",
+    logoAlt: "Grok official logo",
     href: "https://grok.com",
     external: true,
   },
@@ -39,6 +47,8 @@ const PRODUCTS: CompetitorProduct[] = [
     id: "muse",
     name: "Meta Muse",
     vendor: "Meta",
+    logoSrc: "/logos/meta.svg",
+    logoAlt: "Meta official logo",
     href: "https://meta.ai",
     external: true,
   },
@@ -46,6 +56,8 @@ const PRODUCTS: CompetitorProduct[] = [
     id: "nexus",
     name: "Nexus",
     vendor: "Westside Union",
+    logoSrc: "/nexus-logo.svg",
+    logoAlt: "Nexus official logo",
     href: "/pricing",
     external: false,
     featured: true,
@@ -55,89 +67,123 @@ const PRODUCTS: CompetitorProduct[] = [
 interface ComparisonRow {
   dimension: string
   values: Record<CompetitorProduct["id"], string>
-  nexusNote?: string
+  nexusBadge?: { label: string; tone: "available" | "planned" }
 }
 
 const COMPARISON_ROWS: ComparisonRow[] = [
   {
-    dimension: "Primary Product Focus",
+    dimension: "Primary focus",
     values: {
-      dots: "Proactive personal & business assistants in ChatGPT",
-      duet: "Proactive work assistance for professionals & teams",
-      grok: "Multi-bot autonomous teammates for teams & ops",
-      muse: "Personal & small-business agent in a secure cloud VM",
-      nexus: "Managed business AI ecosystem for daily operations",
+      dots: "Proactive personal & business assistants within ChatGPT",
+      duet: "Proactive work assistance for professionals & small teams",
+      grok: "Autonomous multi-bot teammates for individuals, teams & ops",
+      muse: "Personal & small-business AI agent in a secure cloud VM",
+      nexus: "Managed business AI ecosystem built around everyday operations",
     },
   },
   {
-    dimension: "Managed Business Setup",
+    dimension: "AI approach",
     values: {
-      dots: "Self-serve via ChatGPT apps & workspace settings",
-      duet: "Self-serve via Claude desktop, mobile & Team plans",
-      grok: "Self-serve or team-configured cloud bot workspaces",
-      muse: "Self-serve inside Meta AI & Muse VM",
-      nexus: "Guided onboarding & ongoing management by Westside Union",
+      dots: "General-purpose assistant powered by OpenAI models",
+      duet: "General-purpose work assistant powered by Claude models",
+      grok: "Multi-bot autonomous agent system powered by Grok models",
+      muse: "Autonomous agent powered by Meta Muse models",
+      nexus: "Managed ecosystem combining Nexus Research AI (4B & 753B) with leading models",
     },
   },
   {
-    dimension: "AI Model Flexibility",
+    dimension: "Industry knowledge",
+    values: {
+      dots: "User-uploaded files, workspace memory & general context",
+      duet: "Project instructions, uploaded docs & workspace context",
+      grok: "Custom bot instructions, files & live data feeds",
+      muse: "User context & connected app data",
+      nexus: "Nexus Industry Knowledge collections maintained & expanded for Edge & Enterprise",
+    },
+    nexusBadge: { label: "Available — Edge & Enterprise", tone: "available" },
+  },
+  {
+    dimension: "External AI models",
     values: {
       dots: "OpenAI model family across ChatGPT tiers",
       duet: "Anthropic Claude model family",
-      grok: "xAI Grok models across multi-bot workflows",
+      grok: "xAI Grok models across bot setups",
       muse: "Meta proprietary Muse models",
-      nexus: "Nexus Research AI (4B & 753B) + Orchestrator for approved external & BYO APIs",
+      nexus: "Nexus AI Orchestrator coordinates Nexus AI with approved external & optional BYO APIs",
     },
-    nexusNote: "Routing & BYO API confirmed per plan",
   },
   {
-    dimension: "Specialized Industry Knowledge",
+    dimension: "External agent collaboration",
     values: {
-      dots: "User files, workspace memory & connected context",
-      duet: "Project instructions, uploaded docs & workspace context",
-      grok: "Custom bot rules, files & real-time data feeds",
-      muse: "User context & connected app data",
-      nexus: "Dedicated Nexus Knowledge Library for operational & regulatory references",
+      dots: "Operates inside ChatGPT with app connectors & browser sessions",
+      duet: "Operates inside Claude with workspace connectors",
+      grok: "Multi-bot coordination inside Grok workspaces",
+      muse: "App connectors & partner extensions inside Muse VM",
+      nexus: "Designed to coordinate with supported external agents via authorized integrations",
     },
-    nexusNote: "Planned · Edge & Enterprise",
+    nexusBadge: { label: "In development", tone: "planned" },
   },
   {
-    dimension: "Business Team Access",
+    dimension: "Staff permissions",
     values: {
-      dots: "Individual plans; admin controls on Business & Enterprise",
-      duet: "Individual Pro; admin controls on Team & Enterprise",
-      grok: "Team workspaces with multi-bot hierarchies",
+      dots: "Individual plans; admin governance on ChatGPT Business & Enterprise",
+      duet: "Individual Pro; team controls on Claude Team & Enterprise",
+      grok: "Individual & team workspaces with bot hierarchies",
       muse: "Individual & small-business isolated VM accounts",
-      nexus: "Owner-only on Cloud; role-based employee permissions on Edge & Enterprise",
+      nexus: "Owner-only on Cloud; customizable employee roles & approval rules on Edge & Enterprise",
     },
-    nexusNote: "Team roles planned · Edge & Enterprise",
+    nexusBadge: { label: "Planned · Edge & Enterprise", tone: "planned" },
   },
   {
-    dimension: "Private On-Site Data Library",
+    dimension: "On-site private data",
     values: {
-      dots: "Cloud workspace storage; custom enterprise terms vary",
+      dots: "Cloud workspace storage; custom enterprise options vary",
       duet: "Cloud workspace storage; enterprise data options vary",
       grok: "Cloud deployment; private hosting depends on enterprise tier",
       muse: "Isolated cloud VM storage managed by Meta",
-      nexus: "Optional on-site Nexus Private Data Library with local storage & retrieval",
+      nexus: "Optional on-site Nexus Private Data Library for local storage & retrieval",
     },
-    nexusNote: "Planned optional · Edge & Enterprise",
+    nexusBadge: { label: "Optional · Edge & Enterprise", tone: "planned" },
   },
   {
-    dimension: "Offline / Local AI Options",
+    dimension: "Setup and management",
     values: {
-      dots: "Cloud-hosted operation (internet required)",
-      duet: "Cloud-hosted operation (internet required)",
-      grok: "Cloud-hosted operation (internet required)",
-      muse: "Cloud VM operation (internet required)",
-      nexus: "4B local AI on Nexus Bot; optional local data/offline setups assessed separately",
+      dots: "Self-serve via ChatGPT apps & workspace settings",
+      duet: "Self-serve via Claude apps & Team console",
+      grok: "Self-serve or team-configured cloud workspaces",
+      muse: "Self-serve inside Meta AI & Muse VM",
+      nexus: "Guided onboarding, workflow setup & ongoing care by Westside Union",
     },
-    nexusNote: "Hosted plans run online; offline scope separately assessed",
   },
 ]
 
 const COMPETITORS = PRODUCTS.filter((p) => !p.featured)
 const NEXUS_PRODUCT = PRODUCTS.find((p) => p.featured)!
+
+function BrandLogo({
+  src,
+  alt,
+  size = 20,
+}: {
+  src: string
+  alt: string
+  size?: number
+}) {
+  return (
+    <span className="w-8 h-8 rounded-lg bg-white border border-black/8 flex items-center justify-center shrink-0 p-1.5 shadow-2xs">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={src}
+        alt={alt}
+        width={size}
+        height={size}
+        loading="lazy"
+        decoding="async"
+        className="w-full h-full object-contain"
+      />
+    </span>
+  )
+}
 
 export function AiLandscapeComparison() {
   const [selectedCompetitorId, setSelectedCompetitorId] =
@@ -148,9 +194,9 @@ export function AiLandscapeComparison() {
 
   return (
     <div className="space-y-4">
-      {/* ── DESKTOP MATRIX (Matches PlanComparisonVisual styling) ─────────── */}
+      {/* ── DESKTOP MATRIX (Matches PlanComparisonVisual visual system) ──── */}
       <div className="hidden lg:block overflow-x-auto rounded-2xl border border-black/7 bg-white shadow-2xs">
-        <div className="min-w-[920px]">
+        <div className="min-w-[960px]">
           {/* Header Row */}
           <div className="grid grid-cols-6 border-b border-black/8 bg-nx-alt">
             <div className="p-4 text-[11px] font-mono uppercase tracking-widest text-black/55 flex items-end">
@@ -159,24 +205,28 @@ export function AiLandscapeComparison() {
             {PRODUCTS.map((product) => (
               <div
                 key={product.id}
-                className={`p-4 flex flex-col justify-between gap-1.5 ${
+                className={`p-4 flex flex-col justify-between gap-2.5 ${
                   product.featured
                     ? "bg-emerald-50/50 text-emerald-950 border-l border-emerald-200/60"
                     : "border-l border-black/5"
                 }`}
               >
-                <div>
-                  <div className="text-[10px] font-mono uppercase tracking-widest text-black/45">
-                    {product.vendor}
-                  </div>
-                  <div
-                    className={`text-xs font-semibold mt-0.5 ${
-                      product.featured ? "text-emerald-950" : "text-nx-ink"
-                    }`}
-                  >
-                    {product.name}
+                <div className="flex items-center gap-2.5">
+                  <BrandLogo src={product.logoSrc} alt={product.logoAlt} />
+                  <div className="min-w-0">
+                    <div className="text-[10px] font-mono uppercase tracking-widest text-black/45 truncate">
+                      {product.vendor}
+                    </div>
+                    <div
+                      className={`text-xs font-semibold truncate ${
+                        product.featured ? "text-emerald-950" : "text-nx-ink"
+                      }`}
+                    >
+                      {product.name}
+                    </div>
                   </div>
                 </div>
+
                 {product.external ? (
                   <a
                     href={product.href}
@@ -184,7 +234,7 @@ export function AiLandscapeComparison() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-[10px] font-medium text-nx-accent hover:underline underline-offset-2 w-fit"
                   >
-                    <span>Official docs</span>
+                    <span>Official site</span>
                     <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
                   </a>
                 ) : (
@@ -218,9 +268,15 @@ export function AiLandscapeComparison() {
                   }`}
                 >
                   <span>{row.values[product.id]}</span>
-                  {product.featured && row.nexusNote && (
-                    <span className="inline-block text-[10px] font-mono px-2 py-0.5 rounded-full bg-nx-accent-soft text-nx-accent border border-nx-accent/20 w-fit">
-                      {row.nexusNote}
+                  {product.featured && row.nexusBadge && (
+                    <span
+                      className={`inline-block text-[10px] font-mono px-2 py-0.5 rounded-full border w-fit ${
+                        row.nexusBadge.tone === "available"
+                          ? "bg-emerald-50 text-emerald-800 border-emerald-200/80 font-semibold"
+                          : "bg-nx-accent-soft text-nx-accent border-nx-accent/20"
+                      }`}
+                    >
+                      {row.nexusBadge.label}
                     </span>
                   )}
                 </div>
@@ -230,7 +286,7 @@ export function AiLandscapeComparison() {
         </div>
       </div>
 
-      {/* ── MOBILE & TABLET 2-PRODUCT SELECTOR (Clean, Readable Side-by-Side) */}
+      {/* ── MOBILE & TABLET 2-PRODUCT SELECTOR ───────────────────────────── */}
       <div className="lg:hidden space-y-4">
         <div className="rounded-2xl bg-nx-alt border border-black/7 p-3.5 space-y-2.5">
           <div className="flex items-center justify-between gap-2">
@@ -243,7 +299,7 @@ export function AiLandscapeComparison() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-[11px] font-medium text-nx-accent hover:underline underline-offset-2"
             >
-              <span>{selectedCompetitor.name} docs</span>
+              <span>{selectedCompetitor.name} site</span>
               <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
             </a>
           </div>
@@ -261,14 +317,27 @@ export function AiLandscapeComparison() {
                   type="button"
                   role="tab"
                   aria-selected={active}
-                  onClick={() => setSelectedCompetitorId(comp.id as Exclude<CompetitorProduct["id"], "nexus">)}
-                  className={`px-3 py-2 rounded-xl text-xs transition-all cursor-pointer text-center ${
+                  onClick={() =>
+                    setSelectedCompetitorId(comp.id as Exclude<CompetitorProduct["id"], "nexus">)
+                  }
+                  className={`px-3 py-2 rounded-xl text-xs transition-all cursor-pointer flex items-center justify-center gap-2 ${
                     active
                       ? "bg-nx-accent text-nx-accent-text font-medium shadow-2xs"
-                      : "bg-white border border-black/8 text-black/70 hover:text-nx-ink"
+                      : "bg-white border border-black/8 text-black/75 hover:text-nx-ink"
                   }`}
                 >
-                  {comp.name}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={comp.logoSrc}
+                    alt=""
+                    aria-hidden="true"
+                    width={14}
+                    height={14}
+                    className={`w-3.5 h-3.5 object-contain shrink-0 ${
+                      active && (comp.id === "dots" || comp.id === "grok") ? "invert" : ""
+                    }`}
+                  />
+                  <span className="truncate">{comp.name}</span>
                 </button>
               )
             })}
@@ -278,21 +347,27 @@ export function AiLandscapeComparison() {
         <div className="rounded-2xl border border-black/7 bg-white shadow-2xs overflow-hidden">
           {/* 2-Column Header */}
           <div className="grid grid-cols-2 border-b border-black/8 bg-nx-alt text-xs">
-            <div className="p-3.5">
-              <div className="text-[10px] font-mono uppercase tracking-widest text-black/45">
-                {selectedCompetitor.vendor}
+            <div className="p-3.5 flex items-center gap-2.5">
+              <BrandLogo src={selectedCompetitor.logoSrc} alt={selectedCompetitor.logoAlt} />
+              <div className="min-w-0">
+                <div className="text-[10px] font-mono uppercase tracking-widest text-black/45 truncate">
+                  {selectedCompetitor.vendor}
+                </div>
+                <div className="font-semibold text-nx-ink truncate">{selectedCompetitor.name}</div>
               </div>
-              <div className="font-semibold text-nx-ink mt-0.5">{selectedCompetitor.name}</div>
             </div>
-            <div className="p-3.5 bg-emerald-50/50 border-l border-emerald-200/60">
-              <div className="text-[10px] font-mono uppercase tracking-widest text-emerald-800/70">
-                {NEXUS_PRODUCT.vendor}
+            <div className="p-3.5 bg-emerald-50/50 border-l border-emerald-200/60 flex items-center gap-2.5">
+              <BrandLogo src={NEXUS_PRODUCT.logoSrc} alt={NEXUS_PRODUCT.logoAlt} />
+              <div className="min-w-0">
+                <div className="text-[10px] font-mono uppercase tracking-widest text-emerald-800/70 truncate">
+                  {NEXUS_PRODUCT.vendor}
+                </div>
+                <div className="font-semibold text-emerald-950 truncate">{NEXUS_PRODUCT.name}</div>
               </div>
-              <div className="font-semibold text-emerald-950 mt-0.5">{NEXUS_PRODUCT.name}</div>
             </div>
           </div>
 
-          {/* Stacked Dimension Cards */}
+          {/* Stacked Dimension Rows */}
           <div className="divide-y divide-black/6">
             {COMPARISON_ROWS.map((row) => (
               <div key={row.dimension}>
@@ -305,9 +380,15 @@ export function AiLandscapeComparison() {
                   </div>
                   <div className="p-3.5 bg-emerald-50/25 border-l border-emerald-200/50 text-xs text-nx-ink leading-relaxed flex flex-col justify-between gap-2">
                     <span>{row.values.nexus}</span>
-                    {row.nexusNote && (
-                      <span className="inline-block text-[10px] font-mono px-2 py-0.5 rounded-full bg-nx-accent-soft text-nx-accent border border-nx-accent/20 w-fit">
-                        {row.nexusNote}
+                    {row.nexusBadge && (
+                      <span
+                        className={`inline-block text-[10px] font-mono px-2 py-0.5 rounded-full border w-fit ${
+                          row.nexusBadge.tone === "available"
+                            ? "bg-emerald-50 text-emerald-800 border-emerald-200/80 font-semibold"
+                            : "bg-nx-accent-soft text-nx-accent border-nx-accent/20"
+                        }`}
+                      >
+                        {row.nexusBadge.label}
                       </span>
                     )}
                   </div>
@@ -318,13 +399,11 @@ export function AiLandscapeComparison() {
         </div>
       </div>
 
-      {/* ── FACTUAL DISCLOSURE & OFFICIAL LINKS ───────────────────────────── */}
+      {/* ── FACTUAL DISCLOSURE & TRADEMARK NOTE ──────────────────────────── */}
       <p className="text-[11px] text-black/55 leading-relaxed px-1">
-        This comparison summarizes each product&apos;s primary approach based on publicly available
-        official documentation and is intended to help businesses choose an appropriate fit—not to
-        suggest that other products lack business features, connectors, or team tiers. Product
-        capabilities change rapidly; review each provider&apos;s official site for current terms and
-        features.
+        This comparison summarizes each product&apos;s primary positioning based on official
+        documentation and does not imply partnerships, endorsements, or that competing products lack
+        enterprise features. All third-party trademarks and logos belong to their respective owners.
       </p>
     </div>
   )

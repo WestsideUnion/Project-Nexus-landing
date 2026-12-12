@@ -287,19 +287,19 @@ export default async function IndustryDetailPage({
             </p>
           </div>
 
-          {/* 5B. Upcoming Knowledge Library Direction (Edge & Enterprise) */}
-          <div className="rounded-2xl bg-white border border-black/8 p-6 sm:p-8 shadow-2xs space-y-4">
+          {/* 5B. Nexus Industry Knowledge (Available — Edge & Enterprise) */}
+          <div className="rounded-2xl bg-white border border-emerald-200/80 p-6 sm:p-8 shadow-2xs space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-black/6">
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-widest text-nx-accent font-semibold block mb-1">
-                  NEXUS KNOWLEDGE LIBRARY · UPCOMING DIRECTION
+                <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-800 font-semibold block mb-1">
+                  NEXUS INDUSTRY KNOWLEDGE
                 </span>
                 <h3 className="text-base sm:text-lg font-medium text-nx-ink">
                   {industry.knowledgeLibraryExample.focus}
                 </h3>
               </div>
-              <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-nx-accent-soft text-nx-accent border border-nx-accent/20 self-start sm:self-center">
-                In Development · Edge &amp; Enterprise
+              <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/80 font-semibold self-start sm:self-center">
+                Available — Edge &amp; Enterprise
               </span>
             </div>
 

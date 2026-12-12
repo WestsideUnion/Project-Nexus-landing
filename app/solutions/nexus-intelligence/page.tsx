@@ -5,14 +5,10 @@ import type { Metadata } from "next"
 import {
   ArrowRight,
   BookOpen,
-  Briefcase,
   ChevronDown,
   Cpu,
-  Server,
-  ShieldCheck,
+  Network,
   Sparkles,
-  Utensils,
-  Wrench,
 } from "lucide-react"
 import { MobileNav } from "@/components/mobile-nav"
 import { SiteFooter } from "@/components/site-footer"
@@ -23,20 +19,27 @@ import {
   NexusResearchAiVisual,
   NexusOrchestratorVisual,
   NexusKnowledgePrivacyVisual,
+  NexusAgentCollaborationVisual,
 } from "@/components/nexus-visuals/nexus-intelligence-diagrams"
 import { AiLandscapeComparison } from "@/components/nexus-visuals/ai-landscape-comparison"
 
 export const metadata: Metadata = {
   title: "Nexus Intelligence | Nexus by Westside Union",
   description:
-    "The right intelligence for every part of your business. Nexus combines Nexus Research AI (4B and 753B), the Nexus AI Orchestrator, specialized industry knowledge, and optional private on-site data libraries.",
+    "Nexus combines its own AI, ready-to-use industry knowledge, and the flexibility to work with leading AI models and supported external agents—all within one managed business ecosystem.",
 }
 
 const HERO_PILLARS = [
   {
     icon: Sparkles,
-    title: "Nexus Research AI (4B & 753B)",
-    desc: "Our own model family—compact local intelligence on Nexus Bot paired with advanced remote reasoning.",
+    title: "Nexus Research AI",
+    desc: "Two configurations of our own model family: local 4B on Nexus Bot and remote 753B for complex tasks.",
+  },
+  {
+    icon: BookOpen,
+    title: "Nexus Industry Knowledge",
+    badge: "Available — Edge & Enterprise",
+    desc: "Ready-to-use industry knowledge for Edge and Enterprise, plus optional on-site private data storage.",
   },
   {
     icon: Cpu,
@@ -44,41 +47,9 @@ const HERO_PILLARS = [
     desc: "Coordinates Nexus Research AI with approved external models and optional owner-connected APIs.",
   },
   {
-    icon: BookOpen,
-    title: "Industry Knowledge Library",
-    desc: "Evolving professional reference material for Edge and Enterprise, updated independently of model training.",
-  },
-  {
-    icon: Server,
-    title: "Private On-Site Data Library",
-    desc: "Optional local storage and retrieval for confidential company documents on Edge and Enterprise.",
-  },
-] as const
-
-const BUSINESS_EXAMPLES = [
-  {
-    industry: "Restaurant",
-    icon: Utensils,
-    request: "Review inventory needs for the coming week.",
-    outcome:
-      "Combines authorized business records, private kitchen SOPs, and a suitable AI model to prepare a purchasing recommendation.",
-    guardrail: "Actual order placement requires connector permissions and owner approval.",
-  },
-  {
-    industry: "Professional Firm",
-    icon: Briefcase,
-    request: "Prepare an overview of a regulatory requirement.",
-    outcome:
-      "Brings together internal firm templates from a private library with jurisdiction-scoped references from the upcoming Knowledge Library.",
-    guardrail: "Assists preparation and research—the firm remains responsible for legal or tax decisions.",
-  },
-  {
-    industry: "Home Services",
-    icon: Wrench,
-    request: "Summarize new job requests and recommend dispatch priorities.",
-    outcome:
-      "Coordinates authorized scheduling data and private trade operating procedures to organize the day's field queue.",
-    guardrail: "Customer confirmations and dispatch changes follow your approval rules.",
+    icon: Network,
+    title: "External Agent Collaboration",
+    desc: "Designed to coordinate tasks with supported external agents when authorized.",
   },
 ] as const
 
@@ -104,8 +75,9 @@ export default function NexusIntelligencePage() {
             </h1>
 
             <p className="text-sm sm:text-base text-black/68 leading-relaxed max-w-xl font-light">
-              Nexus brings together our own AI, specialized business knowledge, private on-site data
-              options, and leading external models in one managed business ecosystem.
+              Nexus combines its own AI, ready-to-use industry knowledge, and the flexibility to
+              work with leading AI models and supported external agents—all within one managed
+              business ecosystem.
             </p>
 
             <div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center gap-3">
@@ -132,7 +104,7 @@ export default function NexusIntelligencePage() {
                 <div className="w-10 h-10 rounded-2xl bg-white border border-black/8 flex items-center justify-center shadow-2xs shrink-0">
                   <Image
                     src="/nexus-logo.svg"
-                    alt="Nexus"
+                    alt="Nexus official logo"
                     width={26}
                     height={26}
                     className="object-contain"
@@ -141,7 +113,7 @@ export default function NexusIntelligencePage() {
                 <div>
                   <div className="text-sm font-medium text-nx-ink">Inside Nexus Intelligence</div>
                   <div className="text-xs text-black/55">
-                    Four connected capabilities—managed as one
+                    One managed ecosystem connecting models, knowledge &amp; agents
                   </div>
                 </div>
               </div>
@@ -154,8 +126,15 @@ export default function NexusIntelligencePage() {
                       key={item.title}
                       className="p-4 rounded-2xl bg-white border border-black/6 space-y-2 shadow-2xs"
                     >
-                      <div className="w-8 h-8 rounded-xl bg-nx-accent-soft border border-nx-accent/20 flex items-center justify-center">
-                        <Icon className="w-4 h-4 text-nx-accent" aria-hidden="true" />
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="w-8 h-8 rounded-xl bg-nx-accent-soft border border-nx-accent/20 flex items-center justify-center shrink-0">
+                          <Icon className="w-4 h-4 text-nx-accent" aria-hidden="true" />
+                        </div>
+                        {"badge" in item && item.badge && (
+                          <span className="text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/80 font-semibold">
+                            Available
+                          </span>
+                        )}
                       </div>
                       <h2 className="text-xs sm:text-sm font-medium text-nx-ink leading-snug">
                         {item.title}
@@ -170,7 +149,7 @@ export default function NexusIntelligencePage() {
         </div>
       </section>
 
-      {/* ── 2. NEXUS RESEARCH AI (4B & 753B VISUAL A) ──────────────────────── */}
+      {/* ── 2. NEXUS RESEARCH AI (4B & 753B) ───────────────────────────────── */}
       <section className="py-20 sm:py-24 px-6 md:px-12 lg:px-20 bg-white border-b border-black/6">
         <div className="max-w-6xl mx-auto space-y-8">
           <div className="max-w-2xl space-y-3">
@@ -182,9 +161,9 @@ export default function NexusIntelligencePage() {
               Two scales of intelligence. One connected ecosystem.
             </h2>
             <p className="text-sm text-black/68 leading-relaxed">
-              From compact intelligence running on Nexus Bot to advanced reasoning powered by our
-              larger Nexus Research AI model, Nexus brings different levels of intelligence together
-              according to the task.
+              Two configurations of Nexus&apos;s own AI model family: the locally operated 4B model
+              used in Nexus Bot and the larger 753B configuration for complex reasoning and
+              advanced industry tasks.
             </p>
           </div>
 
@@ -202,26 +181,82 @@ export default function NexusIntelligencePage() {
             </summary>
             <div className="px-5 pb-5 pt-3 border-t border-black/6 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-black/65 leading-relaxed">
               <p>
-                <strong>Model family &amp; registry governance:</strong> Nexus Research AI is an
-                ongoing model development program featuring a compact 4B local configuration and a
-                larger 753B remote configuration. Model identifiers, training provenance, evaluation
-                benchmarks, and production availability are tracked in our internal model registry
-                and confirmed per commercial release.
+                <strong>Model family &amp; registry governance:</strong> Nexus Research AI is our
+                own model family featuring a compact 4B local configuration and a larger 753B remote
+                configuration. Model identifiers, training provenance, evaluation records, and
+                production deployment status are tracked in our internal model registry.
               </p>
               <p>
                 <strong>On-robot safety independence:</strong> The 4B model supports responsive
-                local AI tasks on Nexus Bot and can work in parallel with remote 753B reasoning
-                through the Nexus AI Orchestrator. The 753B model does not run on embedded robot
-                hardware, and local robot motion and emergency safety functions remain independent
-                of AI-model availability.
+                local AI tasks on Nexus Bot and can operate in parallel with remote 753B reasoning
+                via the orchestrator. The 753B model does not run on embedded robot hardware, and
+                local robot motion and emergency safety remain independent of AI availability.
               </p>
             </div>
           </details>
         </div>
       </section>
 
-      {/* ── 3. NEXUS AI ORCHESTRATOR (VISUAL B) ────────────────────────────── */}
-      <section className="py-20 sm:py-24 px-6 md:px-12 lg:px-20 bg-nx-alt border-b border-black/6">
+      {/* ── 3. NEXUS INDUSTRY KNOWLEDGE & PRIVATE DATA LIBRARY ─────────────── */}
+      <section
+        id="knowledge-library"
+        className="py-20 sm:py-24 px-6 md:px-12 lg:px-20 bg-nx-alt border-b border-black/6 scroll-mt-24"
+      >
+        <div className="max-w-6xl mx-auto space-y-8">
+          <div className="max-w-2xl space-y-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <Tag>NEXUS INDUSTRY KNOWLEDGE</Tag>
+              <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/80 font-semibold">
+                AVAILABLE — EDGE &amp; ENTERPRISE
+              </span>
+            </div>
+            <h2
+              className="text-3xl sm:text-4xl font-light text-nx-ink tracking-tight"
+              style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}
+            >
+              Industry knowledge, ready when your business needs it.
+            </h2>
+            <p className="text-sm text-black/68 leading-relaxed">
+              Nexus brings specialized industry knowledge into your business AI environment, helping
+              your team work with relevant professional references, procedures, and information—plus
+              optional on-site Private Data Library storage for confidential company files.
+            </p>
+          </div>
+
+          <NexusKnowledgePrivacyVisual />
+
+          <details className="group rounded-2xl bg-white border border-black/7 overflow-hidden">
+            <summary className="list-none cursor-pointer px-5 py-3.5 flex items-center justify-between gap-4 hover:bg-nx-alt/60 transition-colors">
+              <span className="text-xs sm:text-sm font-medium text-nx-ink">
+                Coverage, privacy separation &amp; professional advice boundaries
+              </span>
+              <ChevronDown
+                className="w-4 h-4 text-black/50 transition-transform duration-200 group-open:rotate-180 shrink-0"
+                aria-hidden="true"
+              />
+            </summary>
+            <div className="px-5 pb-5 pt-3 border-t border-black/6 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-black/65 leading-relaxed">
+              <p>
+                <strong>Two separate libraries:</strong> Nexus Industry Knowledge (Nexus-maintained
+                collections available exclusively on Edge and Enterprise) and Nexus Private Data
+                Library (your own confidential documents stored in an optional on-site environment)
+                have separate ownership, access, retention, and privacy policies. Individual
+                industry collections vary in coverage, jurisdictions, and update schedules.
+              </p>
+              <p>
+                <strong>Local storage &amp; professional scope:</strong> Standard hosted Nexus Edge
+                does not require on-site equipment; local-only and offline capabilities depend on
+                the deployed configuration, and external model access to private data requires
+                explicit authorization. Reference collections assist research and preparation—they
+                do not replace licensed lawyers, accountants, tax advisers, or clinicians.
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      {/* ── 4. NEXUS AI ORCHESTRATOR ───────────────────────────────────────── */}
+      <section className="py-20 sm:py-24 px-6 md:px-12 lg:px-20 bg-white border-b border-black/6">
         <div className="max-w-6xl mx-auto space-y-8">
           <div className="max-w-2xl space-y-3">
             <Tag>NEXUS AI ORCHESTRATOR</Tag>
@@ -232,70 +267,18 @@ export default function NexusIntelligencePage() {
               Nexus chooses the right intelligence for the job.
             </h2>
             <p className="text-sm text-black/68 leading-relaxed">
-              Instead of relying on one model for every problem, Nexus coordinates Nexus Research AI
-              with approved external models—such as supported models from OpenAI, Anthropic, Google,
-              and xAI—plus your own optional AI API credentials.
+              Coordinates suitable Nexus and third-party models—including supported models from
+              OpenAI, Anthropic, Google, and xAI—supports customer-provided API connections where
+              available, and enables authorized collaboration with supported external agents.
             </p>
           </div>
 
           <NexusOrchestratorVisual />
 
-          <details className="group rounded-2xl bg-white border border-black/7 overflow-hidden">
-            <summary className="list-none cursor-pointer px-5 py-3.5 flex items-center justify-between gap-4 hover:bg-nx-alt/60 transition-colors">
-              <span className="text-xs sm:text-sm font-medium text-nx-ink">
-                More on Bring Your Own AI API, billing &amp; provider boundaries
-              </span>
-              <ChevronDown
-                className="w-4 h-4 text-black/50 transition-transform duration-200 group-open:rotate-180 shrink-0"
-                aria-hidden="true"
-              />
-            </summary>
-            <div className="px-5 pb-5 pt-3 border-t border-black/6 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-black/65 leading-relaxed">
-              <p>
-                <strong>Optional &amp; tenant-scoped:</strong> Connecting your own AI provider API
-                is completely optional—Nexus includes managed AI out of the box. Customer-supplied
-                credentials are protected per tenant, and external usage charges, permissions, and
-                provider availability depend on your plan and provider account.
-              </p>
-              <p>
-                <strong>Clear boundaries:</strong> Business API credentials are separate from
-                personal consumer plans such as ChatGPT Plus or Claude Pro. Not every model on the
-                market is automatically supported, and connecting an external API does not imply
-                direct control of third-party autonomous agents.
-              </p>
-            </div>
-          </details>
-        </div>
-      </section>
-
-      {/* ── 4. KNOWLEDGE & PRIVACY (VISUAL C) ──────────────────────────────── */}
-      <section
-        id="knowledge-library"
-        className="py-20 sm:py-24 px-6 md:px-12 lg:px-20 bg-white border-b border-black/6 scroll-mt-24"
-      >
-        <div className="max-w-6xl mx-auto space-y-8">
-          <div className="max-w-2xl space-y-3">
-            <Tag>KNOWLEDGE &amp; PRIVACY · EDGE &amp; ENTERPRISE</Tag>
-            <h2
-              className="text-3xl sm:text-4xl font-light text-nx-ink tracking-tight"
-              style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}
-            >
-              Your knowledge. Your business. Your control.
-            </h2>
-            <p className="text-sm text-black/68 leading-relaxed">
-              For businesses that handle confidential information, Nexus Edge and Enterprise can be
-              configured with a private, on-site data library—giving authorized teams access to
-              their own business knowledge with greater control over where information is stored and
-              processed.
-            </p>
-          </div>
-
-          <NexusKnowledgePrivacyVisual />
-
           <details className="group rounded-2xl bg-nx-alt border border-black/7 overflow-hidden">
             <summary className="list-none cursor-pointer px-5 py-3.5 flex items-center justify-between gap-4 hover:bg-black/[0.02] transition-colors">
               <span className="text-xs sm:text-sm font-medium text-nx-ink">
-                Governance details: Ownership, offline scope &amp; professional advice boundaries
+                More on Bring Your Own AI API, billing &amp; provider availability
               </span>
               <ChevronDown
                 className="w-4 h-4 text-black/50 transition-transform duration-200 group-open:rotate-180 shrink-0"
@@ -304,82 +287,47 @@ export default function NexusIntelligencePage() {
             </summary>
             <div className="px-5 pb-5 pt-3 border-t border-black/6 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-black/65 leading-relaxed">
               <p>
-                <strong>Two distinct resources:</strong> The Nexus Knowledge Library (industry
-                references maintained by Nexus Research and contributors) and the Nexus Private Data
-                Library (your company&apos;s confidential files) follow separate ownership, access,
-                retention, and privacy policies. Both are planned premium capabilities exclusive to
-                Nexus Edge and Enterprise, subject to agreed deployment scope.
+                <strong>Optional &amp; tenant-scoped:</strong> Connecting your own external AI API
+                is optional—Nexus includes managed AI out of the box. Customer API credentials are
+                protected per tenant, and external usage charges, permissions, and provider
+                availability vary by plan and provider account.
               </p>
               <p>
-                <strong>Local storage vs. offline AI:</strong> Standard hosted Nexus Edge does not
-                require on-site hardware. Where a private on-site data library is deployed, local
-                retrieval can continue serving supported local workflows during internet outages,
-                though full offline AI inference requires separately supported local models.
-                Industry references assist preparation and never replace licensed lawyers,
-                accountants, tax advisers, or clinicians.
+                <strong>Separate from consumer plans:</strong> Business API credentials are separate
+                from personal subscriptions such as ChatGPT Plus or Claude Pro, and do not
+                automatically grant access to standalone agent products like Dots or Duet.
               </p>
             </div>
           </details>
         </div>
       </section>
 
-      {/* ── 5. REAL BUSINESS EXAMPLES (3 CONCISE SCENARIOS) ────────────────── */}
-      <section className="py-20 sm:py-24 px-6 md:px-12 lg:px-20 bg-nx-alt border-b border-black/6">
+      {/* ── 5. NEXUS AI AGENT COLLABORATION ────────────────────────────────── */}
+      <section
+        id="agent-collaboration"
+        className="py-20 sm:py-24 px-6 md:px-12 lg:px-20 bg-nx-alt border-b border-black/6 scroll-mt-24"
+      >
         <div className="max-w-6xl mx-auto space-y-8">
-          <div className="max-w-2xl space-y-2">
-            <Tag>REAL BUSINESS EXAMPLES</Tag>
+          <div className="max-w-2xl space-y-3">
+            <Tag>AI AGENT COLLABORATION</Tag>
             <h2
               className="text-3xl sm:text-4xl font-light text-nx-ink tracking-tight"
               style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}
             >
-              Built for everyday business decisions.
+              Your AI agents can work together.
             </h2>
-            <p className="text-sm text-black/65 leading-relaxed">
-              Three practical ways Nexus brings business data, specialized knowledge, and suitable
-              AI together.
+            <p className="text-sm text-black/68 leading-relaxed">
+              Already using other AI agents? Nexus is designed to coordinate with supported tools
+              and agents, allowing businesses to share tasks, exchange results, and organize work
+              through one managed ecosystem.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {BUSINESS_EXAMPLES.map((ex) => {
-              const Icon = ex.icon
-              return (
-                <div
-                  key={ex.industry}
-                  className="p-6 rounded-2xl bg-white border border-black/7 shadow-2xs flex flex-col justify-between gap-4"
-                >
-                  <div className="space-y-3.5">
-                    <div className="flex items-center gap-2.5">
-                      <div className="w-9 h-9 rounded-xl bg-nx-accent-soft border border-nx-accent/20 flex items-center justify-center shrink-0">
-                        <Icon className="w-4 h-4 text-nx-accent" aria-hidden="true" />
-                      </div>
-                      <h3 className="text-sm sm:text-base font-medium text-nx-ink">
-                        {ex.industry}
-                      </h3>
-                    </div>
-
-                    <div className="p-3 rounded-xl bg-nx-alt border border-black/5 text-xs font-medium text-nx-ink">
-                      &ldquo;{ex.request}&rdquo;
-                    </div>
-
-                    <p className="text-xs text-black/68 leading-relaxed">{ex.outcome}</p>
-                  </div>
-
-                  <div className="pt-3 border-t border-black/6 flex items-start gap-2 text-[11px] text-black/58">
-                    <ShieldCheck
-                      className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5"
-                      aria-hidden="true"
-                    />
-                    <span>{ex.guardrail}</span>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
+          <NexusAgentCollaborationVisual />
         </div>
       </section>
 
-      {/* ── 6. AI PRODUCT LANDSCAPE (PRICING-STYLE COMPARISON) ─────────────── */}
+      {/* ── 6. AI PRODUCT LANDSCAPE (PRICING-STYLE WITH OFFICIAL LOGOS) ────── */}
       <section
         id="ai-comparison"
         className="py-20 sm:py-24 px-6 md:px-12 lg:px-20 bg-white border-b border-black/6 scroll-mt-24"
@@ -432,7 +380,7 @@ export default function NexusIntelligencePage() {
                   NEXUS CLOUD
                 </div>
                 <h3 className="text-base font-medium text-nx-ink">
-                  Owner-only, managed AI experience.
+                  Owner-only managed AI workspace.
                 </h3>
                 <p className="text-xs text-black/65 leading-relaxed">
                   One primary business-owner account with everyday workflows, approved connections,
@@ -453,12 +401,12 @@ export default function NexusIntelligencePage() {
                   NEXUS EDGE
                 </div>
                 <h3 className="text-base font-medium text-nx-ink">
-                  Dedicated capacity, team permissions &amp; private data options.
+                  Dedicated capacity, Industry Knowledge &amp; private data options.
                 </h3>
                 <p className="text-xs text-black/68 leading-relaxed">
                   Hosted and managed by Westside Union (no mandatory local hardware) with dedicated
-                  capacity, planned employee permissions, professional knowledge resources, and
-                  optional private on-site data capability.
+                  capacity, available Nexus Industry Knowledge, planned employee access controls,
+                  and optional on-site private data configurations.
                 </p>
               </div>
               <Link
@@ -475,11 +423,11 @@ export default function NexusIntelligencePage() {
                   NEXUS ENTERPRISE
                 </div>
                 <h3 className="text-base font-medium text-nx-ink">
-                  Advanced organizational control &amp; custom deployments.
+                  Advanced organization permissions &amp; custom private deployments.
                 </h3>
                 <p className="text-xs text-black/65 leading-relaxed">
-                  Multi-location governance, custom infrastructure, and private knowledge and data
-                  deployments scoped around your organization.
+                  Multi-location requirements, available industry knowledge, advanced organization
+                  permissions, and customized private data deployments.
                 </p>
               </div>
               <a
@@ -496,7 +444,7 @@ export default function NexusIntelligencePage() {
       {/* ── CONSULTATION FORM ───────────────────────────────────────────────── */}
       <ConsultationForm
         title="Find the right Nexus setup for your business."
-        subtitle="Tell us about your team, tools, and privacy needs. We'll walk you through whether Cloud, Edge, or Enterprise fits best."
+        subtitle="Tell us about your team, tools, and knowledge needs. We'll walk you through whether Cloud, Edge, or Enterprise fits best."
       />
 
       <SiteFooter />
