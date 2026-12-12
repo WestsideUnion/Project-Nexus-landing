@@ -50,14 +50,14 @@ const SOLUTIONS_ITEMS = [
   },
   {
     label: "AI Team & Workflows",
-    desc: "One Nexus assistant backed by seven specialized business workflows.",
-    href: "/#ai-team",
+    desc: "See how one Nexus assistant coordinates seven specialized business workflows.",
+    href: "/how-it-works",
     icon: Users,
   },
   {
     label: "Business Automation",
     desc: "Connect your existing software, calendars, POS, and channels.",
-    href: "/#connections",
+    href: "/connections",
     icon: Layers,
   },
 ]

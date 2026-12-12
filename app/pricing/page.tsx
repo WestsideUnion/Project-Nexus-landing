@@ -273,8 +273,8 @@ export default function PricingPage() {
             <p className="text-[11px] text-black/55">
               Planned lease &amp; purchase options paired with Nexus Edge or Enterprise · Applications open for Closed Beta.
             </p>
-            <Link href="/#ecosystem" className="shrink-0 px-4 py-2.5 bg-nx-accent text-nx-accent-text text-xs font-medium rounded-xl hover:bg-nx-accent-hover transition-colors uppercase tracking-wider">
-              Explore Ecosystem
+            <Link href="/nexus-sense" className="shrink-0 px-4 py-2.5 bg-nx-accent text-nx-accent-text text-xs font-medium rounded-xl hover:bg-nx-accent-hover transition-colors uppercase tracking-wider">
+              Explore Physical AI
             </Link>
           </div>
         </div>

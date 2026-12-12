@@ -25,7 +25,7 @@ export default function TeamAccessPage() {
         <div className="max-w-4xl mx-auto text-center space-y-4 flex flex-col items-center">
           <div className="mb-1">
             <Link
-              href="/#team-access"
+              href="/"
               className="inline-flex items-center gap-2 text-xs text-black/55 hover:text-black transition-colors font-mono uppercase tracking-wider"
             >
               ← Back to Overview

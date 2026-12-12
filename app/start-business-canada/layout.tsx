@@ -1,33 +1,32 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Start Your Business in Canada | Nexus",
+  title: "For Founders — Start Your Canadian Business | Westside Union Corp.",
   description:
-    "Launch your Canadian business with a structured roadmap, official registration checklists, operating toolkit configuration, professional handoffs, and ongoing Nexus Cloud assistance.",
+    "Westside Union Corp. helps new founders in Canada coordinate corporation registration and business banking setup—targeting completion in under 7 business days for eligible straightforward applications.",
   keywords: [
     "Start Business Canada",
-    "Canadian startup roadmap",
+    "Canadian corporation registration",
+    "business banking setup Canada",
     "incorporate business Canada",
-    "business assistant Canada",
-    "new business toolkit Canada",
-    "Westside Union founder program",
+    "Westside Union For Founders",
   ],
   alternates: {
     canonical: "/start-business-canada",
   },
   openGraph: {
-    title: "Start Your Business in Canada | Nexus",
+    title: "For Founders — Start Your Canadian Business | Westside Union Corp.",
     description:
-      "Structured launch coordination, official Canadian checklists, initial operating toolkit, and ongoing AI assistance for Canadian entrepreneurs.",
+      "From corporation registration to business banking setup, Westside Union helps new founders establish their Canadian business.",
     url: "/start-business-canada",
-    siteName: "Nexus",
+    siteName: "Westside Union · Nexus",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Start Your Business in Canada | Nexus",
+    title: "For Founders — Start Your Canadian Business | Westside Union Corp.",
     description:
-      "Structured launch coordination, official Canadian checklists, and ongoing assistant support for founders.",
+      "Canadian corporation registration and business banking setup coordination by Westside Union Corp.",
   },
 }
 

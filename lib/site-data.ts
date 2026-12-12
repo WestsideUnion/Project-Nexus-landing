@@ -4480,16 +4480,16 @@ export const ALL_FAQS: FaqItemData[] = [
   {
     id: "founder-program-scope",
     category: "Start Your Business — Canada",
-    question: "What is the Start Your Business — Canada program?",
+    question: "What is Westside Union's For Founders (Canada) service?",
     answer:
-      "It is a specialized launch guidance and operating toolkit program for new Canadian entrepreneurs. It provides a personalized launch checklist, coordinates initial tool setup, facilitates warm handoffs to trusted Canadian professionals, and transitions seamlessly into an ongoing Nexus Cloud assistant.",
+      "For Founders is a separate Westside Union Corp. business-startup service helping new owners in Canada coordinate corporation registration, prepare required company documentation, and navigate business banking setup—targeting under 7 business days for eligible, complete applications. It is separate from Nexus AI subscriptions, which you can explore optionally once established.",
     link: { label: "Explore For Founders (Canada)", href: "/start-business-canada" },
   },
   {
     id: "regulated-advice-boundary",
     category: "Start Your Business — Canada",
-    question: "Does Nexus provide legal, tax, or accounting advice?",
+    question: "Is Westside Union a bank, law firm, or accounting practice?",
     answer:
-      "No. Nexus provides operational guidance, checklist organization, and launch coordination. It does not replace legal, accounting, tax, immigration, banking, insurance, or other regulated professional advice. We coordinate referrals to qualified Canadian professionals for regulated counsel.",
+      "No. Westside Union provides business setup assistance and coordination—it is not a bank, licensed legal practice, or financial institution. Government registries issue incorporation documents, and banks make independent approval and identity-verification decisions. When regulated legal, tax, or accounting advice is needed, we coordinate referrals to qualified Canadian professionals.",
   },
 ]

@@ -25,12 +25,11 @@ export function NexusIntelligenceVisual() {
           className="text-3xl sm:text-4xl font-light text-nx-ink tracking-tight leading-[1.1] text-balance"
           style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}
         >
-          Our intelligence. Your knowledge. The world&apos;s leading AI.
+          Powerful intelligence. Built around your business.
         </h2>
         <p className="text-xs sm:text-sm md:text-base text-black/65 max-w-2xl leading-relaxed font-light">
-          Nexus combines its own AI, ready-to-use industry knowledge, and the flexibility to work
-          with leading AI models and supported external agents—all within one managed business
-          ecosystem.
+          Nexus combines its own AI technology, specialized industry knowledge, and flexible access
+          to leading AI models—all coordinated around your business needs.
         </p>
       </div>
 

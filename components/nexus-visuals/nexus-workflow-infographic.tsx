@@ -19,10 +19,10 @@ export function NexusWorkflowInfographic() {
           </div>
 
           <h3 className="text-lg sm:text-xl font-medium text-nx-ink tracking-tight">
-            Tell us your daily routine
+            Tell us about your business
           </h3>
           <p className="text-sm text-black/65 leading-relaxed">
-            Share the messages, quotes, and tasks you want off your plate.
+            Westside Union helps identify the workflows and systems Nexus should support.
           </p>
         </div>
 
@@ -57,10 +57,10 @@ export function NexusWorkflowInfographic() {
           </div>
 
           <h3 className="text-lg sm:text-xl font-medium text-nx-ink tracking-tight">
-            We connect &amp; configure Nexus
+            Connect the right tools
           </h3>
           <p className="text-sm text-black/65 leading-relaxed">
-            Our team links your tools and sets your approval rules—zero tech work for you.
+            Nexus is configured around approved business applications, data, and permissions.
           </p>
         </div>
 
@@ -98,10 +98,11 @@ export function NexusWorkflowInfographic() {
           </div>
 
           <h3 className="text-lg sm:text-xl font-medium text-nx-ink tracking-tight">
-            Chat &amp; approve in one tap
+            Put Nexus to work
           </h3>
           <p className="text-sm text-black/65 leading-relaxed">
-            Message Nexus on WhatsApp or SMS, approve drafts, and get a morning summary.
+            Nexus supports authorized tasks, customer communications, and operational workflows
+            while keeping the owner informed.
           </p>
         </div>
 
