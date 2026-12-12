@@ -287,6 +287,32 @@ export default async function IndustryDetailPage({
             </p>
           </div>
 
+          {/* 5B. Upcoming Knowledge Library Direction (Edge & Enterprise) */}
+          <div className="rounded-2xl bg-white border border-black/8 p-6 sm:p-8 shadow-2xs space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-black/6">
+              <div>
+                <span className="text-[10px] font-mono uppercase tracking-widest text-nx-accent font-semibold block mb-1">
+                  NEXUS KNOWLEDGE LIBRARY · UPCOMING DIRECTION
+                </span>
+                <h3 className="text-base sm:text-lg font-medium text-nx-ink">
+                  {industry.knowledgeLibraryExample.focus}
+                </h3>
+              </div>
+              <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-nx-accent-soft text-nx-accent border border-nx-accent/20 self-start sm:self-center">
+                In Development · Edge &amp; Enterprise
+              </span>
+            </div>
+
+            <p className="text-xs sm:text-sm text-black/72 leading-relaxed">
+              {industry.knowledgeLibraryExample.description}
+            </p>
+
+            <div className="p-3.5 rounded-xl bg-nx-alt border border-black/6 text-[11px] text-black/60 leading-relaxed">
+              <strong>Jurisdiction &amp; Advisory Scope:</strong>{" "}
+              {industry.knowledgeLibraryExample.jurisdictionNote}
+            </div>
+          </div>
+
           {/* 6. Product-Tier CTA Bar */}
           <div className="rounded-2xl bg-nx-accent-soft/65 border border-nx-accent/20 p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
             <div className="space-y-1">

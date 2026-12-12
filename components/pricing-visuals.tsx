@@ -287,6 +287,22 @@ export function PlanComparisonVisual() {
       ],
     },
     {
+      label: "Nexus Knowledge Library",
+      cells: [
+        <StatusPill key="c" label="Not included" tone="muted" />,
+        <StatusPill key="e" label="Upcoming (Premium)" tone="planned" />,
+        <StatusPill key="n" label="Upcoming (Governed)" tone="planned" />,
+      ],
+    },
+    {
+      label: "Hybrid AI model flexibility",
+      cells: [
+        <StatusPill key="c" label="Managed selection" tone="neutral" />,
+        <StatusPill key="e" label="Approved APIs" tone="included" />,
+        <StatusPill key="n" label="Custom routing" tone="included" />,
+      ],
+    },
+    {
       label: "Mandatory setup fee",
       cells: [
         <span key="c" className="text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200/60">
@@ -370,7 +386,7 @@ export function PlanComparisonVisual() {
         </div>
       </div>
       <p className="text-[11px] text-black/55 leading-relaxed px-1">
-        <strong>Team access availability:</strong> Multi-user employee accounts, owner-managed roles, and per-tool or approval policies are exclusive to Nexus Edge and Enterprise. Nexus Cloud is a single business-owner account.
+        <strong>Team access &amp; Knowledge Library availability:</strong> Multi-user employee accounts, role-based permissions, and upcoming premium Nexus Knowledge Library collections are exclusive to Nexus Edge and Enterprise. Nexus Cloud is a single business-owner account.
       </p>
       <p className="text-[11px] text-black/55 leading-relaxed px-1">
         With an eligible private on-site setup (separately assessed where supported), supported Nexus tasks can run within your business without relying on a continuous internet connection. Standard hosted plans operate online, and features requiring external services or cloud connections always need internet access.

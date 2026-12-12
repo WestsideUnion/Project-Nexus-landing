@@ -81,6 +81,7 @@ export const PACKAGES: Record<"cloud" | "edge" | "custom", PlanData> = {
       { text: "Owner-controlled staff invitations, roles, and per-tool / Composio permissions", highlight: true },
       { text: "Custom employee action & management approval policies", highlight: true },
       { text: "Tailored setup around your business workflows and supported integrations" },
+      { text: "Access to upcoming premium Nexus Knowledge Library collections (Edge & Enterprise)" },
       { text: "Proactive monitoring, updates, and priority operational support" },
     ],
     note: "Nexus Edge infrastructure is hosted and managed by Westside Union (no on-site hardware required). One-time setup fee applies separately from recurring monthly or annual service.",
@@ -112,6 +113,7 @@ export const PACKAGES: Record<"cloud" | "edge" | "custom", PlanData> = {
       { text: "Support for larger organizations, multi-location businesses, and complex approval hierarchies" },
       { text: "Custom business workflows, Composio and bespoke integrations per agreement" },
       { text: "Tailored managed infrastructure scoped to your organization" },
+      { text: "Advanced knowledge-governance and upcoming Nexus Knowledge Library options per contract" },
       { text: "Dedicated implementation, governance options, and executive reporting" },
     ],
     note: "All Enterprise plans and one-time implementation fees are scoped and quoted around your organization's confirmed requirements.",
@@ -3441,6 +3443,11 @@ export interface IndustryDetail {
     roles: IndustryPermissionRole[]
     note?: string
   }
+  knowledgeLibraryExample: {
+    focus: string
+    description: string
+    jurisdictionNote: string
+  }
   tierCta: {
     headline: string
     recommendedPath: string
@@ -3499,6 +3506,13 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
           restricted: "Sets and updates all team permission policies.",
         },
       ],
+    },
+    knowledgeLibraryExample: {
+      focus: "Food-service operating procedures & jurisdiction-specific regulatory references",
+      description:
+        "An upcoming Nexus Knowledge Library collection for Edge and Enterprise could organize food-handling checklists, shift SOPs, and source-backed municipal or provincial hospitality regulatory references for staff and managers to search quickly.",
+      jurisdictionNote:
+        "Food-safety, liquor, and employment rules vary by province and municipality—Ontario regulations are never assumed to apply across all of Canada. Reference material supports preparation and review, not legal or regulatory counsel.",
     },
     tierCta: {
       headline: "Start with Cloud for the owner, or plan Edge for your dining-room team.",
@@ -3583,6 +3597,13 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
         },
       ],
     },
+    knowledgeLibraryExample: {
+      focus: "Sales documentation & applicable consumer-protection references",
+      description:
+        "An upcoming Nexus Knowledge Library collection for Edge and Enterprise could help sales and management teams locate dealership documentation checklists, trade-in procedures, and jurisdiction-specific automotive consumer-protection reference material.",
+      jurisdictionNote:
+        "Dealer licensing, disclosure, and consumer-protection rules differ by province and state. References help staff prepare checklists and questions for compliance officers or legal counsel, not replace legal advice.",
+    },
     tierCta: {
       headline: "Organize inquiries on Cloud, or scope sales & service roles on Edge.",
       recommendedPath: "Owner-managed lead follow-up on Nexus Cloud · Sales & service role separation planned on Nexus Edge",
@@ -3662,6 +3683,13 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
         },
       ],
     },
+    knowledgeLibraryExample: {
+      focus: "Trade-specific procedures & workplace safety reference material",
+      description:
+        "An upcoming Nexus Knowledge Library collection for Edge and Enterprise could provide technicians and dispatchers with structured trade SOPs, inspection checklists, and source-backed occupational safety reference documents.",
+      jurisdictionNote:
+        "Trade licensing, building codes, and workplace safety rules vary by province, state, and municipality. Reference material assists field preparation and does not replace certified safety officers or licensed trade inspectors.",
+    },
     tierCta: {
       headline: "Keep estimates moving on Cloud, or connect dispatch & crews on Edge.",
       recommendedPath: "Owner-run job capture on Nexus Cloud · Dispatcher & technician access planned on Nexus Edge",
@@ -3740,6 +3768,13 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
           restricted: "Defines client-boundary policies and approval rules.",
         },
       ],
+    },
+    knowledgeLibraryExample: {
+      focus: "Authorized document libraries, professional workflows & reviewed references",
+      description:
+        "An upcoming Nexus Knowledge Library capability for Edge and Enterprise could combine your firm's authorized internal playbooks and templates with source-backed regulatory, accounting, or administrative reference collections scoped by practice area.",
+      jurisdictionNote:
+        "All tax, accounting, and legal reference material is scoped by jurisdiction and effective date and is designed to assist research and document preparation—never to replace licensed lawyers, accountants, or tax advisers.",
     },
     tierCta: {
       headline: "Streamline principal admin on Cloud, or scope account teams on Edge.",
@@ -3822,6 +3857,13 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
         },
       ],
     },
+    knowledgeLibraryExample: {
+      focus: "Inventory playbooks & jurisdiction-specific employment-policy references",
+      description:
+        "An upcoming Nexus Knowledge Library collection for Edge and Enterprise could organize store inventory procedures, return-policy playbooks, and source-backed retail employment-standards references for owners and store managers.",
+      jurisdictionNote:
+        "Employment standards, scheduling rules, and sales-tax obligations differ across Canadian provinces and U.S. states. Reference material helps owners prepare policies and questions for HR or accounting professionals.",
+    },
     tierCta: {
       headline: "Run owner-managed retail ops on Cloud, or empower store staff on Edge.",
       recommendedPath: "Owner inquiries & sales summaries on Nexus Cloud · Associate & manager scopes planned on Nexus Edge",
@@ -3903,6 +3945,13 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
         },
       ],
     },
+    knowledgeLibraryExample: {
+      focus: "Sanitation checklists & applicable local/provincial licensing references",
+      description:
+        "An upcoming Nexus Knowledge Library collection for Edge and Enterprise could give shop owners and managers quick access to sanitation procedures, tool-sterilization checklists, and jurisdiction-specific personal-services licensing references.",
+      jurisdictionNote:
+        "Public health inspection standards and cosmetology or barbering licensing rules vary by province, state, and local health authority. Reference material supports internal readiness and does not replace official regulator guidance.",
+    },
     tierCta: {
       headline: "Manage solo or owner-led bookings on Cloud, or add reception & stylists on Edge.",
       recommendedPath: "Owner booking & promo support on Nexus Cloud · Reception & stylist schedules planned on Nexus Edge",
@@ -3982,6 +4031,13 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
         },
       ],
       note: "Nexus does not provide medical advice, make autonomous clinical decisions, or grant unrestricted access to protected health records. Any healthcare workflow requires explicit privacy, security, and regulatory review.",
+    },
+    knowledgeLibraryExample: {
+      focus: "Non-clinical administrative references with privacy & regulatory safeguards",
+      description:
+        "An upcoming Nexus Knowledge Library collection for Edge and Enterprise could organize approved front-desk intake procedures, non-clinical administrative checklists, and clinic operations references under strict access and privacy boundaries.",
+      jurisdictionNote:
+        "Healthcare privacy and clinic administration rules vary by province and state. Nexus does not provide medical advice, clinical decision support, or unrestricted access to patient health records.",
     },
     tierCta: {
       headline: "Simplify administrative communication on Cloud, or scope front-desk teams on Edge.",
@@ -4065,6 +4121,13 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
         },
       ],
     },
+    knowledgeLibraryExample: {
+      focus: "Contract administration, licensing references & creative business workflows",
+      description:
+        "An upcoming Nexus Knowledge Library collection for Edge and Enterprise could help studios organize standard booking workflows, usage-rights checklists, and source-backed licensing or business-administration reference material.",
+      jurisdictionNote:
+        "Copyright, talent licensing, and independent-contractor rules vary by jurisdiction. Reference material helps organize checklists and questions for qualified entertainment lawyers or accountants, not replace legal or tax advice.",
+    },
     tierCta: {
       headline: "Run solo studio admin on Cloud, or bring studio assistants into Edge.",
       recommendedPath: "Independent creator ops on Nexus Cloud · Scoped studio assistant access planned on Nexus Edge",
@@ -4103,6 +4166,50 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
   },
 ]
 
+// ─── AI Product Landscape Comparison (Factual, Regularly Reviewed) ───────────
+export interface AiProductComparisonRow {
+  product: string
+  positioning: string
+  href: string
+  external?: boolean
+  highlight?: boolean
+}
+
+export const AI_PRODUCT_COMPARISON: AiProductComparisonRow[] = [
+  {
+    product: "OpenAI Dots",
+    positioning: "Proactive AI assistants for ongoing personal and business work",
+    href: "https://chatgpt.com/dots",
+    external: true,
+  },
+  {
+    product: "Claude Duet",
+    positioning: "Proactive AI assistance for professionals and small-business owners",
+    href: "https://claude.com",
+    external: true,
+  },
+  {
+    product: "Grok Bot",
+    positioning: "Autonomous AI teammates for individuals, teams, and enterprise workflows",
+    href: "https://grok.com",
+    external: true,
+  },
+  {
+    product: "Meta Muse",
+    positioning: "Personal and small-business AI agent for tasks across connected applications",
+    href: "https://meta.ai",
+    external: true,
+  },
+  {
+    product: "Nexus",
+    positioning:
+      "Managed business AI ecosystem with tailored industry workflows, upcoming specialized knowledge resources, and Edge/Enterprise organizational access",
+    href: "/pricing",
+    external: false,
+    highlight: true,
+  },
+]
+
 // ─── Full Categorized FAQ Data (Business-Owner First) ────────────────────────
 export interface FaqItemData {
   id: string
@@ -4110,6 +4217,7 @@ export interface FaqItemData {
   answer: string
   category:
   | "About Nexus"
+  | "Nexus Intelligence & AI"
   | "Using Nexus"
   | "Plans & Billing"
   | "Tools & Devices"
@@ -4119,97 +4227,80 @@ export interface FaqItemData {
 
 export const FAQ_CATEGORIES = [
   "About Nexus",
+  "Nexus Intelligence & AI",
   "Using Nexus",
   "Plans & Billing",
   "Tools & Devices",
   "Start Your Business — Canada",
 ] as const
 
-// ─── Homepage Preview FAQs (Business Owner Version) ──────────────────────────
+// ─── Homepage Preview FAQs (Prioritized 5 Questions) ─────────────────────────
 export const HOMEPAGE_FAQS: FaqItemData[] = [
   {
-    id: "what-is-nexus",
+    id: "how-is-nexus-different",
     category: "About Nexus",
     isHomepageTop3: true,
-    question: "What is Nexus?",
+    question: "How is Nexus different from other AI agents?",
     answer:
-      "Nexus is an AI business assistant backed by specialists that can help with everyday tasks, information and workflows. Westside Union helps set it up around the way your business works.",
+      "Products like ChatGPT, OpenAI Dots, Claude Duet, Grok Bot, and Meta Muse are powerful AI tools that help individuals and businesses accomplish real work. Nexus takes a managed ecosystem approach: Westside Union helps configure and manage an AI environment around your business, its systems, daily operations, and industry requirements—with Edge and Enterprise designed to extend access to authorized employees under business-defined permissions.",
   },
   {
-    id: "need-technical-knowledge",
-    category: "About Nexus",
+    id: "can-nexus-work-with-multiple-models",
+    category: "Nexus Intelligence & AI",
     isHomepageTop3: true,
-    question: "Do I need to know anything about AI or technology?",
+    question: "Can Nexus work with multiple AI models?",
     answer:
-      "No technical background is needed to start the conversation. We explain the options in plain language and help you through the onboarding process appropriate to your plan.",
+      "Yes—Nexus is designed as a model-flexible Hybrid AI architecture rather than tying your business to a single provider. Different workflows can use approved AI model APIs (such as OpenAI, Anthropic, Google, and xAI where technically and commercially supported) alongside supported Nexus intelligence, depending on your plan, configuration, and integration requirements.",
   },
   {
-    id: "work-with-existing-software",
-    category: "Tools & Devices",
+    id: "does-nexus-have-industry-intelligence",
+    category: "Nexus Intelligence & AI",
     isHomepageTop3: true,
-    question: "Can Nexus work with the software my business already uses?",
+    question: "Does Nexus have industry-specific intelligence?",
     answer:
-      "Often, yes. Tell us which tools you use and what you'd like to do. We'll confirm compatibility, permissions and any setup required before recommending a solution.",
+      "Nexus is pursuing two distinct initiatives: (1) an industry-model development initiative for selected business tasks, and (2) the upcoming Nexus Knowledge Library for Edge and Enterprise—organized, source-backed, jurisdiction-aware reference collections for areas such as operations, tax, accounting, HR, and regulatory compliance, with clear boundaries around regulated professional advice.",
   },
   {
-    id: "is-nexus-another-chatbot",
-    category: "About Nexus",
+    id: "can-employees-use-nexus",
+    category: "Plans & Billing",
     isHomepageTop3: true,
-    question: "Is Nexus another chatbot, like ChatGPT or other AI assistants?",
+    question: "Can employees use Nexus?",
     answer:
-      "Nexus is a managed business service: Westside Union works with you to configure your assistant, business workflows and supported connections. General AI assistants such as ChatGPT, Dots, Muse, Grok and Claude can also be capable products. The important question is which setup best fits your business and how much ongoing implementation support you want.",
+      "Nexus Cloud is designed for one primary business-owner account (no employee logins). Nexus Edge and Enterprise are being developed to let authorized employees use the same governed business AI environment, with separate identities and access controlled by the owner across data, connected tools, and approval rules.",
   },
   {
     id: "difference-cloud-edge-enterprise",
     category: "Plans & Billing",
     isHomepageTop3: true,
-    question: "What is the difference between Cloud, Edge and Enterprise?",
+    question: "What is the difference between Cloud, Edge, and Enterprise?",
     answer:
-      "Nexus Cloud provides one primary business-owner account for everyday workflows and approved connections (no employee logins). Nexus Edge adds dedicated hosted capacity, deeper workflow setup, and planned multi-user employee access with owner-managed roles and permissions. Nexus Enterprise builds on Edge with planned department and location-specific policies, multi-site governance, and custom integrations scoped to your organization.",
-  },
-  {
-    id: "can-employees-have-accounts",
-    category: "Plans & Billing",
-    isHomepageTop3: true,
-    question: "Can my employees have their own Nexus accounts?",
-    answer:
-      "Employee AI accounts and role-based permissions are exclusive to Nexus Edge and Nexus Enterprise. Nexus Cloud includes one primary business-owner account only—though Cloud can still help the owner draft shift notes, instructions, and communications to share with staff. You can upgrade from Cloud to Edge or Enterprise as your team needs grow.",
-  },
-  {
-    id: "is-there-a-setup-fee",
-    category: "Plans & Billing",
-    isHomepageTop3: true,
-    question: "Is there a setup fee?",
-    answer:
-      "Cloud has no mandatory setup fee; optional hands-on setup may cost extra. Edge and Enterprise require a one-time setup or implementation fee, shown separately from the ongoing subscription.",
+      "Cloud is designed for an independent business owner looking for managed AI assistance with no mandatory setup fee. Edge is intended for businesses needing dedicated hosted capacity, tailored workflows, and upcoming team-access and premium Knowledge Library capabilities. Enterprise is designed for organizations with multi-location, department-level governance, and custom integration requirements.",
   },
 ]
 
 export const ALL_FAQS: FaqItemData[] = [
   // 1. About Nexus
   {
-    id: "what-is-nexus",
+    id: "how-is-nexus-different-full",
     category: "About Nexus",
     isHomepageTop3: true,
+    question: "How is Nexus different from ChatGPT, Dots, Claude Duet, Grok Bot, or Muse?",
+    answer:
+      "These are powerful AI products that can help individuals and businesses accomplish real work. Nexus takes a different approach: Westside Union helps configure and manage an AI ecosystem around your business, its systems, daily operations, and industry requirements. Nexus Edge and Enterprise are also being designed to support authorized employees under business-defined permissions and upcoming specialized knowledge resources.",
+  },
+  {
+    id: "what-is-nexus",
+    category: "About Nexus",
     question: "What is Nexus?",
     answer:
-      "Nexus is an AI business assistant backed by specialists that can help with everyday tasks, information and workflows. Westside Union helps set it up around the way your business works.",
+      "Nexus is a managed business AI ecosystem that brings together business workflows, approved AI models, specialized industry knowledge, and organization-specific access controls—built and managed by Westside Union around the way your business actually operates.",
   },
   {
     id: "need-technical-knowledge",
     category: "About Nexus",
-    isHomepageTop3: true,
     question: "Do I need to know anything about AI or technology?",
     answer:
       "No technical background is needed to start the conversation. We explain the options in plain language and help you through the onboarding process appropriate to your plan.",
-  },
-  {
-    id: "is-nexus-another-chatbot",
-    category: "About Nexus",
-    isHomepageTop3: true,
-    question: "Is Nexus another chatbot, like ChatGPT or other AI assistants?",
-    answer:
-      "Nexus is a managed business service: Westside Union works with you to configure your assistant, business workflows and supported connections. General AI assistants such as ChatGPT, Dots, Muse, Grok and Claude can also be capable products. The important question is which setup best fits your business and how much ongoing implementation support you want.",
   },
   {
     id: "how-do-i-get-started",
@@ -4219,7 +4310,51 @@ export const ALL_FAQS: FaqItemData[] = [
       "Tell us a little about your business and the work you'd like help with. We'll recommend a suitable plan and explain the next steps.",
   },
 
-  // 2. Using Nexus
+  // 2. Nexus Intelligence & AI
+  {
+    id: "does-nexus-have-own-models",
+    category: "Nexus Intelligence & AI",
+    question: "Does Nexus have its own AI models?",
+    answer:
+      "Nexus is running an industry-model development initiative alongside support for selected external AI models. Our goal is to combine domain-adapted intelligence, curated business knowledge, and appropriate tools for each workflow. Note that an industry-focused model is distinct from both the curated Nexus Knowledge Library (which supplies current, citable reference material without retraining) and the Nexus Native Runtime.",
+  },
+  {
+    id: "can-nexus-use-external-models",
+    category: "Nexus Intelligence & AI",
+    question: "Can Nexus use ChatGPT, Claude, Gemini, and Grok models?",
+    answer:
+      "Our Hybrid AI architecture is designed to support approved AI model providers—potentially including models from OpenAI, Anthropic, Google, and xAI—allowing different business tasks to use suitable models where technically and commercially supported. External model use runs through authorized API integrations (subject to provider availability, privacy rules, costs, and plan entitlements). Personal consumer subscriptions such as ChatGPT Plus, Claude Pro, Gemini, or Grok do not automatically include API access through Nexus.",
+  },
+  {
+    id: "can-nexus-work-alongside-other-agents",
+    category: "Nexus Intelligence & AI",
+    question: "Can Nexus work alongside Dots, Duet, Grok Bot, or Muse?",
+    answer:
+      "You don't have to abandon the AI tools you already use. Nexus is designed to coexist with your existing business software and supported AI services through documented APIs, connectors, exports, or approved workflows. Direct connections to standalone third-party autonomous agents depend on whether those products offer compatible, authorized integration methods—Nexus does not claim direct control over another vendor's autonomous agent.",
+  },
+  {
+    id: "what-is-nexus-knowledge-library",
+    category: "Nexus Intelligence & AI",
+    question: "What is the Nexus Knowledge Library?",
+    answer:
+      "The Nexus Knowledge Library is an upcoming premium capability for Nexus Edge and Enterprise designed to provide organized, source-backed industry reference resources—including tax and accounting references, legal and regulatory material, HR and employment compliance, industry operating procedures, and management best practices. Each collection is designed to be scoped by jurisdiction (for example, Ontario rules are not assumed to apply across all of Canada), applicable dates, source citations, versioning, and professional review where applicable.",
+  },
+  {
+    id: "can-nexus-provide-legal-or-tax-advice",
+    category: "Nexus Intelligence & AI",
+    question: "Can Nexus provide legal or tax advice?",
+    answer:
+      "No. Nexus can be designed to help locate relevant information, explain general concepts, and prepare questions or documents for professional review. It does not replace a qualified lawyer, accountant, tax adviser, or clinician. Important decisions should always be verified against current authoritative sources and appropriate licensed professionals.",
+  },
+  {
+    id: "does-nexus-train-on-company-data",
+    category: "Nexus Intelligence & AI",
+    question: "Does Nexus train AI models using my company's data?",
+    answer:
+      "Using Nexus to operate your business does not automatically grant permission to use your confidential information for model training. Any optional use of customer data to improve shared models or industry intelligence requires separate authorization, appropriate safeguards, and clearly defined terms.",
+  },
+
+  // 3. Using Nexus
   {
     id: "what-kind-of-work",
     category: "Using Nexus",
@@ -4233,6 +4368,13 @@ export const ALL_FAQS: FaqItemData[] = [
     question: "Can Nexus help my kind of business?",
     answer:
       "Nexus is designed for different business workflows. Explore our industry examples or tell us about your processes so we can suggest a practical starting point.",
+  },
+  {
+    id: "how-team-permissions-work",
+    category: "Using Nexus",
+    question: "How do team permissions work on Nexus Edge and Enterprise?",
+    answer:
+      "Team access on Edge and Enterprise is designed around three layers enforced by Nexus itself—not just by asking the AI to follow instructions: (1) Data Permissions controlling which records an employee can see, (2) Connector & Tool Permissions controlling which Composio-connected apps and actions they can use, and (3) Action & Approval Permissions defining what staff can do independently, what requires manager or owner approval, and what is restricted.",
   },
   {
     id: "what-happens-to-business-information",
@@ -4249,11 +4391,10 @@ export const ALL_FAQS: FaqItemData[] = [
       "No. Nexus is designed to support you and your team by helping with repetitive coordination, draft preparation, reminders and everyday organization so your people can focus on customers and core work.",
   },
 
-  // 3. Tools & Devices
+  // 4. Tools & Devices
   {
     id: "work-with-existing-software",
     category: "Tools & Devices",
-    isHomepageTop3: true,
     question: "Can Nexus work with the software my business already uses?",
     answer:
       "Often, yes. Tell us which tools you use and what you'd like to do. We'll confirm compatibility, permissions and any setup required before recommending a solution.",
@@ -4266,48 +4407,40 @@ export const ALL_FAQS: FaqItemData[] = [
       "Not necessarily. We usually start by understanding your existing tools and information. Some workflows may need an additional connection, change in process or new system, and we'll explain that before implementation.",
   },
   {
+    id: "team-access-hardware-or-voice",
+    category: "Tools & Devices",
+    question: "Do I need Nexus Sense, Nexus Bot, local hardware, or voice reception for team access?",
+    answer:
+      "No. Team access is a software capability for standard Westside Union-hosted Nexus Edge and Enterprise—it does not require on-site computing hardware, Nexus Sense, Nexus Bot, or voice reception. Customer voice reception and phone handling are separate, scope-dependent capabilities; a customer calling your business never becomes an authorized employee account.",
+  },
+  {
     id: "physical-business-nexus-sense",
     category: "Tools & Devices",
     question: "Can Nexus help with what's happening in my physical business?",
     answer:
-      "Nexus Sense and Nexus Bot are currently in Closed Beta — Applications Open and are not yet commercially available. When introduced commercially, we plan to offer both Hardware Leasing (24-month minimum term) and outright Hardware Purchase, paired with an eligible Nexus Edge or Nexus Enterprise subscription.",
+      "Nexus Sense and Nexus Bot are currently in Closed Beta — Applications Open and are not yet commercially available. When introduced commercially, we intend to offer both Hardware Leasing (24-month minimum term) and outright Hardware Purchase, paired with an eligible Nexus Edge or Nexus Enterprise subscription.",
   },
 
-  // 4. Plans & Billing
+  // 5. Plans & Billing
   {
-    id: "difference-cloud-edge-enterprise",
+    id: "which-plan-is-right",
     category: "Plans & Billing",
     isHomepageTop3: true,
-    question: "What is the difference between Cloud, Edge and Enterprise?",
+    question: "Which Nexus plan is right for my business?",
     answer:
-      "Nexus Cloud provides one primary business-owner account for everyday workflows and approved connections (no employee logins). Nexus Edge adds dedicated hosted capacity, deeper workflow setup, and planned multi-user employee access with owner-managed roles and permissions. Nexus Enterprise builds on Edge with planned department and location-specific policies, multi-site governance, and custom integrations scoped to your organization.",
+      "Cloud is designed for an independent owner looking for managed AI assistance with no mandatory setup fee. Edge is intended for businesses needing dedicated managed capacity, tailored workflows, and upcoming team-access and Knowledge Library capabilities. Enterprise is designed for organizations with more complex operational, governance, knowledge, and multi-location requirements.",
   },
   {
     id: "can-employees-have-accounts",
     category: "Plans & Billing",
     isHomepageTop3: true,
-    question: "Can my employees have their own Nexus accounts?",
+    question: "Can my employees use Nexus?",
     answer:
-      "Employee AI accounts and role-based permissions are exclusive to Nexus Edge and Nexus Enterprise. Nexus Cloud includes one primary business-owner account only—though Cloud can still prepare shift notes, checklists, and updates for the owner to distribute. Separate from human employee accounts, all plans use specialist AI workflows behind the scenes to organize tasks.",
-  },
-  {
-    id: "how-team-permissions-work",
-    category: "Using Nexus",
-    question: "How will team permissions work on Nexus Edge and Enterprise?",
-    answer:
-      "Planned team access on Edge and Enterprise is designed around three layers enforced by Nexus itself—not just by asking the AI to follow instructions: (1) Data Permissions controlling which records an employee can see, (2) Connector & Tool Permissions controlling which Composio-connected apps and actions they can use, and (3) Action & Approval Permissions defining what staff can do independently, what requires manager or owner approval, and what is restricted.",
-  },
-  {
-    id: "team-access-hardware-or-voice",
-    category: "Tools & Devices",
-    question: "Do I need Nexus Sense, Nexus Bot, local hardware, or voice reception for team access?",
-    answer:
-      "No. Planned team access is a software capability for hosted Nexus Edge and Enterprise—it does not require on-site computing hardware, Nexus Sense, Nexus Bot, or voice reception. Customer voice reception and phone handling are separate, scope-dependent capabilities; a customer calling your business never becomes an authorized employee account.",
+      "Nexus Cloud is designed for one primary business-owner account (no employee logins—though Cloud can still prepare shift notes, checklists, and updates for the owner to distribute). Nexus Edge and Enterprise are being developed to let authorized employees use the same business AI environment, with access controlled by the owner so team members only use the information and tools permitted by their roles.",
   },
   {
     id: "is-there-a-setup-fee",
     category: "Plans & Billing",
-    isHomepageTop3: true,
     question: "Is there a setup fee?",
     answer:
       "Cloud has no mandatory setup fee; optional hands-on setup may cost extra. Edge and Enterprise require a one-time setup or implementation fee, shown separately from the ongoing subscription.",
@@ -4327,7 +4460,7 @@ export const ALL_FAQS: FaqItemData[] = [
       "Prices are shown in CAD for Canada or USD for the United States and exclude applicable taxes. Availability and service scope vary by location. Additional integrations, communication usage, and implementation services may have separate charges, which are identified in your proposal before work begins.",
   },
 
-  // 5. Start Your Business — Canada
+  // 6. Start Your Business — Canada
   {
     id: "founder-program-scope",
     category: "Start Your Business — Canada",

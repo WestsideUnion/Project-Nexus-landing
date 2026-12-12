@@ -20,6 +20,7 @@ import { ClientLogosSection } from "@/components/client-logos-section"
 import { NexusEcosystemSection } from "@/components/nexus-visuals/nexus-ecosystem-section"
 import { NexusTeamInfographic } from "@/components/nexus-visuals/nexus-team-infographic"
 import { NexusTeamAccessSection } from "@/components/nexus-visuals/nexus-team-access-section"
+import { NexusIntelligenceVisual } from "@/components/nexus-visuals/nexus-intelligence-visual"
 import { NexusWorkflowInfographic } from "@/components/nexus-visuals/nexus-workflow-infographic"
 import { IndustryQuickPreviewModal } from "@/components/industry-quick-preview"
 import { useMarket } from "@/components/market-provider"
@@ -597,9 +598,9 @@ export default function HomePage() {
 
       {/* ── 8. TRUST, SUPPORT & FAQ PREVIEW ─────────────────────────────────── */}
       <section id="trust-and-faq" className="py-24 px-6 md:px-12 lg:px-20 border-t border-black/6 bg-nx-alt">
-        <div className="max-w-4xl mx-auto space-y-16">
+        <div className="max-w-5xl mx-auto space-y-20">
           {/* Trust Principles */}
-          <div>
+          <div className="max-w-4xl mx-auto">
             <div className="text-center mb-10 flex flex-col items-center">
               <PixelIcon type="platform" size={40} />
               <div className="mt-4"><Tag>TRUST &amp; SUPPORT</Tag></div>
@@ -657,8 +658,11 @@ export default function HomePage() {
             </div>
           </div>
 
+          {/* Nexus Intelligence & Hybrid AI Visual */}
+          <NexusIntelligenceVisual />
+
           {/* Business-Owner FAQ Preview */}
-          <div id="faq">
+          <div id="faq" className="max-w-4xl mx-auto">
             <div className="text-center mb-8 flex flex-col items-center">
               <PixelIcon type="workflow" size={40} />
               <div className="mt-4"><Tag>QUESTIONS &amp; ANSWERS</Tag></div>
