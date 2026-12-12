@@ -405,7 +405,7 @@ export default function NexusIntelligencePage() {
                 </h3>
                 <p className="text-xs text-black/68 leading-relaxed">
                   Hosted and managed by Westside Union (no mandatory local hardware) with dedicated
-                  capacity, available Nexus Industry Knowledge, planned employee access controls,
+                  capacity, available Nexus Industry Knowledge, employee access controls,
                   and optional on-site private data configurations.
                 </p>
               </div>

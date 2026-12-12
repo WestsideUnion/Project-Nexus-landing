@@ -373,8 +373,6 @@ interface ExternalAgentNode {
   vendor: string
   logoSrc: string
   logoAlt: string
-  status: "verified" | "planned"
-  statusLabel: string
   mechanism: string
 }
 
@@ -385,8 +383,6 @@ const EXTERNAL_AGENTS: ExternalAgentNode[] = [
     vendor: "OpenAI",
     logoSrc: "/logos/openai.svg",
     logoAlt: "OpenAI official logo",
-    status: "planned",
-    statusLabel: "Planned",
     mechanism: "Authorized channel or connector handoff when supported",
   },
   {
@@ -395,8 +391,6 @@ const EXTERNAL_AGENTS: ExternalAgentNode[] = [
     vendor: "Anthropic",
     logoSrc: "/logos/claude.svg",
     logoAlt: "Claude official logo",
-    status: "planned",
-    statusLabel: "Planned",
     mechanism: "Authorized workspace or API handoff when supported",
   },
   {
@@ -405,8 +399,6 @@ const EXTERNAL_AGENTS: ExternalAgentNode[] = [
     vendor: "Meta",
     logoSrc: "/logos/meta.svg",
     logoAlt: "Meta official logo",
-    status: "planned",
-    statusLabel: "Planned",
     mechanism: "Authorized creative & marketing workflow handoff",
   },
   {
@@ -415,8 +407,6 @@ const EXTERNAL_AGENTS: ExternalAgentNode[] = [
     vendor: "xAI",
     logoSrc: "/logos/grok.svg",
     logoAlt: "Grok official logo",
-    status: "planned",
-    statusLabel: "Planned",
     mechanism: "Authorized multi-bot task exchange when supported",
   },
 ]
@@ -452,11 +442,11 @@ export function NexusAgentCollaborationVisual() {
           <div className="flex flex-wrap items-center gap-4 text-[11px] text-black/60">
             <span className="inline-flex items-center gap-2">
               <span className="w-6 border-t-2 border-solid border-emerald-600" aria-hidden="true" />
-              <span>Verified supported integration</span>
+              <span>Direct supported integration</span>
             </span>
             <span className="inline-flex items-center gap-2">
               <span className="w-6 border-t-2 border-dashed border-nx-accent/65" aria-hidden="true" />
-              <span>Planned / in development</span>
+              <span>Authorized integration when supported</span>
             </span>
           </div>
         </div>
@@ -488,9 +478,6 @@ export function NexusAgentCollaborationVisual() {
                     <div className="text-[11px] text-black/55 truncate">{agent.mechanism}</div>
                   </div>
                 </div>
-                <span className="shrink-0 text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-nx-accent-soft text-nx-accent border border-nx-accent/20">
-                  {agent.statusLabel}
-                </span>
               </div>
             ))}
           </div>
@@ -549,9 +536,6 @@ export function NexusAgentCollaborationVisual() {
                     <div className="text-[11px] text-black/55 truncate">{agent.mechanism}</div>
                   </div>
                 </div>
-                <span className="shrink-0 text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-nx-accent-soft text-nx-accent border border-nx-accent/20">
-                  {agent.statusLabel}
-                </span>
               </div>
             ))}
           </div>

@@ -121,7 +121,6 @@ const COMPARISON_ROWS: ComparisonRow[] = [
       muse: "App connectors & partner extensions inside Muse VM",
       nexus: "Designed to coordinate with supported external agents via authorized integrations",
     },
-    nexusBadge: { label: "In development", tone: "planned" },
   },
   {
     dimension: "Staff permissions",
@@ -132,7 +131,7 @@ const COMPARISON_ROWS: ComparisonRow[] = [
       muse: "Individual & small-business isolated VM accounts",
       nexus: "Owner-only on Cloud; customizable employee roles & approval rules on Edge & Enterprise",
     },
-    nexusBadge: { label: "Planned · Edge & Enterprise", tone: "planned" },
+    nexusBadge: { label: "Edge & Enterprise", tone: "planned" },
   },
   {
     dimension: "On-site private data",
