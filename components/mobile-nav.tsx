@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { ChevronDown, ArrowRight, Sparkles, Cpu, Bot, Layers, Users, Workflow, Building2, Rocket } from "lucide-react"
+import { ChevronDown, ArrowRight, Sparkles, Cpu, Bot, Layers, Users, Workflow, Building2, Rocket, ShieldCheck } from "lucide-react"
 import { NexusWordmark } from "@/components/nexus-icons/nexus-icons"
 import { INDUSTRIES_DATA } from "@/lib/site-data"
 
@@ -25,6 +25,18 @@ const PANEL_STYLE = {
 
 const SOLUTIONS_ITEMS = [
   {
+    label: "Nexus Intelligence",
+    desc: "Industry-focused AI, evolving business knowledge, and flexible model orchestration.",
+    href: "/solutions/nexus-intelligence",
+    icon: Cpu,
+  },
+  {
+    label: "Team Access & Permissions",
+    desc: "Extend Nexus to authorized employees with role-based controls on Edge and Enterprise.",
+    href: "/team-access",
+    icon: ShieldCheck,
+  },
+  {
     label: "How Nexus Helps",
     desc: "Everyday business challenges, missed calls, and practical outcomes.",
     href: "/#how-it-helps",
@@ -32,8 +44,8 @@ const SOLUTIONS_ITEMS = [
   },
   {
     label: "How It Works",
-    desc: "Three-step managed onboarding and live task execution.",
-    href: "/#workflow",
+    desc: "Three-step managed onboarding, 1-tap approvals, and multi-location rollups.",
+    href: "/how-it-works",
     icon: Workflow,
   },
   {
@@ -116,12 +128,17 @@ export function MobileNav() {
     pathname === "/connections" ||
       pathname === "/" ||
       pathname === "/nexus-sense" ||
-      pathname === "/nexus-bot"
+      pathname === "/nexus-bot" ||
+      pathname === "/solutions/nexus-intelligence" ||
+      pathname === "/team-access" ||
+      pathname === "/how-it-works"
       ? "#contact"
       : "/#contact"
 
   const isProductsActive =
     pathname === "/nexus-edge" || pathname === "/nexus-sense" || pathname === "/nexus-bot"
+  const isSolutionsActive =
+    pathname.startsWith("/solutions") || pathname === "/team-access" || pathname === "/how-it-works"
   const isIndustriesActive =
     pathname.startsWith("/industries") || pathname === "/start-business-canada"
 
@@ -180,7 +197,7 @@ export function MobileNav() {
                 onClick={() => toggleDesktopMenu("solutions")}
                 aria-expanded={desktopMenu === "solutions"}
                 aria-haspopup="true"
-                className={`inline-flex items-center gap-1 text-xs sm:text-sm transition-colors duration-200 tracking-wide whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-black/30 rounded-lg px-2.5 py-1.5 cursor-pointer ${desktopMenu === "solutions"
+                className={`inline-flex items-center gap-1 text-xs sm:text-sm transition-colors duration-200 tracking-wide whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-black/30 rounded-lg px-2.5 py-1.5 cursor-pointer ${isSolutionsActive || desktopMenu === "solutions"
                   ? "text-nx-ink font-medium bg-black/6"
                   : "text-black/70 hover:text-black hover:bg-black/4"
                   }`}

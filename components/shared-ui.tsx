@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useRef, useEffect, useState } from "react"
+import Link from "next/link"
 import { ConnectionStatus } from "@/lib/site-data"
 import { STATUS_META } from "@/lib/connections"
 
@@ -135,10 +136,12 @@ export function StatusPill({ status }: { status: ConnectionStatus | string }) {
 export function FaqAccordionItem({
   question,
   answer,
+  link,
   defaultOpen = false,
 }: {
   question: string
   answer: string
+  link?: { label: string; href: string }
   defaultOpen?: boolean
 }) {
   const [open, setOpen] = useState(defaultOpen)
@@ -168,6 +171,15 @@ export function FaqAccordionItem({
         <p className="mt-3 text-xs sm:text-sm text-black/65 leading-relaxed pr-6 whitespace-pre-line">
           {answer}
         </p>
+        {link && (
+          <Link
+            href={link.href}
+            className="mt-2.5 inline-flex items-center gap-1 text-xs font-medium text-nx-accent hover:underline underline-offset-4"
+          >
+            <span>{link.label}</span>
+            <span aria-hidden="true">→</span>
+          </Link>
+        )}
       </div>
     </div>
   )

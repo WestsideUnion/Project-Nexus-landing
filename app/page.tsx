@@ -673,7 +673,12 @@ export default function HomePage() {
 
             <div className="space-y-0 divide-y divide-black/6 bg-white rounded-2xl border border-black/7 px-6 sm:px-8 py-2 shadow-xs mb-6">
               {HOMEPAGE_FAQS.map((faq) => (
-                <FaqAccordionItem key={faq.id} question={faq.question} answer={faq.answer} />
+                <FaqAccordionItem
+                  key={faq.id}
+                  question={faq.question}
+                  answer={faq.answer}
+                  link={faq.link}
+                />
               ))}
             </div>
 

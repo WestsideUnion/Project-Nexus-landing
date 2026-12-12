@@ -15,7 +15,9 @@ const FOOTER_GROUPS = [
   {
     title: "Explore",
     links: [
-      { label: "Solutions", href: "/#how-it-helps" },
+      { label: "Nexus Intelligence", href: "/solutions/nexus-intelligence" },
+      { label: "Team Access", href: "/team-access" },
+      { label: "How It Works", href: "/how-it-works" },
       { label: "Industries", href: "/industries" },
       { label: "Integrations", href: "/connections" },
       { label: "Pricing", href: "/pricing" },

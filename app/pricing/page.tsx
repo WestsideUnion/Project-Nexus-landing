@@ -295,7 +295,12 @@ export default function PricingPage() {
 
           <div className="divide-y divide-black/[0.06] bg-nx-alt rounded-2xl border border-black/[0.07] px-6 sm:px-8 py-2">
             {pricingFaqs.map((faq) => (
-              <FaqAccordionItem key={faq.id} question={faq.question} answer={faq.answer} />
+              <FaqAccordionItem
+                key={faq.id}
+                question={faq.question}
+                answer={faq.answer}
+                link={faq.link}
+              />
             ))}
           </div>
 
