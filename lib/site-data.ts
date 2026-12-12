@@ -4252,7 +4252,7 @@ export const HOMEPAGE_FAQS: FaqItemData[] = [
     isHomepageTop3: true,
     question: "Does Nexus have its own AI?",
     answer:
-      "Nexus develops its own industry-focused AI capabilities and knowledge resources while supporting a broader, model-flexible architecture.",
+      "Yes. Nexus develops the Nexus Research AI Model alongside an evolving Nexus Knowledge Library, coordinated with leading external AI models through the Nexus AI Orchestrator.",
     link: { label: "Read about Nexus Intelligence", href: "/solutions/nexus-intelligence" },
   },
   {
@@ -4323,7 +4323,7 @@ export const ALL_FAQS: FaqItemData[] = [
     category: "Nexus Intelligence & AI",
     question: "Does Nexus have its own AI?",
     answer:
-      "Nexus develops its own industry-focused AI capabilities and knowledge resources while supporting a broader, model-flexible architecture.",
+      "Yes. At the heart of Nexus is the Nexus Research AI Model—developed for specialized business intelligence and professional workflows—working alongside the Nexus Knowledge Library and approved external AI models through the Nexus AI Orchestrator.",
     link: { label: "Read about Nexus Intelligence", href: "/solutions/nexus-intelligence" },
   },
   {

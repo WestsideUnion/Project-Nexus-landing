@@ -7,8 +7,8 @@ import { Tag } from "@/components/shared-ui"
 import { PixelIcon } from "@/components/pixel-icon"
 
 const VISUAL_LABELS = [
-  { label: "Industry-Focused Intelligence", icon: Sparkles },
-  { label: "Evolving Business Knowledge", icon: BookOpen },
+  { label: "Nexus Research AI", icon: Sparkles },
+  { label: "Evolving Knowledge Library", icon: BookOpen },
   { label: "Flexible AI Models", icon: Cpu },
 ] as const
 
@@ -25,11 +25,11 @@ export function NexusIntelligenceVisual() {
           className="text-3xl sm:text-4xl font-light text-nx-ink tracking-tight leading-[1.1] text-balance"
           style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}
         >
-          One business. The right AI for every task.
+          Our intelligence. The world&apos;s leading AI. One business ecosystem.
         </h2>
         <p className="text-xs sm:text-sm md:text-base text-black/65 max-w-2xl leading-relaxed font-light">
-          Nexus combines its own industry-focused intelligence with specialized knowledge and
-          flexible AI model options—bringing different capabilities together around your business.
+          Nexus combines its own industry-focused intelligence with an evolving knowledge library
+          and flexible AI model options—designed to work around your business.
         </p>
       </div>
 
