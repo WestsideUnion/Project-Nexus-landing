@@ -48,7 +48,6 @@ export function NexusConnectionsAndSense() {
     {
       title: "Understand customer traffic and busy periods",
       desc: "Explore how physical space activity could help inform scheduling and daily operations.",
-      status: "Concept / Planned Demonstration",
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-5 h-5 text-emerald-600">
           <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
@@ -61,7 +60,6 @@ export function NexusConnectionsAndSense() {
     {
       title: "Temperature, environment or equipment condition alerts",
       desc: "Bring status updates from compatible sensors into your Nexus notifications where supported.",
-      status: "Concept / Planned Demonstration",
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-5 h-5 text-amber-600">
           <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
@@ -71,7 +69,6 @@ export function NexusConnectionsAndSense() {
     {
       title: "More ways to connect the physical world",
       desc: "We're exploring additional Nexus-connected devices for different business needs. New products and features will be introduced as they become available.",
-      status: "Planned Ecosystem Direction",
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-5 h-5 text-sky-600">
           <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
@@ -161,12 +158,7 @@ export function NexusConnectionsAndSense() {
                   {out.icon}
                 </div>
                 <div className="flex-1">
-                  <div className="flex flex-wrap items-center justify-between gap-1">
-                    <div className="text-xs font-medium text-nx-ink leading-snug">{out.title}</div>
-                    <span className="text-[9px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-black/4 text-black/50">
-                      {out.status}
-                    </span>
-                  </div>
+                  <div className="text-xs font-medium text-nx-ink leading-snug">{out.title}</div>
                   <div className="text-[11px] text-black/60 mt-1 leading-relaxed">{out.desc}</div>
                 </div>
               </div>
