@@ -14,11 +14,10 @@ import { PACKAGES, HOMEPAGE_FAQS, INDUSTRIES_DATA, IndustryDetail } from "@/lib/
 // Visual Components
 import { NexusHeroVisual } from "@/components/nexus-visuals/nexus-hero-visual"
 import { ClientLogosSection } from "@/components/client-logos-section"
-import {
-  NexusSaveMoneySection,
-  NexusEarnMoreSection,
-} from "@/components/nexus-visuals/nexus-value-sections"
+import { NexusHowItHelps } from "@/components/nexus-visuals/nexus-how-it-helps"
+import { NexusValueImpactSection } from "@/components/nexus-visuals/nexus-value-sections"
 import { NexusBusinessImpactSummary } from "@/components/nexus-visuals/nexus-business-impact-summary"
+import { NexusTeamInfographic } from "@/components/nexus-visuals/nexus-team-infographic"
 import { NexusWorkflowInfographic } from "@/components/nexus-visuals/nexus-workflow-infographic"
 import {
   NexusCloudEmblem,
@@ -188,16 +187,51 @@ export default function HomePage() {
       {/* ── PILOT PARTNERS & CLIENT DEPLOYMENTS ─────────────────────────────── */}
       <ClientLogosSection />
 
-      {/* ── 2. SAVE MONEY — OPERATIONAL EFFICIENCY ──────────────────────────── */}
-      <NexusSaveMoneySection />
+      {/* ── 2. EXISTING ILLUSTRATED HOW NEXUS HELPS SECTION ─────────────────── */}
+      <section
+        id="how-it-helps"
+        className="relative py-24 sm:py-28 px-6 md:px-12 lg:px-20 border-t border-black/8 bg-white overflow-hidden"
+      >
+        <div className="absolute inset-0 opacity-[0.02] pointer-events-none" aria-hidden="true">
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage: "radial-gradient(circle at 1px 1px, rgb(0,0,0) 1px, transparent 0)",
+              backgroundSize: "24px 24px",
+            }}
+          />
+        </div>
 
-      {/* ── 3. EARN MORE — REVENUE OPPORTUNITIES ────────────────────────────── */}
-      <NexusEarnMoreSection />
+        <div className="max-w-6xl mx-auto relative z-10">
+          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+            <div className="inline-flex items-center justify-center gap-3 mb-5">
+              <PixelIcon type="platform" size={36} />
+              <Tag>HOW NEXUS HELPS</Tag>
+            </div>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-light tracking-tight leading-[1.08] text-nx-ink text-balance mb-4 sm:mb-5">
+              Less time chasing information.{" "}
+              <span className="bg-gradient-to-r from-slate-600 to-slate-400 bg-clip-text text-transparent font-normal">
+                More time running your business.
+              </span>
+            </h2>
+            <p className="text-sm sm:text-base md:text-lg text-black/68 leading-relaxed max-w-2xl mx-auto">
+              Customers reach out at any hour, and a missed call or buried message can mean a lost
+              opportunity. Nexus pulls your apps into one daily brief, answers and places voice
+              calls, drafts follow-ups, and keeps every shift on track—while you stay in control.
+            </p>
+          </div>
 
-      {/* ── 4. BUSINESS IMPACT CALCULATOR ───────────────────────────────────── */}
+          <NexusHowItHelps />
+        </div>
+      </section>
+
+      {/* ── 3. NEW COMBINED BUSINESS IMPACT SECTION ─────────────────────────── */}
+      <NexusValueImpactSection />
+
+      {/* ── 4. INTERACTIVE BUSINESS IMPACT CALCULATOR ───────────────────────── */}
       <NexusBusinessImpactSummary />
 
-      {/* ── 5. INDUSTRIES & PRACTICAL USE CASES ─────────────────────────────── */}
+      {/* ── 5. INDUSTRY SOLUTIONS ───────────────────────────────────────────── */}
       <section
         id="industries"
         className="py-24 px-6 md:px-12 lg:px-20 border-t border-black/8 bg-nx-alt"
@@ -253,7 +287,6 @@ export default function HomePage() {
                   </span>
                 </button>
 
-                {/* Body: Problem → Application → Outcome */}
                 <div className="relative z-10 p-6 pt-3 flex flex-col flex-1 justify-between">
                   <div className="space-y-3 mb-5">
                     <Link
@@ -296,10 +329,51 @@ export default function HomePage() {
         onClose={() => setPreviewIndustry(null)}
       />
 
-      {/* ── 6. HOW NEXUS WORKS ──────────────────────────────────────────────── */}
+      {/* ── 6. INTERACTIVE NEXUS SPACE CREW ─────────────────────────────────── */}
+      <section
+        id="ai-team"
+        className="py-24 sm:py-28 px-6 md:px-12 lg:px-20 border-t border-black/8 bg-white scroll-mt-20"
+      >
+        <div className="max-w-6xl mx-auto space-y-12">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-2">
+            <div className="max-w-2xl">
+              <div className="flex items-center gap-3">
+                <PixelIcon type="agents" size={36} />
+                <Tag>ONE NEXUS. A TEAM BEHIND IT.</Tag>
+              </div>
+              <RevealText className="mt-5 text-3xl sm:text-4xl md:text-5xl font-light tracking-tight leading-[1.06] text-nx-ink">
+                {"One assistant to talk to. Specialist workflows behind it."}
+              </RevealText>
+              <p className="mt-4 text-sm sm:text-base text-black/68 leading-relaxed max-w-xl">
+                You message a single Nexus assistant in WhatsApp, SMS, or Slack—while optional
+                voice reception can handle customer calls separately. Behind the scenes, Nexus
+                routes each request to specialist AI workflows configured around your tools, plan,
+                and approval rules.
+              </p>
+              <p className="mt-2.5 text-xs text-black/55 leading-relaxed max-w-xl">
+                These specialist AI workflows work behind the scenes on every plan. Separate human
+                employee accounts with individual permissions are exclusive to Nexus Edge and
+                Enterprise.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 shrink-0 self-start lg:self-auto">
+              <a
+                href="#contact"
+                className="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-nx-accent text-nx-accent-text text-xs font-mono uppercase tracking-[0.14em] hover:bg-nx-accent-hover transition-colors"
+              >
+                Talk to Westside Union →
+              </a>
+            </div>
+          </div>
+
+          <NexusTeamInfographic />
+        </div>
+      </section>
+
+      {/* ── 7. HOW NEXUS WORKS ──────────────────────────────────────────────── */}
       <section
         id="workflow"
-        className="py-24 px-6 md:px-12 lg:px-20 border-t border-black/8 bg-white"
+        className="py-24 px-6 md:px-12 lg:px-20 border-t border-black/8 bg-nx-alt"
       >
         <div className="max-w-6xl mx-auto space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-2">
@@ -320,7 +394,7 @@ export default function HomePage() {
           <NexusWorkflowInfographic />
 
           {/* Explore More bar */}
-          <div className="p-6 rounded-2xl border border-black/7 bg-nx-alt flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-2xs">
+          <div className="p-6 rounded-2xl border border-black/7 bg-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-2xs">
             <div className="space-y-1">
               <h3 className="text-sm font-medium text-nx-ink">
                 Want to see interactive workflows, 1-tap approvals, and supported business apps?
@@ -338,7 +412,7 @@ export default function HomePage() {
               </Link>
               <Link
                 href="/connections"
-                className="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-white border border-black/15 text-nx-ink text-[11px] font-medium uppercase tracking-wider hover:border-black/35 transition-colors"
+                className="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-nx-alt border border-black/15 text-nx-ink text-[11px] font-medium uppercase tracking-wider hover:border-black/35 transition-colors"
               >
                 Check My Tools
               </Link>
@@ -347,10 +421,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── 7. NEXUS PLANS — CLOUD, EDGE, ENTERPRISE ────────────────────────── */}
+      {/* ── 8. PRODUCT PLANS — CLOUD, EDGE, ENTERPRISE ──────────────────────── */}
       <section
         id="pricing"
-        className="py-24 px-6 md:px-12 lg:px-20 border-t border-black/8 bg-nx-alt"
+        className="py-24 px-6 md:px-12 lg:px-20 border-t border-black/8 bg-white"
       >
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12 flex flex-col items-center">
@@ -376,7 +450,7 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6" onMouseMove={handleMouse}>
             {/* 1. Cloud Card */}
-            <BentoCard className="p-7 flex flex-col justify-between bg-white" delay={0}>
+            <BentoCard className="p-7 flex flex-col justify-between bg-nx-alt" delay={0}>
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <div className="font-pixel text-[11px] tracking-widest text-black/40">
@@ -493,7 +567,7 @@ export default function HomePage() {
             </BentoCard>
 
             {/* 3. Enterprise Card */}
-            <BentoCard className="p-7 flex flex-col justify-between bg-white" delay={160}>
+            <BentoCard className="p-7 flex flex-col justify-between bg-nx-alt" delay={160}>
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <div className="font-pixel text-[11px] tracking-widest text-black/40">
@@ -544,7 +618,7 @@ export default function HomePage() {
           </div>
 
           {/* Pricing Footer */}
-          <div className="mt-10 p-6 rounded-2xl border border-black/7 bg-white flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left shadow-2xs">
+          <div className="mt-10 p-6 rounded-2xl border border-black/7 bg-nx-alt flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left shadow-2xs">
             <div>
               <h4 className="text-sm font-medium text-nx-ink">
                 Compare monthly &amp; annual options, inclusions, and add-ons side by side.
@@ -563,13 +637,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── 8. TRUST, PERMISSIONS & MANAGED SUPPORT ─────────────────────────── */}
+      {/* ── 9. TRUST & SUPPORT + 10. NEXUS INTELLIGENCE + 11. FAQ ───────────── */}
       <section
         id="trust-and-faq"
-        className="py-24 px-6 md:px-12 lg:px-20 border-t border-black/8 bg-white"
+        className="py-24 px-6 md:px-12 lg:px-20 border-t border-black/8 bg-nx-alt"
       >
         <div className="max-w-5xl mx-auto space-y-20">
-          {/* 8. Trust & Managed Support */}
+          {/* 9. Trust & Support */}
           <div>
             <div className="text-center mb-10 flex flex-col items-center">
               <PixelIcon type="platform" size={40} />
@@ -594,10 +668,10 @@ export default function HomePage() {
                 return (
                   <div
                     key={item.title}
-                    className="p-6 rounded-2xl bg-nx-alt border border-black/6 shadow-2xs flex flex-col justify-between gap-3"
+                    className="p-6 rounded-2xl bg-white border border-black/6 shadow-2xs flex flex-col justify-between gap-3"
                   >
                     <div className="space-y-3">
-                      <div className="w-9 h-9 rounded-xl bg-white border border-black/8 flex items-center justify-center">
+                      <div className="w-9 h-9 rounded-xl bg-nx-alt border border-black/8 flex items-center justify-center">
                         <Icon className="w-4 h-4 text-nx-accent" aria-hidden="true" />
                       </div>
                       <h3 className="text-sm font-medium text-nx-ink leading-snug">{item.title}</h3>
@@ -617,10 +691,10 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* 9. Compact Nexus Intelligence Teaser */}
+          {/* 10. Compact Nexus Intelligence Teaser */}
           <NexusIntelligenceVisual />
 
-          {/* 10. Common Questions / FAQ */}
+          {/* 11a. Common Questions / FAQ */}
           <div id="faq" className="max-w-4xl mx-auto">
             <div className="text-center mb-8 flex flex-col items-center">
               <PixelIcon type="workflow" size={40} />
@@ -632,7 +706,7 @@ export default function HomePage() {
               </h3>
             </div>
 
-            <div className="space-y-0 divide-y divide-black/6 bg-nx-alt rounded-2xl border border-black/7 px-6 sm:px-8 py-2 shadow-xs mb-6">
+            <div className="space-y-0 divide-y divide-black/6 bg-white rounded-2xl border border-black/7 px-6 sm:px-8 py-2 shadow-xs mb-6">
               {HOMEPAGE_FAQS.map((faq) => (
                 <FaqAccordionItem
                   key={faq.id}
@@ -655,12 +729,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── 11. FOR FOUNDERS ENTRY (ABOVE FINAL CTA) ────────────────────────── */}
+      {/* ── 11b. FOR FOUNDERS ENTRY (ABOVE FINAL CTA) ───────────────────────── */}
       <section
         id="for-founders"
-        className="py-14 px-6 md:px-12 lg:px-20 border-t border-black/8 bg-nx-alt"
+        className="py-14 px-6 md:px-12 lg:px-20 border-t border-black/8 bg-white"
       >
-        <div className="max-w-5xl mx-auto rounded-3xl bg-white border border-nx-accent/25 p-7 sm:p-10 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="max-w-5xl mx-auto rounded-3xl bg-nx-alt border border-nx-accent/25 p-7 sm:p-10 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
             <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-[10px] font-mono tracking-widest uppercase bg-nx-accent-soft text-nx-accent font-semibold">
               Westside Union Corp. · Canadian Startup Service
@@ -686,7 +760,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── FINAL CONVERSION CTA ────────────────────────────────────────────── */}
+      {/* ── 11c. FINAL CONVERSION CTA ───────────────────────────────────────── */}
       <ConsultationForm
         title="Ready to save time and grow smarter?"
         subtitle="Tell us how your business operates. We'll help identify where Nexus can make the biggest practical difference."

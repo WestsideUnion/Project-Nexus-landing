@@ -1,251 +1,200 @@
 "use client"
 
 import React from "react"
-import Link from "next/link"
 import {
   ArrowRight,
-  Clock,
-  FileText,
-  MessageSquare,
-  TrendingUp,
   CheckCircle2,
-  AlertCircle,
-  Zap,
-  Users,
+  Clock,
+  MessageSquare,
+  ShieldCheck,
+  TrendingUp,
 } from "lucide-react"
 import { Tag } from "@/components/shared-ui"
 import { PixelIcon } from "@/components/pixel-icon"
 import { RevealText } from "@/components/reveal-text"
 
-const SAVE_MONEY_CARDS = [
+const SAVE_MORE_POINTS = [
+  "Automate routine administrative tasks.",
+  "Reduce repetitive follow-ups.",
+  "Improve daily coordination.",
+] as const
+
+const EARN_MORE_POINTS = [
+  "Respond to inquiries faster.",
+  "Keep sales opportunities moving.",
+  "Support growth without proportionally increasing administrative workload.",
+] as const
+
+const WORKFLOW_NODES = [
   {
-    icon: FileText,
-    title: "Automate recurring admin & summaries",
-    description:
-      "Prepare daily closing recaps, shift notes, checklists, and routine business documents without starting from scratch every day.",
-    points: ["Daily operational summaries", "Recurring document prep", "Fewer manual handoffs"],
-  },
-  {
+    step: "01",
+    label: "Customer inquiry",
+    sub: "Message or call arrives during busy hours",
     icon: MessageSquare,
-    title: "Cut repetitive customer back-and-forth",
-    description:
-      "Handle common questions about hours, pricing, booking links, and policies promptly—reducing missed or delayed inquiries during busy hours.",
-    points: ["Instant approved replies", "After-hours inquiry capture", "Clear next steps"],
+    accent: "bg-nx-alt border-black/8 text-nx-ink",
+    iconWrap: "bg-white border-black/8 text-nx-accent",
   },
   {
-    icon: Clock,
-    title: "Keep daily coordination consistent",
-    description:
-      "Organize reminders, open tasks, and follow-up lists in one place so owners spend less time chasing status updates across apps.",
-    points: ["Fewer dropped tasks", "Clear daily priorities", "Less app switching"],
-  },
-] as const
-
-const GROWTH_PILLARS = [
-  {
-    icon: Zap,
-    title: "Respond to leads before they move on",
-    desc: "Answer incoming inquiries promptly—even after hours or during peak rush—so fewer prospects go cold.",
+    step: "02",
+    label: "Nexus handles an authorized follow-up",
+    sub: "Prepares reply or queues sensitive step for 1-tap approval",
+    icon: ShieldCheck,
+    accent: "bg-nx-accent-soft/75 border-nx-accent/25 text-nx-ink",
+    iconWrap: "bg-nx-accent border-nx-accent text-nx-accent-text",
   },
   {
+    step: "03",
+    label: "Opportunity tracked",
+    sub: "Logged in your daily summary so nothing slips through",
     icon: CheckCircle2,
-    title: "Keep every follow-up organized",
-    desc: "Surface open quotes, callbacks, and customer requests so opportunities don't disappear inside busy inboxes.",
-  },
-  {
-    icon: Users,
-    title: "Deliver consistent customer service",
-    desc: "Keep tone, policies, and review replies steady across shifts without adding administrative workload.",
-  },
-  {
-    icon: TrendingUp,
-    title: "Grow without scaling admin at the same rate",
-    desc: "Support marketing campaigns, promotions, and higher order volume while keeping back-office overhead manageable.",
+    accent: "bg-emerald-50/75 border-emerald-200/80 text-nx-ink",
+    iconWrap: "bg-emerald-700 border-emerald-700 text-white",
   },
 ] as const
 
-export function NexusSaveMoneySection() {
+export function NexusValueImpactSection() {
   return (
     <section
-      id="how-it-helps"
-      className="py-20 sm:py-24 px-6 md:px-12 lg:px-20 border-t border-black/8 bg-white scroll-mt-20"
+      id="value-impact"
+      className="py-20 sm:py-24 px-6 md:px-12 lg:px-20 border-t border-black/8 bg-nx-alt scroll-mt-20"
     >
-      <div className="max-w-6xl mx-auto space-y-12">
+      <div className="max-w-6xl mx-auto space-y-10">
+        {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl space-y-3">
             <div className="inline-flex items-center gap-3">
-              <PixelIcon type="platform" size={34} />
-              <Tag>SAVE TIME &amp; REDUCE BUSYWORK</Tag>
+              <PixelIcon type="pricing" size={34} />
+              <Tag>BUSINESS IMPACT</Tag>
             </div>
             <RevealText className="text-3xl sm:text-4xl md:text-5xl font-light tracking-tight leading-[1.08] text-nx-ink">
-              {"Less busywork. More room to grow."}
+              {"Less busywork. More business."}
             </RevealText>
             <p className="text-sm sm:text-base text-black/65 leading-relaxed">
-              Every hour spent answering the same questions, chasing scattered notes, or compiling
-              summaries is time taken away from customers and core operations.
+              Reduce repetitive work, capture more opportunities, and create room for your business
+              to grow.
             </p>
           </div>
 
-          <a
-            href="#business-impact"
-            className="shrink-0 inline-flex items-center gap-2 text-xs font-medium text-nx-accent hover:underline underline-offset-4 self-start lg:self-end"
-          >
-            <span>Estimate your time recovered</span>
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </a>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {SAVE_MONEY_CARDS.map((card) => {
-            const Icon = card.icon
-            return (
-              <div
-                key={card.title}
-                className="rounded-2xl bg-nx-alt border border-black/7 p-6 sm:p-7 flex flex-col justify-between gap-5 shadow-2xs"
-              >
-                <div className="space-y-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-white border border-black/8 flex items-center justify-center shadow-2xs">
-                    <Icon className="w-5 h-5 text-nx-accent" aria-hidden="true" />
-                  </div>
-                  <h3 className="text-base sm:text-lg font-medium text-nx-ink leading-snug">
-                    {card.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-black/65 leading-relaxed">
-                    {card.description}
-                  </p>
-                </div>
-
-                <ul className="space-y-1.5 pt-3 border-t border-black/6">
-                  {card.points.map((pt) => (
-                    <li key={pt} className="flex items-center gap-2 text-xs text-black/75">
-                      <span
-                        className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span>{pt}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )
-          })}
-        </div>
-
-        <p className="text-[11px] text-black/50 leading-relaxed">
-          Time recovered represents working capacity that owners and teams can redirect toward
-          customers, service quality, and growth—not an automatic payroll reduction or guaranteed
-          cash saving.
-        </p>
-      </div>
-    </section>
-  )
-}
-
-export function NexusEarnMoreSection() {
-  return (
-    <section
-      id="earn-more"
-      className="py-20 sm:py-24 px-6 md:px-12 lg:px-20 border-t border-black/8 bg-nx-alt scroll-mt-20"
-    >
-      <div className="max-w-6xl mx-auto space-y-12">
-        <div className="max-w-2xl space-y-3">
-          <div className="inline-flex items-center gap-3">
-            <PixelIcon type="agents" size={34} />
-            <Tag>EARN MORE &amp; CAPTURE OPPORTUNITIES</Tag>
-          </div>
-          <RevealText className="text-3xl sm:text-4xl md:text-5xl font-light tracking-tight leading-[1.08] text-nx-ink">
-            {"Don't just work faster. Build a business that can grow."}
-          </RevealText>
-          <p className="text-sm sm:text-base text-black/65 leading-relaxed">
-            Missed calls, forgotten quotes, and delayed replies quietly cost growing businesses real
-            opportunities. Nexus helps you stay responsive and organized as demand increases.
-          </p>
-        </div>
-
-        {/* 4 Growth Opportunity Pillars */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {GROWTH_PILLARS.map((item) => {
-            const Icon = item.icon
-            return (
-              <div
-                key={item.title}
-                className="p-5 rounded-2xl bg-white border border-black/7 shadow-2xs space-y-3"
-              >
-                <div className="w-9 h-9 rounded-xl bg-nx-accent-soft border border-nx-accent/20 flex items-center justify-center">
-                  <Icon className="w-4 h-4 text-nx-accent" aria-hidden="true" />
-                </div>
-                <h3 className="text-sm font-medium text-nx-ink leading-snug">{item.title}</h3>
-                <p className="text-xs text-black/62 leading-relaxed">{item.desc}</p>
-              </div>
-            )
-          })}
-        </div>
-
-        {/* Realistic Before / After Business Scenario */}
-        <div className="rounded-3xl bg-white border border-black/8 p-6 sm:p-8 shadow-xs space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-black/6">
-            <div>
-              <span className="text-[10px] font-mono uppercase tracking-widest text-nx-accent font-semibold block mb-1">
-                REAL-WORLD EXAMPLE · LOCAL SERVICE &amp; HOSPITALITY
-              </span>
-              <h3 className="text-lg sm:text-xl font-medium text-nx-ink">
-                How faster follow-up supports revenue opportunities
-              </h3>
-            </div>
-            <Link
-              href="/industries"
-              className="text-xs font-medium text-nx-accent hover:underline underline-offset-4 shrink-0"
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 shrink-0">
+            <a
+              href="#business-impact"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-nx-accent text-nx-accent-text text-[11px] font-semibold uppercase tracking-[0.14em] hover:bg-nx-accent-hover transition-colors shadow-sm"
             >
-              See all 8 industries →
-            </Link>
+              <span>Estimate Your Business Impact</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+            <a
+              href="#industries"
+              className="text-xs font-medium text-black/65 hover:text-nx-ink underline underline-offset-4 px-1 py-1.5 transition-colors"
+            >
+              See industry use cases →
+            </a>
           </div>
+        </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {/* Before */}
-            <div className="p-5 rounded-2xl bg-nx-alt border border-black/6 space-y-3">
-              <div className="flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 text-amber-700 shrink-0" aria-hidden="true" />
-                <span className="text-xs font-mono uppercase tracking-wider text-amber-900 font-semibold">
-                  Before Nexus
-                </span>
+        {/* Two Side-by-Side Benefit Areas: SAVE MORE & EARN MORE */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {/* Save More */}
+          <div className="rounded-2xl bg-white border border-black/7 p-6 sm:p-7 shadow-2xs space-y-4">
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl bg-nx-accent-soft border border-nx-accent/20 flex items-center justify-center shrink-0">
+                <Clock className="w-4 h-4 text-nx-accent" aria-hidden="true" />
               </div>
-              <p className="text-xs sm:text-sm text-black/72 leading-relaxed">
-                A prospective catering client or service customer calls during peak rush and sends
-                an evening message asking for availability and a quote. The owner sees it 18 hours
-                later—after the customer has already booked a competitor.
-              </p>
-              <ul className="space-y-1.5 text-xs text-black/60 pt-1">
-                <li>• Inquiry sits unanswered during busy service hours</li>
-                <li>• Quote follow-up forgotten between daily tasks</li>
-                <li>• Promotions and review replies delayed for weeks</li>
-              </ul>
+              <span className="font-mono text-xs uppercase tracking-[0.16em] font-semibold text-nx-ink">
+                SAVE MORE
+              </span>
             </div>
 
-            {/* After */}
-            <div className="p-5 rounded-2xl bg-emerald-50/55 border border-emerald-200/80 space-y-3">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" aria-hidden="true" />
-                <span className="text-xs font-mono uppercase tracking-wider text-emerald-900 font-semibold">
-                  With Nexus Configured
-                </span>
-              </div>
-              <p className="text-xs sm:text-sm text-nx-ink/85 leading-relaxed">
-                Nexus acknowledges the inquiry promptly with approved information, captures the
-                event or job details, prepares a draft quote or follow-up for owner review, and
-                places it in the morning priority brief for 1-tap approval.
-              </p>
-              <ul className="space-y-1.5 text-xs text-emerald-950/80 pt-1">
-                <li>• Prompt, helpful response within approved guidelines</li>
-                <li>• Organized callback &amp; quote queue—nothing slips through</li>
-                <li>• Owner approves sensitive pricing before anything is sent</li>
-              </ul>
-            </div>
+            <ul className="space-y-2.5">
+              {SAVE_MORE_POINTS.map((point) => (
+                <li
+                  key={point}
+                  className="flex items-start gap-2.5 text-sm text-black/75 leading-snug"
+                >
+                  <span
+                    className="w-1.5 h-1.5 rounded-full bg-nx-accent mt-2 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <p className="text-[11px] text-black/50 leading-relaxed">
-            Illustrative operational scenario. Nexus supports responsiveness, follow-up consistency,
-            and marketing workflows; actual sales outcomes depend on your market, pricing, and
-            service delivery.
+          {/* Earn More */}
+          <div className="rounded-2xl bg-white border border-black/7 p-6 sm:p-7 shadow-2xs space-y-4">
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200/80 flex items-center justify-center shrink-0">
+                <TrendingUp className="w-4 h-4 text-emerald-700" aria-hidden="true" />
+              </div>
+              <span className="font-mono text-xs uppercase tracking-[0.16em] font-semibold text-nx-ink">
+                EARN MORE
+              </span>
+            </div>
+
+            <ul className="space-y-2.5">
+              {EARN_MORE_POINTS.map((point) => (
+                <li
+                  key={point}
+                  className="flex items-start gap-2.5 text-sm text-black/75 leading-snug"
+                >
+                  <span
+                    className="w-1.5 h-1.5 rounded-full bg-emerald-600 mt-2 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* Single Compact Visual Opportunity Workflow */}
+        <div className="rounded-3xl bg-white border border-black/8 p-5 sm:p-7 shadow-xs space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[10px] font-mono uppercase tracking-widest text-black/50 font-medium">
+              ILLUSTRATIVE OPPORTUNITY WORKFLOW
+            </span>
+            <span className="text-[11px] text-black/50">
+              Configured per business &amp; approval rules
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 items-stretch">
+            {WORKFLOW_NODES.map((node, i) => {
+              const Icon = node.icon
+              return (
+                <div
+                  key={node.step}
+                  className={`relative rounded-2xl border p-4 sm:p-5 flex items-start gap-3.5 ${node.accent}`}
+                >
+                  <div
+                    className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 mt-0.5 ${node.iconWrap}`}
+                  >
+                    <Icon className="w-4 h-4" aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0 space-y-1">
+                    <div className="text-[10px] font-mono text-black/45">{node.step}</div>
+                    <h3 className="text-sm font-medium text-nx-ink leading-snug">{node.label}</h3>
+                    <p className="text-xs text-black/62 leading-relaxed">{node.sub}</p>
+                  </div>
+
+                  {i < WORKFLOW_NODES.length - 1 && (
+                    <div
+                      className="hidden md:flex absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-full bg-white border border-black/10 items-center justify-center shadow-2xs"
+                      aria-hidden="true"
+                    >
+                      <ArrowRight className="w-3 h-3 text-black/50" />
+                    </div>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+
+          <p className="text-[11px] text-black/50 leading-relaxed pt-1">
+            Recovered time reflects working capacity you can reinvest in customers and growth—not
+            guaranteed cash savings or revenue.
           </p>
         </div>
       </div>
