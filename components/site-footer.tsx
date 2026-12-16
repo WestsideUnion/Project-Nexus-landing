@@ -27,6 +27,9 @@ const FOOTER_GROUPS = [
   {
     title: "Company & Resources",
     links: [
+      { label: "All Insights", href: "/insights" },
+      { label: "Nexus Research Notes", href: "/insights/research-notes" },
+      { label: "Nexus Business Insights", href: "/insights/business-insights" },
       { label: "About / Westside Union", href: "/#trust-and-faq" },
       { label: "Research & Development", href: "/nexus-bot" },
       { label: "FAQs", href: "/faq" },

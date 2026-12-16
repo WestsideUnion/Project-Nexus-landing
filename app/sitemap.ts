@@ -1,7 +1,9 @@
 import { MetadataRoute } from "next"
 import { INDUSTRIES_DATA } from "@/lib/site-data"
+import { getPublishedArticleSlugs } from "@/sanity/lib/fetch"
+import { getArticlePath } from "@/sanity/env"
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://nexus.westside-union.com"
   const lastModified = new Date()
 
@@ -9,6 +11,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "", changeFrequency: "weekly" as const, priority: 1.0 },
     { path: "/pricing", changeFrequency: "weekly" as const, priority: 0.9 },
     { path: "/industries", changeFrequency: "weekly" as const, priority: 0.9 },
+    { path: "/insights", changeFrequency: "weekly" as const, priority: 0.9 },
+    { path: "/insights/research-notes", changeFrequency: "weekly" as const, priority: 0.85 },
+    { path: "/insights/business-insights", changeFrequency: "weekly" as const, priority: 0.85 },
     { path: "/solutions/nexus-intelligence", changeFrequency: "weekly" as const, priority: 0.9 },
     { path: "/how-it-works", changeFrequency: "monthly" as const, priority: 0.8 },
     { path: "/team-access", changeFrequency: "monthly" as const, priority: 0.8 },
@@ -28,10 +33,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }))
 
-  return [...staticRoutes, ...industryRoutes].map((r) => ({
+  // Strictly published Sanity articles only — unpublished drafts are never included
+  const publishedArticles = await getPublishedArticleSlugs()
+  const articleEntries: MetadataRoute.Sitemap = publishedArticles.map((article) => ({
+    url: `${baseUrl}${getArticlePath(article.series, article.slug)}`,
+    lastModified: article.updatedAt
+      ? new Date(article.updatedAt)
+      : article.publishedAt
+        ? new Date(article.publishedAt)
+        : lastModified,
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }))
+
+  const staticEntries: MetadataRoute.Sitemap = [...staticRoutes, ...industryRoutes].map((r) => ({
     url: `${baseUrl}${r.path}`,
     lastModified,
     changeFrequency: r.changeFrequency,
     priority: r.priority,
   }))
+
+  return [...staticEntries, ...articleEntries]
 }

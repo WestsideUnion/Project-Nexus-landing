@@ -3,11 +3,11 @@
 import React, { useState, useEffect, useRef } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { ChevronDown, ArrowRight, Sparkles, Cpu, Bot, Layers, Users, Workflow, Building2, Rocket, ShieldCheck } from "lucide-react"
+import { ChevronDown, ArrowRight, Sparkles, Cpu, Bot, Layers, Users, Workflow, Building2, Rocket, ShieldCheck, BookOpen, FlaskConical, TrendingUp } from "lucide-react"
 import { NexusWordmark } from "@/components/nexus-icons/nexus-icons"
 import { INDUSTRIES_DATA } from "@/lib/site-data"
 
-type DropdownKey = "products" | "solutions" | "industries" | null
+type DropdownKey = "products" | "solutions" | "industries" | "insights" | null
 
 const NAV_STYLE = {
   backdropFilter: "blur(16px)",
@@ -61,6 +61,30 @@ const SOLUTIONS_ITEMS = [
     icon: Layers,
   },
 ]
+
+const INSIGHTS_ITEMS = [
+  {
+    label: "All Insights",
+    desc: "The complete editorial publication from Nexus Research across technical notes and business analysis.",
+    href: "/insights",
+    icon: BookOpen,
+    badge: "Publication",
+  },
+  {
+    label: "Nexus Research Notes",
+    desc: "Technical research, architecture evaluations, systems benchmarks, and applied AI notes.",
+    href: "/insights/research-notes",
+    icon: FlaskConical,
+    badge: "Technical",
+  },
+  {
+    label: "Nexus Business Insights",
+    desc: "Operational strategy, industry economics, and practical deployment analysis for business leaders.",
+    href: "/insights/business-insights",
+    icon: TrendingUp,
+    badge: "Strategy",
+  },
+] as const
 
 export function MobileNav() {
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -141,6 +165,7 @@ export function MobileNav() {
     pathname.startsWith("/solutions") || pathname === "/team-access" || pathname === "/how-it-works"
   const isIndustriesActive =
     pathname.startsWith("/industries") || pathname === "/start-business-canada"
+  const isInsightsActive = pathname.startsWith("/insights")
 
   return (
     <header className="fixed top-4 inset-x-0 z-50 flex justify-center px-4 pointer-events-none">
@@ -161,8 +186,8 @@ export function MobileNav() {
             <NexusWordmark className="h-2.5 w-auto text-nx-ink/80 group-hover:text-nx-ink transition-colors" />
           </Link>
 
-          {/* Desktop Primary Links: Products | Solutions | Industries | Integrations | Pricing */}
-          <div className="hidden md:flex items-center gap-1 lg:gap-2">
+          {/* Desktop Primary Links: Products | Solutions | Industries | Integrations | Insights | Pricing */}
+          <div className="hidden md:flex items-center gap-0.5 lg:gap-1.5">
             {/* Products */}
             <div
               onMouseEnter={() => openDesktopMenu("products")}
@@ -173,7 +198,7 @@ export function MobileNav() {
                 onClick={() => toggleDesktopMenu("products")}
                 aria-expanded={desktopMenu === "products"}
                 aria-haspopup="true"
-                className={`inline-flex items-center gap-1 text-xs sm:text-sm transition-colors duration-200 tracking-wide whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-black/30 rounded-lg px-2.5 py-1.5 cursor-pointer ${isProductsActive || desktopMenu === "products"
+                className={`inline-flex items-center gap-1 text-xs lg:text-sm transition-colors duration-200 tracking-wide whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-black/30 rounded-lg px-2 lg:px-2.5 py-1.5 cursor-pointer ${isProductsActive || desktopMenu === "products"
                   ? "text-nx-ink font-medium bg-black/6"
                   : "text-black/70 hover:text-black hover:bg-black/4"
                   }`}
@@ -197,7 +222,7 @@ export function MobileNav() {
                 onClick={() => toggleDesktopMenu("solutions")}
                 aria-expanded={desktopMenu === "solutions"}
                 aria-haspopup="true"
-                className={`inline-flex items-center gap-1 text-xs sm:text-sm transition-colors duration-200 tracking-wide whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-black/30 rounded-lg px-2.5 py-1.5 cursor-pointer ${isSolutionsActive || desktopMenu === "solutions"
+                className={`inline-flex items-center gap-1 text-xs lg:text-sm transition-colors duration-200 tracking-wide whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-black/30 rounded-lg px-2 lg:px-2.5 py-1.5 cursor-pointer ${isSolutionsActive || desktopMenu === "solutions"
                   ? "text-nx-ink font-medium bg-black/6"
                   : "text-black/70 hover:text-black hover:bg-black/4"
                   }`}
@@ -221,7 +246,7 @@ export function MobileNav() {
                 onClick={() => toggleDesktopMenu("industries")}
                 aria-expanded={desktopMenu === "industries"}
                 aria-haspopup="true"
-                className={`inline-flex items-center gap-1 text-xs sm:text-sm transition-colors duration-200 tracking-wide whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-black/30 rounded-lg px-2.5 py-1.5 cursor-pointer ${isIndustriesActive || desktopMenu === "industries"
+                className={`inline-flex items-center gap-1 text-xs lg:text-sm transition-colors duration-200 tracking-wide whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-black/30 rounded-lg px-2 lg:px-2.5 py-1.5 cursor-pointer ${isIndustriesActive || desktopMenu === "industries"
                   ? "text-nx-ink font-medium bg-black/6"
                   : "text-black/70 hover:text-black hover:bg-black/4"
                   }`}
@@ -240,7 +265,7 @@ export function MobileNav() {
               href="/connections"
               onClick={closeAll}
               aria-current={pathname === "/connections" ? "page" : undefined}
-              className={`text-xs sm:text-sm transition-colors duration-200 tracking-wide whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-black/30 rounded-lg px-2.5 py-1.5 ${pathname === "/connections"
+              className={`text-xs lg:text-sm transition-colors duration-200 tracking-wide whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-black/30 rounded-lg px-2 lg:px-2.5 py-1.5 ${pathname === "/connections"
                 ? "text-nx-ink font-medium bg-black/6"
                 : "text-black/70 hover:text-black hover:bg-black/4"
                 }`}
@@ -248,12 +273,36 @@ export function MobileNav() {
               Integrations
             </Link>
 
+            {/* Insights */}
+            <div
+              onMouseEnter={() => openDesktopMenu("insights")}
+              onMouseLeave={scheduleCloseDesktopMenu}
+            >
+              <button
+                type="button"
+                onClick={() => toggleDesktopMenu("insights")}
+                aria-expanded={desktopMenu === "insights"}
+                aria-haspopup="true"
+                className={`inline-flex items-center gap-1 text-xs lg:text-sm transition-colors duration-200 tracking-wide whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-black/30 rounded-lg px-2 lg:px-2.5 py-1.5 cursor-pointer ${isInsightsActive || desktopMenu === "insights"
+                  ? "text-nx-ink font-medium bg-black/6"
+                  : "text-black/70 hover:text-black hover:bg-black/4"
+                  }`}
+              >
+                <span>Insights</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${desktopMenu === "insights" ? "rotate-180" : ""
+                    }`}
+                  aria-hidden="true"
+                />
+              </button>
+            </div>
+
             {/* Pricing */}
             <Link
               href="/pricing"
               onClick={closeAll}
               aria-current={pathname === "/pricing" ? "page" : undefined}
-              className={`text-xs sm:text-sm transition-colors duration-200 tracking-wide whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-black/30 rounded-lg px-2.5 py-1.5 ${pathname === "/pricing"
+              className={`text-xs lg:text-sm transition-colors duration-200 tracking-wide whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-black/30 rounded-lg px-2 lg:px-2.5 py-1.5 ${pathname === "/pricing"
                 ? "text-nx-ink font-medium bg-black/6"
                 : "text-black/70 hover:text-black hover:bg-black/4"
                 }`}
@@ -505,6 +554,68 @@ export function MobileNav() {
                 </Link>
               </div>
             )}
+
+            {desktopMenu === "insights" && (
+              <div className="space-y-3">
+                <div className="flex items-center justify-between border-b border-black/6 pb-3">
+                  <div className="flex items-center gap-2">
+                    <BookOpen className="w-4 h-4 text-black/60" aria-hidden="true" />
+                    <span className="text-xs font-medium text-nx-ink">
+                      Nexus Insights — Official Editorial Publication
+                    </span>
+                  </div>
+                  <Link
+                    href="/insights"
+                    onClick={closeAll}
+                    className="text-xs font-medium text-nx-accent hover:underline underline-offset-4"
+                  >
+                    Explore All Insights →
+                  </Link>
+                </div>
+
+                <div className="grid grid-cols-3 gap-3">
+                  {INSIGHTS_ITEMS.map((item) => {
+                    const Icon = item.icon
+                    const isCurrent = pathname === item.href
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={closeAll}
+                        aria-current={isCurrent ? "page" : undefined}
+                        className={`group p-4 rounded-xl border transition-all flex flex-col justify-between gap-3 ${isCurrent
+                          ? "border-black/20 bg-nx-alt"
+                          : "border-black/7 hover:border-black/20 hover:bg-nx-alt"
+                          }`}
+                      >
+                        <div className="space-y-2.5">
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="w-8 h-8 rounded-lg bg-nx-alt group-hover:bg-white border border-black/6 flex items-center justify-center shrink-0">
+                              <Icon className="w-4 h-4 text-nx-ink/75" aria-hidden="true" />
+                            </div>
+                            <span className="px-2 py-0.5 rounded-full text-[9px] font-mono uppercase tracking-wider bg-black/4 text-black/60">
+                              {item.badge}
+                            </span>
+                          </div>
+                          <div>
+                            <div className="text-sm font-medium text-nx-ink group-hover:text-nx-accent transition-colors">
+                              {item.label}
+                            </div>
+                            <p className="text-xs text-black/60 mt-1 leading-relaxed">
+                              {item.desc}
+                            </p>
+                          </div>
+                        </div>
+                        <div className="inline-flex items-center gap-1 text-[11px] font-medium text-black/55 group-hover:text-nx-accent transition-colors">
+                          <span>Read publication</span>
+                          <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+                        </div>
+                      </Link>
+                    )
+                  })}
+                </div>
+              </div>
+            )}
           </div>
         )}
 
@@ -654,7 +765,7 @@ export function MobileNav() {
                 )}
               </div>
 
-              {/* Direct Links */}
+              {/* Direct Links & Insights Accordion */}
               <Link
                 href="/connections"
                 onClick={closeAll}
@@ -665,6 +776,42 @@ export function MobileNav() {
               >
                 Integrations
               </Link>
+
+              {/* Insights Accordion (positioned before Pricing) */}
+              <div className="rounded-xl border border-black/6 bg-nx-alt/60 overflow-hidden">
+                <button
+                  type="button"
+                  onClick={() => toggleMobileAccordion("insights")}
+                  aria-expanded={mobileAccordion === "insights"}
+                  className="w-full min-h-[44px] px-4 py-2.5 flex items-center justify-between text-sm font-medium text-nx-ink text-left"
+                >
+                  <span>Insights</span>
+                  <ChevronDown
+                    className={`w-4 h-4 text-black/60 transition-transform ${mobileAccordion === "insights" ? "rotate-180" : ""
+                      }`}
+                    aria-hidden="true"
+                  />
+                </button>
+                {mobileAccordion === "insights" && (
+                  <div className="px-3 pb-3 flex flex-col gap-1 border-t border-black/5 pt-2">
+                    {INSIGHTS_ITEMS.map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={closeAll}
+                        aria-current={pathname === item.href ? "page" : undefined}
+                        className={`min-h-[44px] px-3 py-2 rounded-lg text-xs flex flex-col justify-center transition-colors ${pathname === item.href
+                          ? "bg-white text-nx-ink font-medium border border-black/8"
+                          : "text-black/75 hover:text-nx-ink hover:bg-white"
+                          }`}
+                      >
+                        <span>{item.label}</span>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+
               <Link
                 href="/pricing"
                 onClick={closeAll}
