@@ -5,7 +5,7 @@ import { MobileNav } from "@/components/mobile-nav"
 import { SiteFooter } from "@/components/site-footer"
 import { BackToTop } from "@/components/shared-ui"
 import { getArticlePath } from "@/sanity/env"
-import { urlForImage } from "@/sanity/lib/image"
+import { urlForImage, urlForOgImage } from "@/sanity/lib/image"
 import { extractTocHeadings } from "@/sanity/lib/toc"
 import type { InsightsArticleDetail } from "@/sanity/lib/types"
 import { DraftModeBanner } from "./draft-mode-banner"
@@ -32,10 +32,14 @@ export function ResearchArticleView({
   isDraftMode?: boolean
 }) {
   const coverUrl = urlForImage(article.coverImage, { width: 1500, quality: 90 })
+  const ogImageUrl = urlForOgImage(article.seo?.ogImage || article.coverImage)
   const siteUrl =
     process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
     "https://www.nexus-research.tech"
-  const canonicalUrl = `${siteUrl}${getArticlePath(article.series, article.slug)}`
+  const canonicalUrl =
+    article.seo?.canonicalUrl && article.seo.canonicalUrl.startsWith("https://")
+      ? article.seo.canonicalUrl
+      : `${siteUrl}${getArticlePath(article.series, article.slug)}`
   const tocHeadings = extractTocHeadings(article.body)
   const hasReferences = Boolean(article.references && article.references.length > 0)
   const hasToc = tocHeadings.length + (hasReferences ? 1 : 0) >= 2
@@ -43,25 +47,67 @@ export function ResearchArticleView({
   const jsonLd = !isDraftMode
     ? {
         "@context": "https://schema.org",
-        "@type": "ScholarlyArticle",
-        headline: article.seo?.metaTitle || article.title,
-        description: article.seo?.metaDescription || article.abstract || article.excerpt,
-        datePublished: article.publishedAt,
-        dateModified: article.updatedAt || article.publishedAt,
-        mainEntityOfPage: canonicalUrl,
-        image: coverUrl ? [coverUrl] : undefined,
-        author: article.author
-          ? {
-              "@type": "Person",
-              name: article.author.name,
-              jobTitle: article.author.role,
-            }
-          : { "@type": "Organization", name: "Nexus Research" },
-        publisher: {
-          "@type": "Organization",
-          name: "Nexus Research — Westside Union",
-          url: siteUrl,
-        },
+        "@graph": [
+          {
+            "@type": "ScholarlyArticle",
+            headline: article.seo?.metaTitle || article.title,
+            description:
+              article.seo?.metaDescription || article.abstract || article.excerpt,
+            articleSection: "Nexus Research Notes",
+            datePublished: article.publishedAt,
+            dateModified: article.updatedAt || article.publishedAt,
+            mainEntityOfPage: {
+              "@type": "WebPage",
+              "@id": canonicalUrl,
+            },
+            url: canonicalUrl,
+            image: ogImageUrl ? [ogImageUrl] : coverUrl ? [coverUrl] : undefined,
+            keywords: article.tags?.join(", "),
+            author: article.author
+              ? {
+                  "@type": "Person",
+                  name: article.author.name,
+                  jobTitle: article.author.role,
+                }
+              : { "@type": "Organization", name: "Nexus Research" },
+            publisher: {
+              "@type": "Organization",
+              name: "Nexus Research — Westside Union",
+              url: siteUrl,
+            },
+            citation: article.references?.map((ref) => ({
+              "@type": "CreativeWork",
+              name: ref.title,
+              author: ref.authorsOrOrganization,
+              datePublished: ref.publishedDate,
+              url: ref.url || (ref.doi ? `https://doi.org/${ref.doi}` : undefined),
+              identifier: ref.doi ? `https://doi.org/${ref.doi}` : undefined,
+            })),
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              {
+                "@type": "ListItem",
+                position: 1,
+                name: "Insights",
+                item: `${siteUrl}/insights`,
+              },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: "Nexus Research Notes",
+                item: `${siteUrl}/insights/research-notes`,
+              },
+              {
+                "@type": "ListItem",
+                position: 3,
+                name: article.title,
+                item: canonicalUrl,
+              },
+            ],
+          },
+        ],
       }
     : null
 

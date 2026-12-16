@@ -8,11 +8,18 @@ export const metadata: Metadata = {
   title: "Nexus Research Notes | Nexus Insights",
   description:
     "Technical research, model architecture evaluations, systems benchmarks, and applied AI engineering notes from Nexus Research.",
+  alternates: {
+    canonical: "/insights/research-notes",
+    types: {
+      "application/rss+xml": "/insights/rss.xml?series=research-notes",
+    },
+  },
   openGraph: {
     title: "Nexus Research Notes | Nexus Insights",
     description:
       "Technical research, model architecture evaluations, systems benchmarks, and applied AI engineering notes from Nexus Research.",
     type: "website",
+    url: "/insights/research-notes",
     siteName: "Nexus Insights",
   },
 }

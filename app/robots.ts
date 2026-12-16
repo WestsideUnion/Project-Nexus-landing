@@ -1,7 +1,9 @@
 import { MetadataRoute } from "next"
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://nexus.westside-union.com"
+  const baseUrl = (
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.nexus-research.tech"
+  ).replace(/\/$/, "")
 
   return {
     rules: {

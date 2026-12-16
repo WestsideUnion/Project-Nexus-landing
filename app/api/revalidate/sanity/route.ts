@@ -49,6 +49,7 @@ export async function POST(request: NextRequest) {
       "/insights",
       "/insights/research-notes",
       "/insights/business-insights",
+      "/insights/rss.xml",
       "/sitemap.xml",
     ]
 

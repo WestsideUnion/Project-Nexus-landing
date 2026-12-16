@@ -8,11 +8,18 @@ export const metadata: Metadata = {
   title: "Nexus Business Insights | Nexus Insights",
   description:
     "Operational strategy, industry economics, workflow adoption, and real-world AI deployment lessons for modern businesses.",
+  alternates: {
+    canonical: "/insights/business-insights",
+    types: {
+      "application/rss+xml": "/insights/rss.xml?series=business-insights",
+    },
+  },
   openGraph: {
     title: "Nexus Business Insights | Nexus Insights",
     description:
       "Operational strategy, industry economics, workflow adoption, and real-world AI deployment lessons for modern businesses.",
     type: "website",
+    url: "/insights/business-insights",
     siteName: "Nexus Insights",
   },
 }

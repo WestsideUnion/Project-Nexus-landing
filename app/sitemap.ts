@@ -4,7 +4,9 @@ import { getPublishedArticleSlugs } from "@/sanity/lib/fetch"
 import { getArticlePath } from "@/sanity/env"
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://nexus.westside-union.com"
+  const baseUrl = (
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.nexus-research.tech"
+  ).replace(/\/$/, "")
   const lastModified = new Date()
 
   const staticRoutes = [

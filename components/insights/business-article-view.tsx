@@ -5,7 +5,7 @@ import { MobileNav } from "@/components/mobile-nav"
 import { SiteFooter } from "@/components/site-footer"
 import { BackToTop } from "@/components/shared-ui"
 import { getArticlePath } from "@/sanity/env"
-import { urlForImage } from "@/sanity/lib/image"
+import { urlForImage, urlForOgImage } from "@/sanity/lib/image"
 import type { InsightsArticleDetail } from "@/sanity/lib/types"
 import { DraftModeBanner } from "./draft-mode-banner"
 import {
@@ -29,6 +29,7 @@ export function BusinessArticleView({
   isDraftMode?: boolean
 }) {
   const coverUrl = urlForImage(article.coverImage, { width: 1800, quality: 90 })
+  const ogImageUrl = urlForOgImage(article.seo?.ogImage || article.coverImage)
   const authorPortraitUrl = urlForImage(article.author?.portrait, {
     width: 112,
     height: 112,
@@ -37,30 +38,66 @@ export function BusinessArticleView({
   const siteUrl =
     process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
     "https://www.nexus-research.tech"
-  const canonicalUrl = `${siteUrl}${getArticlePath(article.series, article.slug)}`
+  const canonicalUrl =
+    article.seo?.canonicalUrl && article.seo.canonicalUrl.startsWith("https://")
+      ? article.seo.canonicalUrl
+      : `${siteUrl}${getArticlePath(article.series, article.slug)}`
 
   const jsonLd = !isDraftMode
     ? {
         "@context": "https://schema.org",
-        "@type": "Article",
-        headline: article.seo?.metaTitle || article.title,
-        description: article.seo?.metaDescription || article.excerpt,
-        datePublished: article.publishedAt,
-        dateModified: article.updatedAt || article.publishedAt,
-        mainEntityOfPage: canonicalUrl,
-        image: coverUrl ? [coverUrl] : undefined,
-        author: article.author
-          ? {
-              "@type": "Person",
-              name: article.author.name,
-              jobTitle: article.author.role,
-            }
-          : { "@type": "Organization", name: "Nexus Research" },
-        publisher: {
-          "@type": "Organization",
-          name: "Nexus Research — Westside Union",
-          url: siteUrl,
-        },
+        "@graph": [
+          {
+            "@type": "BlogPosting",
+            headline: article.seo?.metaTitle || article.title,
+            description: article.seo?.metaDescription || article.excerpt,
+            articleSection: "Nexus Business Insights",
+            datePublished: article.publishedAt,
+            dateModified: article.updatedAt || article.publishedAt,
+            mainEntityOfPage: {
+              "@type": "WebPage",
+              "@id": canonicalUrl,
+            },
+            url: canonicalUrl,
+            image: ogImageUrl ? [ogImageUrl] : coverUrl ? [coverUrl] : undefined,
+            keywords: article.tags?.join(", "),
+            author: article.author
+              ? {
+                  "@type": "Person",
+                  name: article.author.name,
+                  jobTitle: article.author.role,
+                }
+              : { "@type": "Organization", name: "Nexus Research" },
+            publisher: {
+              "@type": "Organization",
+              name: "Nexus Research — Westside Union",
+              url: siteUrl,
+            },
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              {
+                "@type": "ListItem",
+                position: 1,
+                name: "Insights",
+                item: `${siteUrl}/insights`,
+              },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: "Nexus Business Insights",
+                item: `${siteUrl}/insights/business-insights`,
+              },
+              {
+                "@type": "ListItem",
+                position: 3,
+                name: article.title,
+                item: canonicalUrl,
+              },
+            ],
+          },
+        ],
       }
     : null
 

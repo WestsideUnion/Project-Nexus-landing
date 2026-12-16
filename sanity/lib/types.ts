@@ -196,6 +196,7 @@ export interface ArticleSeo {
   metaTitle?: string
   metaDescription?: string
   ogImage?: SanityImageObject
+  canonicalUrl?: string
 }
 
 export interface InsightsArticleSummary {

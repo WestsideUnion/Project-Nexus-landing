@@ -169,7 +169,8 @@ const ARTICLE_DETAIL_FIELDS = /* groq */ `
   seo {
     metaTitle,
     metaDescription,
-    ogImage ${IMAGE_PROJECTION}
+    ogImage ${IMAGE_PROJECTION},
+    canonicalUrl
   }
 `
 

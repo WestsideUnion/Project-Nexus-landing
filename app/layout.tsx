@@ -12,6 +12,10 @@ const _courierPrime = Courier_Prime({ weight: ["400", "700"], subsets: ["latin"]
 const _ibmPlexSans = IBM_Plex_Sans({ weight: ["300", "400", "500", "600"], subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
+      "https://www.nexus-research.tech"
+  ),
   title: 'Nexus | A Managed AI Assistant for Your Business',
   description: 'Nexus helps business owners organize follow-ups, reviews, reminders, customer communication, and everyday work through one managed business assistant from Westside Union.',
   keywords: ['AI assistant', 'business assistant', 'managed AI', 'local business', 'WhatsApp business', 'Westside Union', 'Nexus', 'business automation', 'customer follow-up'],

@@ -1,6 +1,6 @@
 import React from "react"
 import Link from "next/link"
-import { ArrowRight, FlaskConical, TrendingUp } from "lucide-react"
+import { ArrowRight, FlaskConical, Rss, TrendingUp } from "lucide-react"
 import { MobileNav } from "@/components/mobile-nav"
 import { SiteFooter } from "@/components/site-footer"
 import { BackToTop } from "@/components/shared-ui"
@@ -70,6 +70,15 @@ export function InsightsHubView({
                 <TrendingUp className="w-3.5 h-3.5 text-nx-accent" aria-hidden="true" />
                 <span>Business Insights</span>
               </Link>
+              <a
+                href="/insights/rss.xml"
+                aria-label="Nexus Insights RSS Feed"
+                title="Subscribe via RSS"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[42px] min-w-[42px] px-3 py-2 rounded-xl border border-black/12 bg-white text-xs font-medium text-black/65 hover:text-nx-ink hover:border-black/30 hover:bg-nx-alt transition-colors"
+              >
+                <Rss className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>RSS</span>
+              </a>
             </div>
           </div>
 

@@ -35,6 +35,7 @@ export const articleType = defineType({
     { name: "metadata", title: "Taxonomy & Relations" },
     { name: "references", title: "References & Sources" },
     { name: "seo", title: "SEO & Social Sharing" },
+    { name: "workflow", title: "Editorial Workflow & Distribution" },
   ],
   fields: [
     defineField({
@@ -348,6 +349,125 @@ export const articleType = defineType({
               name: "alt",
               title: "Social Image Alt Text",
               type: "string",
+            }),
+          ],
+        }),
+        defineField({
+          name: "canonicalUrl",
+          title: "Canonical URL Override (Optional)",
+          type: "url",
+          description:
+            "Leave empty to automatically use https://www.nexus-research.tech/insights/<series>/<slug>. Only set if canonical authority belongs elsewhere.",
+          validation: (rule) =>
+            rule.uri({
+              scheme: ["https"],
+            }),
+        }),
+      ],
+    }),
+    defineField({
+      name: "editorialWorkflow",
+      title: "Editorial Workflow & Distribution (Internal Only)",
+      type: "object",
+      group: "workflow",
+      description:
+        "Internal publishing governance fields (Draft → Review → Founder Approval → Publish → Distribution). Never rendered on public pages.",
+      fields: [
+        defineField({
+          name: "workflowStage",
+          title: "Workflow Stage",
+          type: "string",
+          options: {
+            list: [
+              { title: "1. Draft", value: "draft" },
+              { title: "2. Ready for Review", value: "in-review" },
+              { title: "3. Founder Approved", value: "founder-approved" },
+              { title: "4. Published — Pending Distribution", value: "ready-for-distribution" },
+              { title: "5. Distributed", value: "distributed" },
+            ],
+            layout: "radio",
+          },
+          initialValue: "draft",
+          validation: (rule) =>
+            rule.custom((value) => {
+              if (!value || value === "draft" || value === "in-review") {
+                return "Reminder: Confirm editorial review and set stage to 'Founder Approved' before publishing."
+              }
+              return true
+            }).warning(),
+        }),
+        defineField({
+          name: "origin",
+          title: "Draft Origin",
+          type: "string",
+          options: {
+            list: [
+              { title: "Human Editor / Founder", value: "human-editor" },
+              { title: "Annalie Assisted Draft", value: "annalie-draft" },
+              { title: "Migrated Approved Draft", value: "migrated-draft" },
+            ],
+            layout: "dropdown",
+          },
+          initialValue: "human-editor",
+        }),
+        defineField({
+          name: "targetPublishDate",
+          title: "Target Publication Date (Editorial Calendar)",
+          type: "date",
+          description:
+            "Cadence guide: Research Notes weekly; Business Insights every two weeks.",
+        }),
+        defineField({
+          name: "reviewNotes",
+          title: "Review & Fact-Check Notes",
+          type: "text",
+          rows: 3,
+          description: "Internal notes on technical verification, citations, or edits.",
+        }),
+        defineField({
+          name: "approvedBy",
+          title: "Approved By (Founder Sign-Off)",
+          type: "string",
+          description: "Record founder name when moving to Founder Approved.",
+        }),
+        defineField({
+          name: "approvedAt",
+          title: "Approval Timestamp",
+          type: "datetime",
+        }),
+        defineField({
+          name: "distribution",
+          title: "Post-Publish Distribution Notes",
+          type: "object",
+          fields: [
+            defineField({
+              name: "socialTeaser",
+              title: "Prepared Social Summary (LinkedIn / X / Facebook)",
+              type: "text",
+              rows: 3,
+              description: "Optional share copy linking readers back to nexus-research.tech.",
+              validation: (rule) => rule.max(320),
+            }),
+            defineField({
+              name: "mediumSyndicationPlanned",
+              title: "Plan Medium Syndication (Keep Nexus as Canonical URL)",
+              type: "boolean",
+              initialValue: false,
+            }),
+            defineField({
+              name: "distributedChannels",
+              title: "Distributed Channels",
+              type: "array",
+              of: [{ type: "string" }],
+              options: {
+                list: [
+                  { title: "LinkedIn", value: "linkedin" },
+                  { title: "X / Twitter", value: "x" },
+                  { title: "Facebook", value: "facebook" },
+                  { title: "Medium (Canonical Import)", value: "medium" },
+                  { title: "Email / Newsletter", value: "newsletter" },
+                ],
+              },
             }),
           ],
         }),

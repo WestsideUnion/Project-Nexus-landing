@@ -22,3 +22,26 @@ export function urlForImage(
 
   return img.url()
 }
+
+/**
+ * Generates a 1200x630 cropped JPEG URL specifically for Open Graph, LinkedIn,
+ * Facebook, X, and RSS enclosures (crawlers reliably parse JPEG where WebP/AVIF
+ * can be rejected).
+ */
+export function urlForOgImage(
+  source: SanityImageObject | null | undefined
+): string | null {
+  if (!source?.asset) return null
+  if (!builder) {
+    return source.asset.url ?? null
+  }
+
+  return builder
+    .image(source)
+    .width(1200)
+    .height(630)
+    .fit("crop")
+    .format("jpg")
+    .quality(85)
+    .url()
+}
