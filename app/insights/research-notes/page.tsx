@@ -2,7 +2,7 @@ import React from "react"
 import type { Metadata } from "next"
 import { draftMode } from "next/headers"
 import { getArticles, getCategories } from "@/sanity/lib/fetch"
-import { InsightsIndexView } from "@/components/insights/insights-index-view"
+import { ResearchArchiveView } from "@/components/insights/research-archive-view"
 
 export const metadata: Metadata = {
   title: "Nexus Research Notes | Nexus Insights",
@@ -36,11 +36,7 @@ export default async function ResearchNotesPage({
   ])
 
   return (
-    <InsightsIndexView
-      activeSeries="research-notes"
-      eyebrow="NEXUS RESEARCH NOTES"
-      title="Technical research and applied AI systems notes."
-      description="In-depth architecture notes, empirical evaluations, memory and orchestration benchmarks, and field-tested engineering findings from Nexus Research."
+    <ResearchArchiveView
       articles={articles}
       categories={categories}
       activeCategorySlug={activeCategory || undefined}

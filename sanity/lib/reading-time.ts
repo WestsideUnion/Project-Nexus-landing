@@ -72,6 +72,26 @@ export function calculateReadingTime(
         visualBlocks += 1
         words += countWords(node.caption)
         break
+      case "evidenceSplit":
+        words += countWords(node.title) + countWords(node.evidence) + countWords(node.interpretation)
+        break
+      case "workflowComparison":
+        words += countWords(node.title) + countWords(node.outcomeNote)
+        if (Array.isArray(node.beforeSteps)) {
+          for (const s of node.beforeSteps) words += countWords(s)
+        }
+        if (Array.isArray(node.afterSteps)) {
+          for (const s of node.afterSteps) words += countWords(s)
+        }
+        break
+      case "metricSummary":
+        words += countWords(node.caption) + countWords(node.methodologyNote)
+        if (Array.isArray(node.items)) {
+          for (const item of node.items) {
+            words += countWords(item.label) + countWords(item.value) + countWords(item.context)
+          }
+        }
+        break
       default:
         break
     }

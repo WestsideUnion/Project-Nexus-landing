@@ -469,5 +469,189 @@ export const portableTextType = defineType({
         },
       },
     }),
+
+    // Evidence vs. Interpretation Split (Research Notes)
+    defineArrayMember({
+      type: "object",
+      name: "evidenceSplit",
+      title: "Evidence vs. Interpretation",
+      description: "Explicitly separates observed measurements from engineering interpretation.",
+      fields: [
+        defineField({
+          name: "title",
+          title: "Section Title",
+          type: "string",
+          validation: (rule) => rule.max(140),
+        }),
+        defineField({
+          name: "basis",
+          title: "Evaluation Basis",
+          type: "string",
+          options: {
+            list: [
+              { title: "Real-World Deployment", value: "production-deployment" },
+              { title: "Lab Testing & Benchmark", value: "lab-benchmark" },
+              { title: "Simulation Study", value: "simulation" },
+            ],
+          },
+        }),
+        defineField({
+          name: "evidenceHeading",
+          title: "Evidence Label",
+          type: "string",
+          initialValue: "Observed Evidence",
+        }),
+        defineField({
+          name: "evidence",
+          title: "Observed Evidence & Measurements",
+          type: "text",
+          rows: 4,
+          validation: (rule) => rule.required().max(1200),
+        }),
+        defineField({
+          name: "interpretationHeading",
+          title: "Interpretation Label",
+          type: "string",
+          initialValue: "Engineering Interpretation",
+        }),
+        defineField({
+          name: "interpretation",
+          title: "Interpretation & Practical Implications",
+          type: "text",
+          rows: 4,
+          validation: (rule) => rule.required().max(1200),
+        }),
+      ],
+      preview: {
+        select: { title: "title", basis: "basis" },
+        prepare({ title, basis }) {
+          return {
+            title: title || "Evidence vs. Interpretation",
+            subtitle: basis ? `Split · ${basis}` : "Evidence vs. Interpretation",
+          }
+        },
+      },
+    }),
+
+    // Before & After Workflow Comparison (Business Insights)
+    defineArrayMember({
+      type: "object",
+      name: "workflowComparison",
+      title: "Before & After Workflow",
+      description: "Structured comparison showing operational workflow before and after improvement.",
+      fields: [
+        defineField({
+          name: "title",
+          title: "Comparison Title",
+          type: "string",
+          validation: (rule) => rule.required().max(160),
+        }),
+        defineField({
+          name: "beforeLabel",
+          title: "Before Label",
+          type: "string",
+          initialValue: "Before: Manual Process",
+        }),
+        defineField({
+          name: "beforeSteps",
+          title: "Before Steps",
+          type: "array",
+          of: [{ type: "string" }],
+          validation: (rule) => rule.required().min(2).max(6),
+        }),
+        defineField({
+          name: "afterLabel",
+          title: "After Label",
+          type: "string",
+          initialValue: "After: Structured Workflow",
+        }),
+        defineField({
+          name: "afterSteps",
+          title: "After Steps",
+          type: "array",
+          of: [{ type: "string" }],
+          validation: (rule) => rule.required().min(2).max(6),
+        }),
+        defineField({
+          name: "outcomeNote",
+          title: "Practical Takeaway / Note",
+          type: "string",
+          validation: (rule) => rule.max(260),
+        }),
+      ],
+      preview: {
+        select: { title: "title" },
+        prepare({ title }) {
+          return {
+            title: title || "Before & After Workflow",
+            subtitle: "Workflow Illustration",
+          }
+        },
+      },
+    }),
+
+    // Compact Metric / Infographic Strip
+    defineArrayMember({
+      type: "object",
+      name: "metricSummary",
+      title: "Metric / Infographic Strip",
+      description: "Compact structured data strip for reported metrics or operational benchmarks.",
+      fields: [
+        defineField({
+          name: "caption",
+          title: "Title / Caption",
+          type: "string",
+          validation: (rule) => rule.max(160),
+        }),
+        defineField({
+          name: "items",
+          title: "Metrics (2 to 4)",
+          type: "array",
+          of: [
+            {
+              type: "object",
+              name: "metricItem",
+              fields: [
+                defineField({
+                  name: "label",
+                  title: "Label",
+                  type: "string",
+                  validation: (rule) => rule.required().max(60),
+                }),
+                defineField({
+                  name: "value",
+                  title: "Value",
+                  type: "string",
+                  validation: (rule) => rule.required().max(40),
+                }),
+                defineField({
+                  name: "context",
+                  title: "Context / Unit",
+                  type: "string",
+                  validation: (rule) => rule.max(120),
+                }),
+              ],
+            },
+          ],
+          validation: (rule) => rule.required().min(2).max(4),
+        }),
+        defineField({
+          name: "methodologyNote",
+          title: "Source / Methodology Note",
+          type: "string",
+          validation: (rule) => rule.max(260),
+        }),
+      ],
+      preview: {
+        select: { caption: "caption", items: "items" },
+        prepare({ caption, items }) {
+          const count = Array.isArray(items) ? items.length : 0
+          return {
+            title: caption || "Metric Strip",
+            subtitle: `${count} reported metrics`,
+          }
+        },
+      },
+    }),
   ],
 })

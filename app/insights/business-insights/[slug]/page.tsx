@@ -4,7 +4,7 @@ import { draftMode } from "next/headers"
 import { notFound } from "next/navigation"
 import { getArticleBySlug, getPublishedArticleSlugs } from "@/sanity/lib/fetch"
 import { buildArticleMetadata } from "@/sanity/lib/metadata"
-import { ArticleView } from "@/components/insights/article-view"
+import { BusinessArticleView } from "@/components/insights/business-article-view"
 
 export async function generateStaticParams() {
   const slugs = await getPublishedArticleSlugs("business-insights")
@@ -43,5 +43,5 @@ export default async function BusinessInsightArticlePage({
     notFound()
   }
 
-  return <ArticleView article={article} isDraftMode={dm.isEnabled} />
+  return <BusinessArticleView article={article} isDraftMode={dm.isEnabled} />
 }

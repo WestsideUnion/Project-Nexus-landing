@@ -130,6 +130,55 @@ export interface EmbeddedMediaBlock {
   caption?: string
 }
 
+export type EvidenceBasis =
+  | "production-deployment"
+  | "lab-benchmark"
+  | "simulation"
+  | "hybrid"
+  | "synthesis"
+
+export interface EvidenceSplitBlock {
+  _type: "evidenceSplit"
+  _key: string
+  title?: string
+  basis?: "production-deployment" | "lab-benchmark" | "simulation"
+  evidenceHeading?: string
+  evidence: string
+  interpretationHeading?: string
+  interpretation: string
+}
+
+export interface WorkflowComparisonBlock {
+  _type: "workflowComparison"
+  _key: string
+  title: string
+  beforeLabel?: string
+  beforeSteps: string[]
+  afterLabel?: string
+  afterSteps: string[]
+  outcomeNote?: string
+}
+
+export interface MetricSummaryBlock {
+  _type: "metricSummary"
+  _key: string
+  caption?: string
+  items: Array<{
+    _key?: string
+    label: string
+    value: string
+    context?: string
+  }>
+  methodologyNote?: string
+}
+
+export interface ContextualSolutionLink {
+  title?: string
+  description?: string
+  href?: string
+  ctaLabel?: string
+}
+
 export type EditorialPortableTextNode =
   | (Omit<PortableTextBlock, "_type"> & { _type: "block" })
   | (SanityImageObject & { _key: string; _type: "editorialImage" })
@@ -139,6 +188,9 @@ export type EditorialPortableTextNode =
   | CodeBlockValue
   | FigureDiagramBlock
   | EmbeddedMediaBlock
+  | EvidenceSplitBlock
+  | WorkflowComparisonBlock
+  | MetricSummaryBlock
 
 export interface ArticleSeo {
   metaTitle?: string
@@ -152,6 +204,7 @@ export interface InsightsArticleSummary {
   slug: string
   series: InsightsSeriesSlug
   excerpt: string
+  evidenceBasis?: EvidenceBasis
   coverImage?: SanityImageObject
   author?: Pick<InsightsAuthor, "_id" | "name" | "slug" | "role" | "portrait">
   publishedAt: string
@@ -164,6 +217,10 @@ export interface InsightsArticleSummary {
 
 export interface InsightsArticleDetail extends InsightsArticleSummary {
   author?: InsightsAuthor
+  abstract?: string
+  researchHighlights?: string[]
+  keyTakeaways?: string[]
+  contextualSolution?: ContextualSolutionLink
   body: EditorialPortableTextNode[]
   references?: InsightsReference[]
   relatedArticles?: InsightsArticleSummary[]

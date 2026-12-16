@@ -90,6 +90,97 @@ export const articleType = defineType({
       validation: (rule) => rule.required().min(20).max(360),
     }),
     defineField({
+      name: "abstract",
+      title: "Abstract / Executive Research Summary",
+      type: "text",
+      rows: 4,
+      group: "editorial",
+      description:
+        "Optional executive summary or technical abstract displayed prominently on Research Notes.",
+      validation: (rule) => rule.max(900),
+    }),
+    defineField({
+      name: "evidenceBasis",
+      title: "Evidence & Evaluation Context",
+      type: "string",
+      group: "editorial",
+      description:
+        "Optional badge distinguishing real-world deployment, lab benchmarks, simulation, or synthesis.",
+      options: {
+        list: [
+          { title: "Real-World Deployment", value: "production-deployment" },
+          { title: "Lab Testing & Benchmark", value: "lab-benchmark" },
+          { title: "Simulation Study", value: "simulation" },
+          { title: "Lab + Field Evaluation", value: "hybrid" },
+          { title: "Technical Synthesis", value: "synthesis" },
+        ],
+        layout: "dropdown",
+      },
+    }),
+    defineField({
+      name: "researchHighlights",
+      title: "Research Highlights",
+      type: "array",
+      group: "editorial",
+      description:
+        "Optional 2–5 crisp key findings shown near the top of a Research Note.",
+      of: [{ type: "string" }],
+      validation: (rule) => rule.max(5),
+    }),
+    defineField({
+      name: "keyTakeaways",
+      title: "Actionable Key Takeaways",
+      type: "array",
+      group: "editorial",
+      description:
+        "Optional practical summary points highlighted on Business Insights articles.",
+      of: [{ type: "string" }],
+      validation: (rule) => rule.max(6),
+    }),
+    defineField({
+      name: "contextualSolution",
+      title: "Contextual Nexus Solution Link",
+      type: "object",
+      group: "metadata",
+      description:
+        "Optional subtle contextual link to a relevant Nexus capability (primarily for Business Insights).",
+      fields: [
+        defineField({
+          name: "title",
+          title: "Heading",
+          type: "string",
+          validation: (rule) => rule.max(120),
+        }),
+        defineField({
+          name: "description",
+          title: "Brief Context",
+          type: "text",
+          rows: 2,
+          validation: (rule) => rule.max(260),
+        }),
+        defineField({
+          name: "href",
+          title: "Internal Route",
+          type: "string",
+          description: "Relative Nexus route (e.g., /how-it-works, /solutions/nexus-intelligence, /team-access).",
+          validation: (rule) =>
+            rule.custom((value) => {
+              if (!value) return true
+              if (!value.startsWith("/") || value.startsWith("//")) {
+                return "Use a relative internal path starting with /"
+              }
+              return true
+            }),
+        }),
+        defineField({
+          name: "ctaLabel",
+          title: "Link Label",
+          type: "string",
+          validation: (rule) => rule.max(50),
+        }),
+      ],
+    }),
+    defineField({
       name: "coverImage",
       title: "Cover Image",
       type: "image",

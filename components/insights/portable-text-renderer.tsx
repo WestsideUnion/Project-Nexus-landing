@@ -3,33 +3,30 @@ import Link from "next/link"
 import { PortableText, type PortableTextComponents } from "@portabletext/react"
 import {
   AlertTriangle,
+  ArrowRight,
   BookOpen,
   Cpu,
+  ExternalLink,
   FlaskConical,
   Lightbulb,
-  ExternalLink,
 } from "lucide-react"
 import { urlForImage } from "@/sanity/lib/image"
+import { slugifyHeading } from "@/sanity/lib/toc"
 import type {
   CodeBlockValue,
   EditorialPortableTextNode,
   EditorialTableBlock,
   EmbeddedMediaBlock,
+  EvidenceSplitBlock,
   FigureDiagramBlock,
+  MetricSummaryBlock,
   PullQuoteBlock,
   SanityImageObject,
   TechnicalCalloutBlock,
+  WorkflowComparisonBlock,
 } from "@/sanity/lib/types"
 import { CodeBlockCopyButton } from "./code-block-copy"
-
-function slugifyHeading(text: string): string {
-  return text
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9\s-]/g, "")
-    .replace(/\s+/g, "-")
-    .replace(/-+/g, "-")
-}
+import { EvidenceBasisPill } from "./editorial-primitives"
 
 function extractPlainText(children: React.ReactNode): string {
   if (typeof children === "string" || typeof children === "number") {
@@ -60,10 +57,6 @@ function isSafeHref(href: string | undefined): boolean {
   }
 }
 
-/**
- * Converts allowlisted HTTPS media URLs into canonical embeddable URLs.
- * Rejects any non-allowlisted domain or protocol (defense-in-depth).
- */
 function resolveSafeEmbedUrl(
   provider: EmbeddedMediaBlock["provider"],
   rawUrl: string
@@ -129,402 +122,587 @@ const CALLOUT_STYLES: Record<
   {
     label: string
     container: string
-    badge: string
+    accentText: string
     icon: React.ComponentType<{ className?: string }>
   }
 > = {
   note: {
     label: "Research Note",
-    container: "bg-nx-alt border-black/10",
-    badge: "text-black/65",
+    container: "bg-nx-alt/80 border-black/10",
+    accentText: "text-nx-ink/75",
     icon: BookOpen,
   },
   insight: {
     label: "Key Takeaway",
-    container: "bg-nx-accent-soft/55 border-nx-accent/20",
-    badge: "text-nx-accent",
+    container: "bg-nx-accent-soft/50 border-nx-accent/20",
+    accentText: "text-nx-accent",
     icon: Lightbulb,
   },
   architecture: {
     label: "System Architecture",
-    container: "bg-slate-50 border-slate-200/90",
-    badge: "text-slate-700",
+    container: "bg-slate-50/90 border-slate-200",
+    accentText: "text-slate-700",
     icon: Cpu,
   },
   methodology: {
     label: "Methodology",
-    container: "bg-emerald-50/55 border-emerald-200/80",
-    badge: "text-emerald-800",
+    container: "bg-emerald-50/50 border-emerald-200/80",
+    accentText: "text-emerald-800",
     icon: FlaskConical,
   },
   warning: {
-    label: "Caveat & Limitations",
-    container: "bg-amber-50/65 border-amber-200/85",
-    badge: "text-amber-900",
+    label: "Limitations & Caveats",
+    container: "bg-amber-50/60 border-amber-200/85",
+    accentText: "text-amber-900",
     icon: AlertTriangle,
   },
 }
 
-const portableTextComponents: PortableTextComponents = {
-  block: {
-    h2: ({ children }) => {
-      const id = slugifyHeading(extractPlainText(children))
-      return (
-        <h2
-          id={id || undefined}
-          className="scroll-mt-28 text-2xl sm:text-[28px] font-light tracking-tight text-nx-ink mt-12 mb-4 leading-[1.2]"
-          style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}
-        >
-          {children}
-        </h2>
-      )
-    },
-    h3: ({ children }) => {
-      const id = slugifyHeading(extractPlainText(children))
-      return (
-        <h3
-          id={id || undefined}
-          className="scroll-mt-28 text-xl sm:text-[22px] font-normal tracking-tight text-nx-ink mt-9 mb-3 leading-[1.25]"
-          style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}
-        >
-          {children}
-        </h3>
-      )
-    },
-    h4: ({ children }) => {
-      const id = slugifyHeading(extractPlainText(children))
-      return (
-        <h4
-          id={id || undefined}
-          className="scroll-mt-28 text-base sm:text-lg font-medium text-nx-ink mt-7 mb-2.5 leading-snug"
-        >
-          {children}
-        </h4>
-      )
-    },
-    normal: ({ children }) => (
-      <p className="text-[15.5px] sm:text-[16.5px] text-nx-ink-2 leading-[1.78] mb-5">
-        {children}
-      </p>
-    ),
-    blockquote: ({ children }) => (
-      <blockquote className="my-7 pl-5 border-l-2 border-nx-ink/25 text-base sm:text-[17px] italic text-black/75 leading-relaxed">
-        {children}
-      </blockquote>
-    ),
-  },
-  list: {
-    bullet: ({ children }) => (
-      <ul className="my-5 pl-5 space-y-2.5 list-disc marker:text-black/35 text-[15.5px] sm:text-[16.5px] text-nx-ink-2 leading-[1.72]">
-        {children}
-      </ul>
-    ),
-    number: ({ children }) => (
-      <ol className="my-5 pl-5 space-y-2.5 list-decimal marker:text-black/50 marker:font-mono marker:text-sm text-[15.5px] sm:text-[16.5px] text-nx-ink-2 leading-[1.72]">
-        {children}
-      </ol>
-    ),
-  },
-  listItem: {
-    bullet: ({ children }) => <li className="pl-1">{children}</li>,
-    number: ({ children }) => <li className="pl-1">{children}</li>,
-  },
-  marks: {
-    strong: ({ children }) => (
-      <strong className="font-semibold text-nx-ink">{children}</strong>
-    ),
-    em: ({ children }) => <em className="italic">{children}</em>,
-    underline: ({ children }) => <span className="underline underline-offset-4">{children}</span>,
-    "strike-through": ({ children }) => <s className="text-black/50">{children}</s>,
-    code: ({ children }) => (
-      <code className="px-1.5 py-0.5 rounded-md bg-black/5 border border-black/8 font-mono text-[0.875em] text-nx-ink">
-        {children}
-      </code>
-    ),
-    link: ({ value, children }) => {
-      const href = typeof value?.href === "string" ? value.href : undefined
-      if (!isSafeHref(href) || !href) {
-        return <span>{children}</span>
-      }
-      const isExternal = href.startsWith("http://") || href.startsWith("https://")
-      const openInNewTab = Boolean(value?.openInNewTab) || isExternal
+function buildComponents(
+  variant: "research" | "business",
+  headingCounts: Map<string, number>,
+  figureCounter: { current: number }
+): PortableTextComponents {
+  const nextHeadingId = (text: string): string => {
+    const base = slugifyHeading(text) || "section"
+    const count = headingCounts.get(base) ?? 0
+    headingCounts.set(base, count + 1)
+    return count === 0 ? base : `${base}-${count + 1}`
+  }
 
-      if (!isExternal && href.startsWith("/")) {
+  const isResearch = variant === "research"
+
+  return {
+    block: {
+      h2: ({ children }) => {
+        const id = nextHeadingId(extractPlainText(children))
         return (
-          <Link
-            href={href}
-            className="text-nx-accent underline decoration-nx-accent/35 underline-offset-4 hover:decoration-nx-accent transition-colors"
-          >
-            {children}
-          </Link>
-        )
-      }
-
-      return (
-        <a
-          href={href}
-          target={openInNewTab ? "_blank" : undefined}
-          rel={openInNewTab ? "noopener noreferrer" : undefined}
-          className="inline-flex items-baseline gap-0.5 text-nx-accent underline decoration-nx-accent/35 underline-offset-4 hover:decoration-nx-accent transition-colors"
-        >
-          <span>{children}</span>
-          {isExternal && (
-            <ExternalLink className="w-3 h-3 inline self-center opacity-70" aria-hidden="true" />
-          )}
-        </a>
-      )
-    },
-  },
-  types: {
-    editorialImage: ({ value }: { value: SanityImageObject }) => {
-      const imageUrl = urlForImage(value, { width: 1400, quality: 88 })
-      if (!imageUrl) return null
-      const isWide = value.layout === "wide"
-      return (
-        <figure className={`my-9 ${isWide ? "lg:-mx-12" : ""}`}>
-          <div className="overflow-hidden rounded-2xl border border-black/8 bg-nx-alt">
-            <img
-              src={imageUrl}
-              alt={value.alt || ""}
-              loading="lazy"
-              className="w-full h-auto object-cover"
-            />
-          </div>
-          {(value.caption || value.credit) && (
-            <figcaption className="mt-2.5 flex flex-wrap items-baseline justify-between gap-2 text-xs text-black/55 leading-relaxed">
-              {value.caption && <span>{value.caption}</span>}
-              {value.credit && (
-                <span className="font-mono text-[11px] text-black/45">{value.credit}</span>
-              )}
-            </figcaption>
-          )}
-        </figure>
-      )
-    },
-
-    pullQuote: ({ value }: { value: PullQuoteBlock }) => {
-      if (!value?.quote) return null
-      return (
-        <figure className="my-10 rounded-2xl border border-black/8 bg-nx-alt/80 px-6 sm:px-8 py-7 relative">
-          <div
-            className="absolute left-0 top-6 bottom-6 w-1 rounded-r-full bg-nx-accent"
-            aria-hidden="true"
-          />
-          <blockquote
-            className="text-xl sm:text-2xl font-light text-nx-ink leading-[1.4] tracking-tight"
+          <h2
+            id={id}
+            className={
+              isResearch
+                ? "scroll-mt-28 text-[24px] sm:text-[26px] font-medium tracking-[-0.02em] text-nx-ink mt-12 mb-4 pb-2.5 border-b border-black/10 leading-[1.22]"
+                : "scroll-mt-28 text-[26px] sm:text-[32px] font-light tracking-[-0.02em] text-nx-ink mt-14 mb-4 leading-[1.18]"
+            }
             style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}
           >
-            “{value.quote}”
-          </blockquote>
-          {(value.attribution || value.roleOrSource) && (
-            <figcaption className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-black/60">
-              {value.attribution && (
-                <span className="font-medium text-nx-ink">{value.attribution}</span>
-              )}
-              {value.attribution && value.roleOrSource && (
-                <span aria-hidden="true" className="text-black/30">
-                  ·
-                </span>
-              )}
-              {value.roleOrSource && <span>{value.roleOrSource}</span>}
-            </figcaption>
-          )}
-        </figure>
-      )
+            {children}
+          </h2>
+        )
+      },
+      h3: ({ children }) => {
+        const id = nextHeadingId(extractPlainText(children))
+        return (
+          <h3
+            id={id}
+            className={
+              isResearch
+                ? "scroll-mt-28 text-[19px] sm:text-[20px] font-medium tracking-[-0.01em] text-nx-ink mt-9 mb-3 leading-[1.3]"
+                : "scroll-mt-28 text-[20px] sm:text-[22px] font-normal tracking-[-0.015em] text-nx-ink mt-10 mb-3 leading-[1.28]"
+            }
+            style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}
+          >
+            {children}
+          </h3>
+        )
+      },
+      h4: ({ children }) => (
+        <h4 className="scroll-mt-28 text-base font-semibold text-nx-ink mt-7 mb-2 leading-snug">
+          {children}
+        </h4>
+      ),
+      normal: ({ children }) => (
+        <p
+          className={
+            isResearch
+              ? "text-[16px] text-nx-ink-2 leading-[1.78] mb-5"
+              : "text-[16.5px] sm:text-[17.5px] text-nx-ink-2 leading-[1.76] mb-5"
+          }
+        >
+          {children}
+        </p>
+      ),
+      blockquote: ({ children }) => (
+        <blockquote className="my-7 pl-5 border-l border-black/25 text-[16px] sm:text-[17px] italic text-black/75 leading-relaxed">
+          {children}
+        </blockquote>
+      ),
     },
+    list: {
+      bullet: ({ children }) => (
+        <ul className="my-5 pl-5 space-y-2.5 list-disc marker:text-black/35 text-[16px] sm:text-[16.5px] text-nx-ink-2 leading-[1.72]">
+          {children}
+        </ul>
+      ),
+      number: ({ children }) => (
+        <ol className="my-5 pl-5 space-y-2.5 list-decimal marker:text-black/50 marker:font-mono marker:text-sm text-[16px] sm:text-[16.5px] text-nx-ink-2 leading-[1.72]">
+          {children}
+        </ol>
+      ),
+    },
+    listItem: {
+      bullet: ({ children }) => <li className="pl-1">{children}</li>,
+      number: ({ children }) => <li className="pl-1">{children}</li>,
+    },
+    marks: {
+      strong: ({ children }) => (
+        <strong className="font-semibold text-nx-ink">{children}</strong>
+      ),
+      em: ({ children }) => <em className="italic">{children}</em>,
+      underline: ({ children }) => (
+        <span className="underline underline-offset-4">{children}</span>
+      ),
+      "strike-through": ({ children }) => <s className="text-black/50">{children}</s>,
+      code: ({ children }) => (
+        <code className="px-1.5 py-0.5 rounded bg-black/[0.045] border border-black/8 font-mono text-[0.87em] text-nx-ink">
+          {children}
+        </code>
+      ),
+      link: ({ value, children }) => {
+        const href = typeof value?.href === "string" ? value.href : undefined
+        if (!isSafeHref(href) || !href) {
+          return <span>{children}</span>
+        }
+        const isExternal = href.startsWith("http://") || href.startsWith("https://")
+        const openInNewTab = Boolean(value?.openInNewTab) || isExternal
 
-    technicalCallout: ({ value }: { value: TechnicalCalloutBlock }) => {
-      if (!value?.body) return null
-      const style = CALLOUT_STYLES[value.variant] || CALLOUT_STYLES.note
-      const Icon = style.icon
-      return (
-        <aside className={`my-8 rounded-2xl border p-5 sm:p-6 ${style.container}`}>
-          <div className="flex items-center gap-2 mb-2">
-            <Icon className={`w-4 h-4 shrink-0 ${style.badge}`} aria-hidden="true" />
-            <span
-              className={`text-[11px] font-mono uppercase tracking-widest font-medium ${style.badge}`}
+        if (!isExternal && href.startsWith("/")) {
+          return (
+            <Link
+              href={href}
+              className="text-nx-accent underline decoration-nx-accent/35 underline-offset-4 hover:decoration-nx-accent transition-colors"
             >
-              {style.label}
-            </span>
-          </div>
-          {value.title && (
-            <div className="text-sm sm:text-base font-medium text-nx-ink mb-1.5">
-              {value.title}
-            </div>
-          )}
-          <p className="text-sm text-nx-ink-2 leading-relaxed whitespace-pre-line">
-            {value.body}
-          </p>
-        </aside>
-      )
+              {children}
+            </Link>
+          )
+        }
+
+        return (
+          <a
+            href={href}
+            target={openInNewTab ? "_blank" : undefined}
+            rel={openInNewTab ? "noopener noreferrer" : undefined}
+            className="inline-flex items-baseline gap-0.5 text-nx-accent underline decoration-nx-accent/35 underline-offset-4 hover:decoration-nx-accent transition-colors"
+          >
+            <span>{children}</span>
+            {isExternal && (
+              <ExternalLink
+                className="w-3 h-3 inline self-center opacity-70"
+                aria-hidden="true"
+              />
+            )}
+          </a>
+        )
+      },
     },
+    types: {
+      editorialImage: ({ value }: { value: SanityImageObject }) => {
+        const imageUrl = urlForImage(value, { width: 1500, quality: 88 })
+        if (!imageUrl) return null
+        const isWide = value.layout === "wide" && !isResearch
+        return (
+          <figure className={`my-10 ${isWide ? "lg:-mx-16" : ""}`}>
+            <div className="overflow-hidden rounded-2xl border border-black/8 bg-nx-alt">
+              <img
+                src={imageUrl}
+                alt={value.alt || ""}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-auto object-cover"
+              />
+            </div>
+            {(value.caption || value.credit) && (
+              <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-2 text-xs text-black/60 leading-relaxed">
+                {value.caption && <span>{value.caption}</span>}
+                {value.credit && (
+                  <span className="text-[11px] text-black/45">{value.credit}</span>
+                )}
+              </figcaption>
+            )}
+          </figure>
+        )
+      },
 
-    editorialTable: ({ value }: { value: EditorialTableBlock }) => {
-      const headers = Array.isArray(value?.headers) ? value.headers : []
-      const rows = Array.isArray(value?.rows) ? value.rows : []
-      if (headers.length === 0 || rows.length === 0) return null
+      pullQuote: ({ value }: { value: PullQuoteBlock }) => {
+        if (!value?.quote) return null
+        if (isResearch) {
+          return (
+            <figure className="my-10 py-6 px-6 sm:px-7 rounded-xl border border-black/10 bg-nx-alt/65">
+              <blockquote
+                className="text-lg sm:text-xl font-normal text-nx-ink leading-[1.48] tracking-[-0.01em]"
+                style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}
+              >
+                “{value.quote}”
+              </blockquote>
+              {(value.attribution || value.roleOrSource) && (
+                <figcaption className="mt-3.5 text-xs text-black/60">
+                  {value.attribution && (
+                    <span className="font-medium text-nx-ink">{value.attribution}</span>
+                  )}
+                  {value.attribution && value.roleOrSource && " · "}
+                  {value.roleOrSource}
+                </figcaption>
+              )}
+            </figure>
+          )
+        }
 
-      return (
-        <figure className="my-9">
-          <div className="rounded-2xl border border-black/10 bg-white overflow-hidden">
+        // Business Insights: expressive magazine pull quote framed by crisp hairline rules
+        return (
+          <figure className="my-12 py-8 border-y border-black/12 text-center sm:px-6">
+            <blockquote
+              className="text-2xl sm:text-[28px] font-light text-nx-ink leading-[1.35] tracking-[-0.02em] text-balance"
+              style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}
+            >
+              “{value.quote}”
+            </blockquote>
+            {(value.attribution || value.roleOrSource) && (
+              <figcaption className="mt-4 text-xs text-black/60">
+                {value.attribution && (
+                  <span className="font-medium text-nx-ink">{value.attribution}</span>
+                )}
+                {value.attribution && value.roleOrSource && " — "}
+                {value.roleOrSource}
+              </figcaption>
+            )}
+          </figure>
+        )
+      },
+
+      technicalCallout: ({ value }: { value: TechnicalCalloutBlock }) => {
+        if (!value?.body) return null
+        const style = CALLOUT_STYLES[value.variant] || CALLOUT_STYLES.note
+        const Icon = style.icon
+        return (
+          <aside className={`my-8 rounded-xl border p-5 sm:p-6 ${style.container}`}>
+            <div className="flex items-center gap-2 mb-2">
+              <Icon className={`w-4 h-4 shrink-0 ${style.accentText}`} aria-hidden="true" />
+              <span className={`text-xs font-medium ${style.accentText}`}>
+                {style.label}
+              </span>
+            </div>
+            {value.title && (
+              <div className="text-sm sm:text-[15px] font-semibold text-nx-ink mb-1.5">
+                {value.title}
+              </div>
+            )}
+            <p className="text-sm text-nx-ink-2 leading-relaxed whitespace-pre-line">
+              {value.body}
+            </p>
+          </aside>
+        )
+      },
+
+      evidenceSplit: ({ value }: { value: EvidenceSplitBlock }) => {
+        if (!value?.evidence || !value?.interpretation) return null
+        return (
+          <section className="my-10 rounded-xl border border-black/10 bg-white overflow-hidden">
+            {(value.title || value.basis) && (
+              <div className="px-5 py-3.5 border-b border-black/8 bg-nx-alt/65 flex flex-wrap items-center justify-between gap-2">
+                <div className="text-sm font-medium text-nx-ink">
+                  {value.title || "Evidence vs. Interpretation"}
+                </div>
+                <EvidenceBasisPill basis={value.basis} />
+              </div>
+            )}
+            <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-black/10">
+              <div className="p-5 sm:p-6 space-y-2 bg-white">
+                <div className="text-xs font-semibold text-nx-ink">
+                  {value.evidenceHeading || "Observed Evidence"}
+                </div>
+                <p className="text-sm text-nx-ink-2 leading-relaxed whitespace-pre-line">
+                  {value.evidence}
+                </p>
+              </div>
+              <div className="p-5 sm:p-6 space-y-2 bg-nx-alt/40">
+                <div className="text-xs font-semibold text-nx-accent">
+                  {value.interpretationHeading || "Engineering Interpretation"}
+                </div>
+                <p className="text-sm text-nx-ink-2 leading-relaxed whitespace-pre-line">
+                  {value.interpretation}
+                </p>
+              </div>
+            </div>
+          </section>
+        )
+      },
+
+      workflowComparison: ({ value }: { value: WorkflowComparisonBlock }) => {
+        const beforeSteps = Array.isArray(value?.beforeSteps) ? value.beforeSteps : []
+        const afterSteps = Array.isArray(value?.afterSteps) ? value.afterSteps : []
+        if (beforeSteps.length === 0 || afterSteps.length === 0) return null
+
+        return (
+          <figure className="my-11 rounded-2xl border border-black/10 bg-white overflow-hidden">
+            <div className="px-5 sm:px-6 py-4 border-b border-black/8 bg-nx-alt/55">
+              <div className="text-sm sm:text-base font-medium text-nx-ink">
+                {value.title}
+              </div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-black/8">
+              {/* Before */}
+              <div className="p-5 sm:p-6 bg-nx-alt/35 space-y-4">
+                <div className="text-xs font-semibold text-black/65">
+                  {value.beforeLabel || "Before: Manual Process"}
+                </div>
+                <ol className="space-y-3">
+                  {beforeSteps.map((step, idx) => (
+                    <li key={idx} className="flex items-start gap-3 text-sm text-black/70 leading-relaxed">
+                      <span className="w-6 h-6 rounded-full bg-white border border-black/12 text-[11px] font-mono tabular-nums text-black/55 flex items-center justify-center shrink-0 mt-0.5">
+                        {idx + 1}
+                      </span>
+                      <span>{step}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+
+              {/* After */}
+              <div className="p-5 sm:p-6 bg-white space-y-4">
+                <div className="text-xs font-semibold text-nx-accent inline-flex items-center gap-1.5">
+                  <span>{value.afterLabel || "After: Structured Workflow"}</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </div>
+                <ol className="space-y-3">
+                  {afterSteps.map((step, idx) => (
+                    <li key={idx} className="flex items-start gap-3 text-sm text-nx-ink leading-relaxed">
+                      <span className="w-6 h-6 rounded-full bg-nx-accent-soft text-[11px] font-mono tabular-nums text-nx-accent font-medium flex items-center justify-center shrink-0 mt-0.5">
+                        {idx + 1}
+                      </span>
+                      <span>{step}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+            {value.outcomeNote && (
+              <figcaption className="px-5 sm:px-6 py-3.5 border-t border-black/8 bg-nx-alt/40 text-xs text-black/65 leading-relaxed">
+                {value.outcomeNote}
+              </figcaption>
+            )}
+          </figure>
+        )
+      },
+
+      metricSummary: ({ value }: { value: MetricSummaryBlock }) => {
+        const items = Array.isArray(value?.items) ? value.items : []
+        if (items.length === 0) return null
+        const gridCols =
+          items.length === 2
+            ? "grid-cols-1 sm:grid-cols-2"
+            : items.length === 4
+              ? "grid-cols-2 sm:grid-cols-4"
+              : "grid-cols-1 sm:grid-cols-3"
+
+        return (
+          <figure className="my-10 rounded-2xl border border-black/10 bg-white overflow-hidden">
             {value.caption && (
-              <div className="px-5 py-3 border-b border-black/8 bg-nx-alt/70 text-xs font-medium text-nx-ink">
+              <div className="px-5 py-3 border-b border-black/8 bg-nx-alt/55 text-xs font-medium text-nx-ink">
                 {value.caption}
               </div>
             )}
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-sm">
-                <thead>
-                  <tr className="border-b border-black/10 bg-nx-alt/40">
-                    {headers.map((header, idx) => (
-                      <th
-                        key={idx}
-                        scope="col"
-                        className="px-4 py-3 text-[11px] font-mono uppercase tracking-wider text-black/65 font-semibold whitespace-nowrap"
-                      >
-                        {header}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-black/6">
-                  {rows.map((row, rowIndex) => (
-                    <tr
-                      key={row._key || rowIndex}
-                      className={rowIndex % 2 === 1 ? "bg-nx-alt/30" : "bg-white"}
-                    >
-                      {headers.map((_, colIndex) => (
-                        <td
-                          key={colIndex}
-                          className="px-4 py-3 text-xs sm:text-sm text-nx-ink-2 align-top leading-relaxed"
+            <div
+              className={`grid ${gridCols} divide-y sm:divide-y-0 sm:divide-x divide-black/8`}
+            >
+              {items.map((item, idx) => (
+                <div key={item._key || idx} className="p-5 space-y-1">
+                  <div className="text-xs text-black/60">{item.label}</div>
+                  <div
+                    className="text-2xl sm:text-[26px] font-light tracking-tight text-nx-ink tabular-nums"
+                    style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}
+                  >
+                    {item.value}
+                  </div>
+                  {item.context && (
+                    <div className="text-xs text-black/55 leading-snug">{item.context}</div>
+                  )}
+                </div>
+              ))}
+            </div>
+            {value.methodologyNote && (
+              <figcaption className="px-5 py-3 border-t border-black/8 bg-nx-alt/35 text-xs text-black/60 leading-relaxed">
+                {value.methodologyNote}
+              </figcaption>
+            )}
+          </figure>
+        )
+      },
+
+      editorialTable: ({ value }: { value: EditorialTableBlock }) => {
+        const headers = Array.isArray(value?.headers) ? value.headers : []
+        const rows = Array.isArray(value?.rows) ? value.rows : []
+        if (headers.length === 0 || rows.length === 0) return null
+
+        return (
+          <figure className="my-9">
+            <div className="rounded-xl border border-black/10 bg-white overflow-hidden">
+              {value.caption && (
+                <div className="px-4 sm:px-5 py-3 border-b border-black/8 bg-nx-alt/65 text-xs font-medium text-nx-ink">
+                  {value.caption}
+                </div>
+              )}
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse text-sm tabular-nums">
+                  <thead>
+                    <tr className="border-b border-black/10 bg-nx-alt/35">
+                      {headers.map((header, idx) => (
+                        <th
+                          key={idx}
+                          scope="col"
+                          className="px-4 py-3 text-xs font-semibold text-nx-ink/80 whitespace-nowrap"
                         >
-                          {row.cells?.[colIndex] ?? "—"}
-                        </td>
+                          {header}
+                        </th>
                       ))}
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-          {value.footnote && (
-            <figcaption className="mt-2 text-xs text-black/55 leading-relaxed">
-              {value.footnote}
-            </figcaption>
-          )}
-        </figure>
-      )
-    },
-
-    codeBlock: ({ value }: { value: CodeBlockValue }) => {
-      if (!value?.code) return null
-      return (
-        <figure className="my-8">
-          <div className="rounded-2xl overflow-hidden border border-black/15 bg-[#141416] text-white/90 shadow-xs">
-            <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-b border-white/10 bg-white/[0.03]">
-              <div className="flex items-center gap-2 min-w-0">
-                {value.filename && (
-                  <span className="text-xs font-mono text-white/85 truncate">
-                    {value.filename}
-                  </span>
-                )}
-                {value.language && (
-                  <span className="px-2 py-0.5 rounded text-[10px] font-mono uppercase tracking-wider bg-white/8 text-white/60">
-                    {value.language}
-                  </span>
-                )}
+                  </thead>
+                  <tbody className="divide-y divide-black/6">
+                    {rows.map((row, rowIndex) => (
+                      <tr
+                        key={row._key || rowIndex}
+                        className={rowIndex % 2 === 1 ? "bg-nx-alt/25" : "bg-white"}
+                      >
+                        {headers.map((_, colIndex) => (
+                          <td
+                            key={colIndex}
+                            className="px-4 py-3 text-xs sm:text-sm text-nx-ink-2 align-top leading-relaxed"
+                          >
+                            {row.cells?.[colIndex] ?? "—"}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
-              <CodeBlockCopyButton code={value.code} />
             </div>
-            <pre className="p-4 sm:p-5 overflow-x-auto text-xs sm:text-[13px] leading-relaxed font-mono text-white/90">
-              <code>{value.code}</code>
-            </pre>
-          </div>
-          {value.caption && (
-            <figcaption className="mt-2 text-xs text-black/55 leading-relaxed">
-              {value.caption}
-            </figcaption>
-          )}
-        </figure>
-      )
-    },
-
-    figureDiagram: ({ value }: { value: FigureDiagramBlock }) => {
-      const imageUrl = urlForImage(value?.image, { width: 1600, quality: 90 })
-      if (!imageUrl) return null
-      return (
-        <figure className="my-10 rounded-2xl border border-black/10 bg-white overflow-hidden">
-          <div className="px-5 py-3.5 border-b border-black/8 bg-nx-alt/60 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5">
-              {value.label && (
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-widest bg-nx-ink text-white">
-                  {value.label}
-                </span>
-              )}
-              <span className="text-sm font-medium text-nx-ink">{value.title}</span>
-            </div>
-            {value.source && (
-              <span className="text-[11px] font-mono text-black/50">{value.source}</span>
+            {value.footnote && (
+              <figcaption className="mt-2.5 text-xs text-black/60 leading-relaxed">
+                {value.footnote}
+              </figcaption>
             )}
-          </div>
-          <div className="p-4 sm:p-6 bg-white flex justify-center">
-            <img
-              src={imageUrl}
-              alt={value.alt || value.title}
-              loading="lazy"
-              className="w-full h-auto max-h-[640px] object-contain rounded-lg"
-            />
-          </div>
-          {value.caption && (
-            <figcaption className="px-5 py-3 border-t border-black/6 bg-nx-alt/40 text-xs text-black/65 leading-relaxed">
-              {value.caption}
-            </figcaption>
-          )}
-        </figure>
-      )
-    },
+          </figure>
+        )
+      },
 
-    embeddedMedia: ({ value }: { value: EmbeddedMediaBlock }) => {
-      const safeSrc = value?.url ? resolveSafeEmbedUrl(value.provider, value.url) : null
-      if (!safeSrc) return null
+      codeBlock: ({ value }: { value: CodeBlockValue }) => {
+        if (!value?.code) return null
+        return (
+          <figure className="my-8">
+            <div className="rounded-xl overflow-hidden border border-black/15 bg-[#141416] text-white/90">
+              <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-b border-white/10 bg-white/[0.03]">
+                <div className="flex items-center gap-2 min-w-0">
+                  {value.filename && (
+                    <span className="text-xs font-mono text-white/85 truncate">
+                      {value.filename}
+                    </span>
+                  )}
+                  {value.language && (
+                    <span className="px-2 py-0.5 rounded text-[10px] font-mono uppercase tracking-wider bg-white/8 text-white/60">
+                      {value.language}
+                    </span>
+                  )}
+                </div>
+                <CodeBlockCopyButton code={value.code} />
+              </div>
+              <pre className="p-4 sm:p-5 overflow-x-auto text-xs sm:text-[13px] leading-relaxed font-mono text-white/90">
+                <code>{value.code}</code>
+              </pre>
+            </div>
+            {value.caption && (
+              <figcaption className="mt-2 text-xs text-black/60 leading-relaxed">
+                {value.caption}
+              </figcaption>
+            )}
+          </figure>
+        )
+      },
 
-      return (
-        <figure className="my-9">
-          <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-black/10 bg-black">
-            <iframe
-              src={safeSrc}
-              title={value.title || "Embedded media"}
-              loading="lazy"
-              referrerPolicy="strict-origin-when-cross-origin"
-              sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-              className="absolute inset-0 w-full h-full border-0"
-            />
-          </div>
-          {value.caption && (
-            <figcaption className="mt-2.5 text-xs text-black/55 leading-relaxed">
-              {value.caption}
-            </figcaption>
-          )}
-        </figure>
-      )
+      figureDiagram: ({ value }: { value: FigureDiagramBlock }) => {
+        const imageUrl = urlForImage(value?.image, { width: 1600, quality: 90 })
+        if (!imageUrl) return null
+        figureCounter.current += 1
+        const autoLabel = value.label?.trim() || `Figure ${figureCounter.current}`
+
+        return (
+          <figure className="my-10 rounded-xl border border-black/10 bg-white overflow-hidden">
+            <div className="px-5 py-3.5 border-b border-black/8 bg-nx-alt/60 flex flex-wrap items-baseline justify-between gap-2">
+              <div className="flex flex-wrap items-baseline gap-2.5">
+                <span className="font-mono text-xs font-semibold tabular-nums text-nx-ink">
+                  {autoLabel}
+                </span>
+                <span className="text-sm font-medium text-nx-ink">{value.title}</span>
+              </div>
+              {value.source && (
+                <span className="text-xs text-black/55">{value.source}</span>
+              )}
+            </div>
+            <div className="p-4 sm:p-6 bg-white flex justify-center">
+              <img
+                src={imageUrl}
+                alt={value.alt || value.title}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-auto max-h-[600px] object-contain rounded-lg"
+              />
+            </div>
+            {value.caption && (
+              <figcaption className="px-5 py-3.5 border-t border-black/8 bg-nx-alt/35 text-xs text-black/65 leading-relaxed">
+                {value.caption}
+              </figcaption>
+            )}
+          </figure>
+        )
+      },
+
+      embeddedMedia: ({ value }: { value: EmbeddedMediaBlock }) => {
+        const safeSrc = value?.url ? resolveSafeEmbedUrl(value.provider, value.url) : null
+        if (!safeSrc) return null
+
+        return (
+          <figure className="my-9">
+            <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-black/10 bg-black">
+              <iframe
+                src={safeSrc}
+                title={value.title || "Embedded media"}
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+                sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className="absolute inset-0 w-full h-full border-0"
+              />
+            </div>
+            {value.caption && (
+              <figcaption className="mt-2.5 text-xs text-black/60 leading-relaxed">
+                {value.caption}
+              </figcaption>
+            )}
+          </figure>
+        )
+      },
     },
-  },
+  }
 }
 
 export function PortableTextRenderer({
   value,
+  variant = "research",
 }: {
   value: EditorialPortableTextNode[]
+  variant?: "research" | "business"
 }) {
   if (!Array.isArray(value) || value.length === 0) {
     return null
   }
 
+  const headingCounts = new Map<string, number>()
+  const figureCounter = { current: 0 }
+  const components = buildComponents(variant, headingCounts, figureCounter)
+
   return (
     <div className="nexus-editorial-prose">
-      <PortableText value={value} components={portableTextComponents} />
+      <PortableText value={value} components={components} />
     </div>
   )
 }

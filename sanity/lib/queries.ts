@@ -22,6 +22,7 @@ const ARTICLE_SUMMARY_FIELDS = /* groq */ `
   "slug": slug.current,
   series,
   excerpt,
+  evidenceBasis,
   coverImage ${IMAGE_PROJECTION},
   "author": author->{
     _id,
@@ -82,6 +83,16 @@ const ARTICLE_DETAIL_FIELDS = /* groq */ `
   "slug": slug.current,
   series,
   excerpt,
+  abstract,
+  evidenceBasis,
+  researchHighlights,
+  keyTakeaways,
+  contextualSolution {
+    title,
+    description,
+    href,
+    ctaLabel
+  },
   coverImage ${IMAGE_PROJECTION},
   "author": author->{
     _id,
@@ -134,6 +145,7 @@ const ARTICLE_DETAIL_FIELDS = /* groq */ `
     "slug": slug.current,
     series,
     excerpt,
+    evidenceBasis,
     coverImage ${IMAGE_PROJECTION},
     "author": author->{
       _id,

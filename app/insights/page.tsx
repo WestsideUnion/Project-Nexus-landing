@@ -2,7 +2,7 @@ import React from "react"
 import type { Metadata } from "next"
 import { draftMode } from "next/headers"
 import { getArticles, getCategories } from "@/sanity/lib/fetch"
-import { InsightsIndexView } from "@/components/insights/insights-index-view"
+import { InsightsHubView } from "@/components/insights/insights-hub-view"
 
 export const metadata: Metadata = {
   title: "Nexus Insights | Research Notes & Business Insights",
@@ -26,21 +26,30 @@ export default async function InsightsPage({
   const dm = await draftMode()
   const activeCategory = typeof category === "string" ? category.trim() : ""
 
-  const [articles, categories] = await Promise.all([
-    getArticles({
-      category: activeCategory || undefined,
-      preview: dm.isEnabled,
-    }),
-    getCategories(),
-  ])
+  const [allArticles, researchArticles, businessArticles, categories] =
+    await Promise.all([
+      getArticles({
+        category: activeCategory || undefined,
+        preview: dm.isEnabled,
+      }),
+      getArticles({
+        series: "research-notes",
+        preview: dm.isEnabled,
+        orderByDateOnly: true,
+      }),
+      getArticles({
+        series: "business-insights",
+        preview: dm.isEnabled,
+        orderByDateOnly: true,
+      }),
+      getCategories(),
+    ])
 
   return (
-    <InsightsIndexView
-      activeSeries="all"
-      eyebrow="NEXUS INSIGHTS"
-      title="Research, systems, and strategy for practical AI in business."
-      description="The official editorial publication of Nexus Research—combining deep technical Research Notes with pragmatic Business Insights for modern operators."
-      articles={articles}
+    <InsightsHubView
+      allArticles={allArticles}
+      researchArticles={researchArticles}
+      businessArticles={businessArticles}
       categories={categories}
       activeCategorySlug={activeCategory || undefined}
       isDraftMode={dm.isEnabled}

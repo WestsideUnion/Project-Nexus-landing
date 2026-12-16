@@ -4,7 +4,7 @@ import { draftMode } from "next/headers"
 import { notFound } from "next/navigation"
 import { getArticleBySlug, getPublishedArticleSlugs } from "@/sanity/lib/fetch"
 import { buildArticleMetadata } from "@/sanity/lib/metadata"
-import { ArticleView } from "@/components/insights/article-view"
+import { ResearchArticleView } from "@/components/insights/research-article-view"
 
 export async function generateStaticParams() {
   const slugs = await getPublishedArticleSlugs("research-notes")
@@ -43,5 +43,5 @@ export default async function ResearchNoteArticlePage({
     notFound()
   }
 
-  return <ArticleView article={article} isDraftMode={dm.isEnabled} />
+  return <ResearchArticleView article={article} isDraftMode={dm.isEnabled} />
 }

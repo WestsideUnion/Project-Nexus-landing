@@ -45,6 +45,7 @@ export async function POST(request: NextRequest) {
 
     const revalidatedTags: string[] = ["insights", body._type]
     const revalidatedPaths: string[] = [
+      "/",
       "/insights",
       "/insights/research-notes",
       "/insights/business-insights",

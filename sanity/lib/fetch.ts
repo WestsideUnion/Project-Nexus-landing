@@ -60,6 +60,8 @@ export async function getArticles(options?: {
   series?: InsightsSeriesSlug
   category?: string
   preview?: boolean
+  limit?: number
+  orderByDateOnly?: boolean
 }): Promise<InsightsArticleSummary[]> {
   const isPreview = await resolveDraftMode(options?.preview)
   const client = isPreview ? getPreviewClient() : publicClient
@@ -79,7 +81,16 @@ export async function getArticles(options?: {
         ? { cache: "no-store" }
         : { next: { revalidate: DEFAULT_REVALIDATE_SECONDS, tags } }
     )
-    return Array.isArray(rows) ? rows.map(hydrateSummary) : []
+    let hydrated = Array.isArray(rows) ? rows.map(hydrateSummary) : []
+    if (options?.orderByDateOnly) {
+      hydrated = [...hydrated].sort(
+        (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+      )
+    }
+    if (typeof options?.limit === "number" && options.limit > 0) {
+      return hydrated.slice(0, options.limit)
+    }
+    return hydrated
   } catch (error) {
     console.error("[Nexus Insights] Failed to fetch articles from Sanity:", error)
     return []
