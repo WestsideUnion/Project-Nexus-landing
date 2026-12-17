@@ -27,8 +27,24 @@ export function extractTocHeadings(
   const seen = new Map<string, number>()
   const headings: TocHeading[] = []
 
+  const pushHeading = (text: string, level: 2 | 3) => {
+    const trimmed = text.trim()
+    if (!trimmed) return
+    const baseId = slugifyHeading(trimmed) || "section"
+    const count = seen.get(baseId) ?? 0
+    seen.set(baseId, count + 1)
+    const id = count === 0 ? baseId : `${baseId}-${count + 1}`
+    headings.push({ id, text: trimmed, level })
+  }
+
   for (const node of body) {
-    if (!node || node._type !== "block") continue
+    if (!node) continue
+    if (node._type === "evidenceSplit") {
+      pushHeading(node.evidenceHeading || "Observed Evidence", 3)
+      pushHeading(node.interpretationHeading || "Engineering Interpretation", 3)
+      continue
+    }
+    if (node._type !== "block") continue
     const style = node.style
     if (style !== "h2" && style !== "h3") continue
 
@@ -43,17 +59,7 @@ export function extractTocHeadings(
       .trim()
 
     if (!text) continue
-
-    const baseId = slugifyHeading(text) || "section"
-    const count = seen.get(baseId) ?? 0
-    seen.set(baseId, count + 1)
-    const id = count === 0 ? baseId : `${baseId}-${count + 1}`
-
-    headings.push({
-      id,
-      text,
-      level: style === "h2" ? 2 : 3,
-    })
+    pushHeading(text, style === "h2" ? 2 : 3)
   }
 
   return headings

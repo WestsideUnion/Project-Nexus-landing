@@ -67,6 +67,9 @@ export interface InsightsReference {
   authorsOrOrganization: string
   publishedDate?: string
   url?: string
+  pdfUrl?: string
+  arxivId?: string
+  arxivUrl?: string
   doi?: string
   publicationStatus?: string
   citationDetails?: string
@@ -94,6 +97,7 @@ export interface EditorialTableBlock {
   _key: string
   caption?: string
   headers: string[]
+  columnAlignments?: Array<"left" | "right" | "center">
   rows: Array<{
     _key?: string
     cells: string[]
@@ -131,6 +135,7 @@ export interface EmbeddedMediaBlock {
 }
 
 export type EvidenceBasis =
+  | "published-research-analysis"
   | "production-deployment"
   | "lab-benchmark"
   | "simulation"
@@ -141,11 +146,19 @@ export interface EvidenceSplitBlock {
   _type: "evidenceSplit"
   _key: string
   title?: string
-  basis?: "production-deployment" | "lab-benchmark" | "simulation"
+  basis?: "published-research-analysis" | "production-deployment" | "lab-benchmark" | "simulation"
   evidenceHeading?: string
   evidence: string
   interpretationHeading?: string
   interpretation: string
+}
+
+export interface MathFormulaBlock {
+  _type: "mathFormula"
+  _key: string
+  label?: string
+  expression: string
+  note?: string
 }
 
 export interface WorkflowComparisonBlock {
@@ -189,6 +202,7 @@ export type EditorialPortableTextNode =
   | FigureDiagramBlock
   | EmbeddedMediaBlock
   | EvidenceSplitBlock
+  | MathFormulaBlock
   | WorkflowComparisonBlock
   | MetricSummaryBlock
 
@@ -201,11 +215,14 @@ export interface ArticleSeo {
 
 export interface InsightsArticleSummary {
   _id: string
+  articleId?: string
   title: string
+  subtitle?: string
   slug: string
   series: InsightsSeriesSlug
   excerpt: string
   evidenceBasis?: EvidenceBasis
+  evaluationScopeNote?: string
   coverImage?: SanityImageObject
   author?: Pick<InsightsAuthor, "_id" | "name" | "slug" | "role" | "portrait">
   publishedAt: string
@@ -214,6 +231,7 @@ export interface InsightsArticleSummary {
   categories?: InsightsCategory[]
   tags?: string[]
   featured?: boolean
+  language?: string
 }
 
 export interface InsightsArticleDetail extends InsightsArticleSummary {
@@ -222,6 +240,7 @@ export interface InsightsArticleDetail extends InsightsArticleSummary {
   researchHighlights?: string[]
   keyTakeaways?: string[]
   contextualSolution?: ContextualSolutionLink
+  showAuthorBio?: boolean
   body: EditorialPortableTextNode[]
   references?: InsightsReference[]
   relatedArticles?: InsightsArticleSummary[]

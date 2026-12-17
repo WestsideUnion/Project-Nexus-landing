@@ -11,8 +11,17 @@ export function urlForImage(
   options?: { width?: number; height?: number; quality?: number }
 ): string | null {
   if (!source?.asset) return null
+  // Preserve native vector rendering for SVG technical diagrams without rasterization
+  const rawUrl = source.asset.url
+  const isSvg =
+    (typeof rawUrl === "string" && rawUrl.toLowerCase().endsWith(".svg")) ||
+    (typeof source.asset._ref === "string" && source.asset._ref.endsWith("-svg")) ||
+    (typeof source.asset._id === "string" && source.asset._id.endsWith("-svg"))
+  if (isSvg && rawUrl) {
+    return rawUrl
+  }
   if (!builder) {
-    return source.asset.url ?? null
+    return rawUrl ?? null
   }
 
   let img = builder.image(source).auto("format")

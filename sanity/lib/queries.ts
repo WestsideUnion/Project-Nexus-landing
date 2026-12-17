@@ -18,11 +18,14 @@ const IMAGE_PROJECTION = /* groq */ `{
 
 const ARTICLE_SUMMARY_FIELDS = /* groq */ `
   _id,
+  articleId,
   title,
+  subtitle,
   "slug": slug.current,
   series,
   excerpt,
   evidenceBasis,
+  evaluationScopeNote,
   coverImage ${IMAGE_PROJECTION},
   "author": author->{
     _id,
@@ -79,12 +82,17 @@ export const PREVIEW_ARTICLES_QUERY = defineQuery(/* groq */ `
 
 const ARTICLE_DETAIL_FIELDS = /* groq */ `
   _id,
+  articleId,
   title,
+  subtitle,
   "slug": slug.current,
   series,
   excerpt,
   abstract,
   evidenceBasis,
+  evaluationScopeNote,
+  language,
+  showAuthorBio,
   researchHighlights,
   keyTakeaways,
   contextualSolution {
@@ -134,6 +142,9 @@ const ARTICLE_DETAIL_FIELDS = /* groq */ `
     authorsOrOrganization,
     publishedDate,
     url,
+    pdfUrl,
+    arxivId,
+    arxivUrl,
     doi,
     publicationStatus,
     citationDetails,
@@ -218,7 +229,13 @@ export const PUBLISHED_CATEGORIES_QUERY = defineQuery(/* groq */ `
     _type == "category" &&
     !(_id in path("drafts.**")) &&
     defined(slug.current) &&
-    ($series == "" || !defined(seriesScope) || seriesScope == "all" || seriesScope == $series)
+    ($series == "" || !defined(seriesScope) || seriesScope == "all" || seriesScope == $series) &&
+    count(*[
+      _type == "article" &&
+      !(_id in path("drafts.**")) &&
+      ($series == "" || series == $series) &&
+      references(^._id)
+    ]) > 0
   ] | order(title asc) {
     _id,
     title,

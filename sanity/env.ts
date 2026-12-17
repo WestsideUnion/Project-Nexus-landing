@@ -5,7 +5,7 @@ export const dataset =
   process.env.NEXT_PUBLIC_SANITY_DATASET?.trim() || "production"
 
 export const projectId =
-  process.env.NEXT_PUBLIC_SANITY_PROJECT_ID?.trim() || ""
+  process.env.NEXT_PUBLIC_SANITY_PROJECT_ID?.trim() || "p5u6yfh9"
 
 export const studioUrl = "/studio"
 

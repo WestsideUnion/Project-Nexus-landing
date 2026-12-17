@@ -15,7 +15,9 @@ import {
   formatEditorialDate,
   ReferencesBibliography,
   RelatedReadingSection,
+  renderTextWithCitations,
 } from "./editorial-primitives"
+import { FigureLightbox } from "./figure-lightbox"
 import { PortableTextRenderer } from "./portable-text-renderer"
 import { ResearchToc } from "./research-toc"
 import { ShareActions } from "./share-actions"
@@ -40,19 +42,30 @@ export function ResearchArticleView({
     article.seo?.canonicalUrl && article.seo.canonicalUrl.startsWith("https://")
       ? article.seo.canonicalUrl
       : `${siteUrl}${getArticlePath(article.series, article.slug)}`
-  const tocHeadings = extractTocHeadings(article.body)
+  const bodyHeadings = extractTocHeadings(article.body)
+  const tocHeadings = [
+    ...(article.abstract ? [{ id: "abstract", text: "Abstract", level: 2 as const }] : []),
+    ...(article.researchHighlights && article.researchHighlights.length > 0
+      ? [{ id: "research-highlights", text: "Research Highlights", level: 2 as const }]
+      : []),
+    ...bodyHeadings,
+  ]
   const hasReferences = Boolean(article.references && article.references.length > 0)
   const hasToc = tocHeadings.length + (hasReferences ? 1 : 0) >= 2
+  const abstractParagraphs = article.abstract
+    ? article.abstract.split(/\n{2,}/).filter(Boolean)
+    : []
 
   const jsonLd = !isDraftMode
     ? {
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": "ScholarlyArticle",
-            headline: article.seo?.metaTitle || article.title,
+            "@type": ["Article", "ScholarlyArticle"],
+            headline: article.title,
             description:
               article.seo?.metaDescription || article.abstract || article.excerpt,
+            inLanguage: article.language || "en-CA",
             articleSection: "Nexus Research Notes",
             datePublished: article.publishedAt,
             dateModified: article.updatedAt || article.publishedAt,
@@ -72,8 +85,12 @@ export function ResearchArticleView({
               : { "@type": "Organization", name: "Nexus Research" },
             publisher: {
               "@type": "Organization",
-              name: "Nexus Research — Westside Union",
+              name: "Nexus Research",
               url: siteUrl,
+              logo: {
+                "@type": "ImageObject",
+                url: `${siteUrl}/nexus-logo.png`,
+              },
             },
             citation: article.references?.map((ref) => ({
               "@type": "CreativeWork",
@@ -152,6 +169,11 @@ export function ResearchArticleView({
               </nav>
 
               <div className="flex flex-wrap items-center gap-2">
+                {article.articleId && (
+                  <span className="font-mono text-[11px] font-semibold tabular-nums tracking-tight px-2 py-0.5 rounded bg-nx-alt border border-black/10 text-nx-ink">
+                    {article.articleId}
+                  </span>
+                )}
                 <span className="inline-flex items-center gap-1.5 text-xs font-medium text-black/65">
                   <FlaskConical className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Research Note</span>
@@ -184,7 +206,7 @@ export function ResearchArticleView({
                 {article.title}
               </h1>
               <p className="text-base sm:text-lg text-nx-ink-2 leading-relaxed max-w-[66ch]">
-                {article.excerpt}
+                {article.subtitle || article.excerpt}
               </p>
             </div>
 
@@ -225,12 +247,19 @@ export function ResearchArticleView({
                   </dd>
                 </div>
 
-                {article.evidenceBasis && (
+                {(article.evidenceBasis || article.evaluationScopeNote) && (
                   <div>
                     <dt className="text-black/50 mb-0.5">Evaluation Scope</dt>
-                    <dd className="mt-0.5">
-                      <EvidenceBasisPill basis={article.evidenceBasis} compact />
-                    </dd>
+                    {article.evidenceBasis && (
+                      <dd className="mt-0.5">
+                        <EvidenceBasisPill basis={article.evidenceBasis} compact />
+                      </dd>
+                    )}
+                    {article.evaluationScopeNote && (
+                      <dd className="text-[11px] text-black/55 mt-1 leading-snug max-w-[26ch]">
+                        {article.evaluationScopeNote}
+                      </dd>
+                    )}
                   </div>
                 )}
               </dl>
@@ -245,14 +274,14 @@ export function ResearchArticleView({
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
             {/* Desktop Sticky Table of Contents Rail */}
             {hasToc && (
-              <aside className="lg:col-span-3">
+              <aside className="lg:col-span-3 min-w-0">
                 <ResearchToc headings={tocHeadings} hasReferences={hasReferences} />
               </aside>
             )}
 
             {/* Primary Reading Column */}
-            <div className={hasToc ? "lg:col-span-9" : "lg:col-span-10 lg:col-start-2"}>
-              <div className="max-w-[68ch]">
+            <div className={hasToc ? "lg:col-span-9 min-w-0" : "lg:col-span-10 lg:col-start-2 min-w-0"}>
+              <div className="max-w-[68ch] min-w-0">
                 {/* Optional Abstract & Research Highlights */}
                 {(article.abstract ||
                   (article.researchHighlights && article.researchHighlights.length > 0)) && (
@@ -260,22 +289,39 @@ export function ResearchArticleView({
                     aria-label="Research summary"
                     className="mb-10 rounded-xl border border-black/10 bg-nx-alt/65 p-6 sm:p-7 space-y-5"
                   >
-                    {article.abstract && (
-                      <div className="space-y-2">
-                        <h2 className="text-sm font-semibold text-nx-ink">Abstract</h2>
-                        <p className="text-sm sm:text-[15px] text-nx-ink-2 leading-[1.72]">
-                          {article.abstract}
-                        </p>
+                    {abstractParagraphs.length > 0 && (
+                      <div className="space-y-2.5">
+                        <h2
+                          id="abstract"
+                          className="scroll-mt-28 text-sm font-semibold text-nx-ink"
+                        >
+                          Abstract
+                        </h2>
+                        <div className="space-y-3">
+                          {abstractParagraphs.map((para, idx) => (
+                            <p
+                              key={idx}
+                              className="text-sm sm:text-[15px] text-nx-ink-2 leading-[1.72]"
+                            >
+                              {renderTextWithCitations(para)}
+                            </p>
+                          ))}
+                        </div>
                       </div>
                     )}
 
                     {article.researchHighlights && article.researchHighlights.length > 0 && (
                       <div
                         className={
-                          article.abstract ? "pt-5 border-t border-black/10 space-y-2.5" : "space-y-2.5"
+                          abstractParagraphs.length > 0
+                            ? "pt-5 border-t border-black/10 space-y-2.5"
+                            : "space-y-2.5"
                         }
                       >
-                        <h2 className="text-sm font-semibold text-nx-ink">
+                        <h2
+                          id="research-highlights"
+                          className="scroll-mt-28 text-sm font-semibold text-nx-ink"
+                        >
                           Research Highlights
                         </h2>
                         <ul className="space-y-2">
@@ -290,7 +336,7 @@ export function ResearchArticleView({
                               >
                                 {String(idx + 1).padStart(2, "0")}
                               </span>
-                              <span>{highlight}</span>
+                              <span>{renderTextWithCitations(highlight)}</span>
                             </li>
                           ))}
                         </ul>
@@ -302,11 +348,18 @@ export function ResearchArticleView({
                 {/* Optional Lead Technical Visual / Cover Figure */}
                 {coverUrl && (
                   <figure className="mb-10 rounded-xl border border-black/10 bg-nx-alt/35 overflow-hidden">
-                    <img
+                    <FigureLightbox
                       src={coverUrl}
                       alt={article.coverImage?.alt || article.title}
-                      className="w-full h-auto max-h-[460px] object-cover"
-                    />
+                      caption={article.coverImage?.caption}
+                      title={article.title}
+                    >
+                      <img
+                        src={coverUrl}
+                        alt={article.coverImage?.alt || article.title}
+                        className="w-full h-auto block"
+                      />
+                    </FigureLightbox>
                     {(article.coverImage?.caption || article.coverImage?.credit) && (
                       <figcaption className="px-5 py-3 border-t border-black/8 bg-white flex flex-wrap items-baseline justify-between gap-2 text-xs text-black/60">
                         {article.coverImage?.caption && (
@@ -345,8 +398,8 @@ export function ResearchArticleView({
                   <ReferencesBibliography references={article.references} />
                 )}
 
-                {/* Author Bio */}
-                {article.author && (
+                {/* Optional Author Bio (omitted by default on Research Notes; byline remains in header) */}
+                {article.showAuthorBio && article.author && (
                   <AuthorProfileCard author={article.author} variant="research" />
                 )}
 

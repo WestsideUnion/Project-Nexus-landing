@@ -39,11 +39,28 @@ export const articleType = defineType({
   ],
   fields: [
     defineField({
+      name: "articleId",
+      title: "Article ID / Issue Code",
+      type: "string",
+      group: "editorial",
+      description: "Optional series identifier (e.g., NRN-001).",
+      validation: (rule) => rule.max(32),
+    }),
+    defineField({
       name: "title",
       title: "Title",
       type: "string",
       group: "editorial",
       validation: (rule) => rule.required().min(5).max(160),
+    }),
+    defineField({
+      name: "subtitle",
+      title: "Subtitle / Standfirst",
+      type: "text",
+      rows: 2,
+      group: "editorial",
+      description: "Optional standfirst displayed beneath the article title (defaults to Excerpt).",
+      validation: (rule) => rule.max(360),
     }),
     defineField({
       name: "series",
@@ -109,6 +126,7 @@ export const articleType = defineType({
         "Optional badge distinguishing real-world deployment, lab benchmarks, simulation, or synthesis.",
       options: {
         list: [
+          { title: "Published Research Analysis", value: "published-research-analysis" },
           { title: "Real-World Deployment", value: "production-deployment" },
           { title: "Lab Testing & Benchmark", value: "lab-benchmark" },
           { title: "Simulation Study", value: "simulation" },
@@ -117,6 +135,15 @@ export const articleType = defineType({
         ],
         layout: "dropdown",
       },
+    }),
+    defineField({
+      name: "evaluationScopeNote",
+      title: "Evaluation Scope Detail",
+      type: "string",
+      group: "editorial",
+      description:
+        "Optional concise clarification of what is published evidence vs. illustrative analysis.",
+      validation: (rule) => rule.max(180),
     }),
     defineField({
       name: "researchHighlights",
@@ -282,6 +309,29 @@ export const articleType = defineType({
       type: "boolean",
       group: "metadata",
       description: "Highlight this article in the editorial spotlight on Insights index pages.",
+      initialValue: false,
+    }),
+    defineField({
+      name: "language",
+      title: "Editorial Language",
+      type: "string",
+      group: "metadata",
+      options: {
+        list: [
+          { title: "English (Canada)", value: "en-CA" },
+          { title: "English (United States)", value: "en-US" },
+        ],
+        layout: "radio",
+      },
+      initialValue: "en-CA",
+    }),
+    defineField({
+      name: "showAuthorBio",
+      title: "Show Author Biography Card",
+      type: "boolean",
+      group: "metadata",
+      description:
+        "Optional toggle to display an expanded author bio card at the end of Research Notes (byline always appears in the header).",
       initialValue: false,
     }),
     defineField({

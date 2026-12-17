@@ -16,7 +16,7 @@ export function ResearchToc({ headings, hasReferences = false }: ResearchTocProp
   const items: Array<{ id: string; text: string; level: 2 | 3 }> = [
     ...headings,
     ...(hasReferences
-      ? [{ id: "references", text: "References & Sources", level: 2 as const }]
+      ? [{ id: "references", text: "References & Original Sources", level: 2 as const }]
       : []),
   ]
 

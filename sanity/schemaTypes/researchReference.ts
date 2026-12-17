@@ -52,6 +52,33 @@ export const researchReferenceType = defineType({
         }),
     }),
     defineField({
+      name: "pdfUrl",
+      title: "Full-Text PDF URL",
+      type: "url",
+      description: "Optional direct link to the full-text PDF version of the source.",
+      validation: (rule) =>
+        rule.uri({
+          scheme: ["https", "http"],
+        }),
+    }),
+    defineField({
+      name: "arxivId",
+      title: "arXiv Identifier",
+      type: "string",
+      description: "Optional arXiv identifier (e.g., 2406.12045v1).",
+      validation: (rule) => rule.max(64),
+    }),
+    defineField({
+      name: "arxivUrl",
+      title: "arXiv URL",
+      type: "url",
+      description: "Optional canonical arXiv abstract URL.",
+      validation: (rule) =>
+        rule.uri({
+          scheme: ["https", "http"],
+        }),
+    }),
+    defineField({
       name: "doi",
       title: "DOI",
       type: "string",

@@ -14,10 +14,36 @@ export function formatEditorialDate(isoDate?: string): string {
   if (!isoDate) return ""
   const parsed = new Date(isoDate)
   if (Number.isNaN(parsed.getTime())) return ""
-  return parsed.toLocaleDateString("en-US", {
+  return parsed.toLocaleDateString("en-CA", {
     year: "numeric",
     month: "short",
     day: "numeric",
+    timeZone: "America/Toronto",
+  })
+}
+
+/**
+ * Turns bracketed numeric citations such as `[1]`, `[2]`, or `[1, Figure 1]`
+ * into navigable links pointing to `#ref-<number>`.
+ */
+export function renderTextWithCitations(text: string): React.ReactNode {
+  if (!text || !text.includes("[")) return text
+  const parts = text.split(/(\[\d+(?:,\s*[^\]]+)?\])/g)
+  if (parts.length === 1) return text
+
+  return parts.map((part, idx) => {
+    const match = part.match(/^\[(\d+)(?:,\s*[^\]]+)?\]$/)
+    if (!match) return <React.Fragment key={idx}>{part}</React.Fragment>
+    const refNumber = match[1]
+    return (
+      <a
+        key={idx}
+        href={`#ref-${refNumber}`}
+        className="text-nx-accent hover:underline underline-offset-2 font-mono text-[0.88em] tabular-nums"
+      >
+        {part}
+      </a>
+    )
   })
 }
 
@@ -25,6 +51,11 @@ export const EVIDENCE_BASIS_META: Record<
   EvidenceBasis,
   { label: string; shortLabel: string; style: string }
 > = {
+  "published-research-analysis": {
+    label: "Published Research Analysis",
+    shortLabel: "Published Research",
+    style: "bg-nx-accent-soft/80 text-nx-accent border-nx-accent/20",
+  },
   "production-deployment": {
     label: "Real-World Deployment",
     shortLabel: "Field Deployment",
@@ -192,8 +223,11 @@ export function ReferencesBibliography({
       <ol className="space-y-4">
         {references.map((ref, idx) => {
           const doiHref = ref.doi
-            ? `https://doi.org/${encodeURIComponent(ref.doi.trim())}`
+            ? `https://doi.org/${ref.doi.trim()}`
             : null
+          const arxivHref =
+            ref.arxivUrl ||
+            (ref.arxivId ? `https://arxiv.org/abs/${ref.arxivId.trim()}` : null)
           const statusLabel = ref.publicationStatus
             ? REFERENCE_STATUS_LABELS[ref.publicationStatus] || ref.publicationStatus
             : null
@@ -201,14 +235,26 @@ export function ReferencesBibliography({
           return (
             <li
               key={ref._id}
-              className="flex items-start gap-3.5 text-sm leading-relaxed pb-4 border-b border-black/6 last:border-b-0 last:pb-0"
+              id={`ref-${idx + 1}`}
+              className="scroll-mt-28 flex items-start gap-3.5 text-sm leading-relaxed pb-4 border-b border-black/6 last:border-b-0 last:pb-0 rounded-lg target:bg-nx-accent-soft/45 target:px-3 target:py-2.5 transition-colors"
             >
               <span className="font-mono text-xs tabular-nums text-black/45 pt-0.5 shrink-0 w-7">
                 [{idx + 1}]
               </span>
               <div className="space-y-1 min-w-0">
                 <div className="text-nx-ink font-medium leading-snug">
-                  <span>{ref.title}</span>
+                  {ref.url ? (
+                    <a
+                      href={ref.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-nx-accent hover:underline underline-offset-4 transition-colors"
+                    >
+                      {ref.title}
+                    </a>
+                  ) : (
+                    <span>{ref.title}</span>
+                  )}
                   {statusLabel && (
                     <span className="ml-2 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-nx-alt border border-black/8 text-black/65 align-middle">
                       {statusLabel}
@@ -223,8 +269,8 @@ export function ReferencesBibliography({
                 {ref.notes && (
                   <p className="text-xs text-black/60 leading-relaxed">{ref.notes}</p>
                 )}
-                {(ref.url || doiHref) && (
-                  <div className="flex flex-wrap items-center gap-4 pt-1 text-xs">
+                {(ref.url || doiHref || arxivHref || ref.pdfUrl) && (
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-xs">
                     {ref.url && (
                       <a
                         href={ref.url}
@@ -244,6 +290,28 @@ export function ReferencesBibliography({
                         className="inline-flex items-center gap-1 font-mono text-[11px] text-nx-accent hover:underline underline-offset-4"
                       >
                         <span>DOI: {ref.doi}</span>
+                        <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                      </a>
+                    )}
+                    {arxivHref && (
+                      <a
+                        href={arxivHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-mono text-[11px] text-nx-accent hover:underline underline-offset-4"
+                      >
+                        <span>{ref.arxivId ? `arXiv:${ref.arxivId}` : "arXiv"}</span>
+                        <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                      </a>
+                    )}
+                    {ref.pdfUrl && (
+                      <a
+                        href={ref.pdfUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-nx-accent hover:underline underline-offset-4"
+                      >
+                        <span>Full paper (PDF)</span>
                         <ExternalLink className="w-3 h-3" aria-hidden="true" />
                       </a>
                     )}

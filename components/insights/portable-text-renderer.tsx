@@ -19,6 +19,7 @@ import type {
   EmbeddedMediaBlock,
   EvidenceSplitBlock,
   FigureDiagramBlock,
+  MathFormulaBlock,
   MetricSummaryBlock,
   PullQuoteBlock,
   SanityImageObject,
@@ -26,7 +27,8 @@ import type {
   WorkflowComparisonBlock,
 } from "@/sanity/lib/types"
 import { CodeBlockCopyButton } from "./code-block-copy"
-import { EvidenceBasisPill } from "./editorial-primitives"
+import { EvidenceBasisPill, renderTextWithCitations } from "./editorial-primitives"
+import { FigureLightbox } from "./figure-lightbox"
 
 function extractPlainText(children: React.ReactNode): string {
   if (typeof children === "string" || typeof children === "number") {
@@ -44,6 +46,7 @@ function extractPlainText(children: React.ReactNode): string {
 function isSafeHref(href: string | undefined): boolean {
   if (!href) return false
   const trimmed = href.trim()
+  if (trimmed.startsWith("#") && /^#[a-zA-Z0-9_-]+$/.test(trimmed)) return true
   if (trimmed.startsWith("/") && !trimmed.startsWith("//")) return true
   try {
     const parsed = new URL(trimmed)
@@ -55,6 +58,20 @@ function isSafeHref(href: string | undefined): boolean {
   } catch {
     return false
   }
+}
+
+function renderFormulaExpression(expression: string): React.ReactNode {
+  const parts = expression.split(/(\^[A-Za-z0-9]+)/g)
+  return parts.map((part, idx) => {
+    if (part.startsWith("^") && part.length > 1) {
+      return (
+        <sup key={idx} className="text-[0.72em] leading-none">
+          {part.slice(1)}
+        </sup>
+      )
+    }
+    return <React.Fragment key={idx}>{part}</React.Fragment>
+  })
 }
 
 function resolveSafeEmbedUrl(
@@ -223,7 +240,13 @@ function buildComponents(
         </p>
       ),
       blockquote: ({ children }) => (
-        <blockquote className="my-7 pl-5 border-l border-black/25 text-[16px] sm:text-[17px] italic text-black/75 leading-relaxed">
+        <blockquote
+          className={
+            isResearch
+              ? "my-5 py-3.5 px-5 rounded-r-xl border-l-2 border-nx-accent/70 bg-nx-alt/65 text-[15px] sm:text-[15.5px] text-nx-ink-2 leading-relaxed [&>p]:mb-0"
+              : "my-7 pl-5 border-l border-black/25 text-[16px] sm:text-[17px] italic text-black/75 leading-relaxed"
+          }
+        >
           {children}
         </blockquote>
       ),
@@ -258,10 +281,23 @@ function buildComponents(
           {children}
         </code>
       ),
+      sup: ({ children }) => (
+        <sup className="text-[0.72em] leading-none">{children}</sup>
+      ),
       link: ({ value, children }) => {
         const href = typeof value?.href === "string" ? value.href : undefined
         if (!isSafeHref(href) || !href) {
           return <span>{children}</span>
+        }
+        if (href.startsWith("#")) {
+          return (
+            <a
+              href={href}
+              className="text-nx-accent hover:underline underline-offset-2 font-mono text-[0.88em] tabular-nums"
+            >
+              {children}
+            </a>
+          )
         }
         const isExternal = href.startsWith("http://") || href.startsWith("https://")
         const openInNewTab = Boolean(value?.openInNewTab) || isExternal
@@ -373,21 +409,30 @@ function buildComponents(
         if (!value?.body) return null
         const style = CALLOUT_STYLES[value.variant] || CALLOUT_STYLES.note
         const Icon = style.icon
+        const duplicateHeading =
+          Boolean(value.title) &&
+          value.title.trim().toLowerCase() === style.label.toLowerCase()
         return (
           <aside className={`my-8 rounded-xl border p-5 sm:p-6 ${style.container}`}>
             <div className="flex items-center gap-2 mb-2">
               <Icon className={`w-4 h-4 shrink-0 ${style.accentText}`} aria-hidden="true" />
-              <span className={`text-xs font-medium ${style.accentText}`}>
-                {style.label}
+              <span
+                className={
+                  duplicateHeading
+                    ? `text-sm font-semibold ${style.accentText}`
+                    : `text-xs font-medium ${style.accentText}`
+                }
+              >
+                {duplicateHeading ? value.title : style.label}
               </span>
             </div>
-            {value.title && (
+            {value.title && !duplicateHeading && (
               <div className="text-sm sm:text-[15px] font-semibold text-nx-ink mb-1.5">
                 {value.title}
               </div>
             )}
             <p className="text-sm text-nx-ink-2 leading-relaxed whitespace-pre-line">
-              {value.body}
+              {renderTextWithCitations(value.body)}
             </p>
           </aside>
         )
@@ -395,6 +440,13 @@ function buildComponents(
 
       evidenceSplit: ({ value }: { value: EvidenceSplitBlock }) => {
         if (!value?.evidence || !value?.interpretation) return null
+        const evidenceLabel = value.evidenceHeading || "Observed Evidence"
+        const interpretationLabel = value.interpretationHeading || "Engineering Interpretation"
+        const evidenceId = nextHeadingId(evidenceLabel)
+        const interpretationId = nextHeadingId(interpretationLabel)
+        const evidenceParagraphs = value.evidence.split(/\n{2,}/).filter(Boolean)
+        const interpretationParagraphs = value.interpretation.split(/\n{2,}/).filter(Boolean)
+
         return (
           <section className="my-10 rounded-xl border border-black/10 bg-white overflow-hidden">
             {(value.title || value.basis) && (
@@ -406,24 +458,62 @@ function buildComponents(
               </div>
             )}
             <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-black/10">
-              <div className="p-5 sm:p-6 space-y-2 bg-white">
-                <div className="text-xs font-semibold text-nx-ink">
-                  {value.evidenceHeading || "Observed Evidence"}
+              <div className="p-5 sm:p-6 space-y-3 bg-white">
+                <h3
+                  id={evidenceId}
+                  className="scroll-mt-28 text-xs font-semibold uppercase tracking-[0.04em] text-nx-ink"
+                >
+                  {evidenceLabel}
+                </h3>
+                <div className="space-y-3">
+                  {evidenceParagraphs.map((para, idx) => (
+                    <p key={idx} className="text-sm text-nx-ink-2 leading-[1.72]">
+                      {renderTextWithCitations(para)}
+                    </p>
+                  ))}
                 </div>
-                <p className="text-sm text-nx-ink-2 leading-relaxed whitespace-pre-line">
-                  {value.evidence}
-                </p>
               </div>
-              <div className="p-5 sm:p-6 space-y-2 bg-nx-alt/40">
-                <div className="text-xs font-semibold text-nx-accent">
-                  {value.interpretationHeading || "Engineering Interpretation"}
+              <div className="p-5 sm:p-6 space-y-3 bg-nx-alt/40">
+                <h3
+                  id={interpretationId}
+                  className="scroll-mt-28 text-xs font-semibold uppercase tracking-[0.04em] text-nx-accent"
+                >
+                  {interpretationLabel}
+                </h3>
+                <div className="space-y-3">
+                  {interpretationParagraphs.map((para, idx) => (
+                    <p key={idx} className="text-sm text-nx-ink-2 leading-[1.72]">
+                      {renderTextWithCitations(para)}
+                    </p>
+                  ))}
                 </div>
-                <p className="text-sm text-nx-ink-2 leading-relaxed whitespace-pre-line">
-                  {value.interpretation}
-                </p>
               </div>
             </div>
           </section>
+        )
+      },
+
+      mathFormula: ({ value }: { value: MathFormulaBlock }) => {
+        if (!value?.expression) return null
+        return (
+          <figure className="my-7 rounded-xl border border-black/10 bg-nx-alt/60 px-5 sm:px-6 py-4 sm:py-5">
+            {value.label && (
+              <div className="text-[11px] font-medium uppercase tracking-[0.05em] text-black/55 mb-2">
+                {value.label}
+              </div>
+            )}
+            <div
+              className="text-base sm:text-[18px] font-semibold tracking-[-0.01em] text-nx-ink font-mono tabular-nums overflow-x-auto"
+              style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}
+            >
+              {renderFormulaExpression(value.expression)}
+            </div>
+            {value.note && (
+              <figcaption className="mt-2 text-xs text-black/60 leading-relaxed">
+                {value.note}
+              </figcaption>
+            )}
+          </figure>
         )
       },
 
@@ -532,16 +622,25 @@ function buildComponents(
         const headers = Array.isArray(value?.headers) ? value.headers : []
         const rows = Array.isArray(value?.rows) ? value.rows : []
         if (headers.length === 0 || rows.length === 0) return null
+        const alignments = Array.isArray(value?.columnAlignments)
+          ? value.columnAlignments
+          : []
+        const getAlignClass = (idx: number) => {
+          const align = alignments[idx]
+          if (align === "right") return "text-right"
+          if (align === "center") return "text-center"
+          return "text-left"
+        }
 
         return (
-          <figure className="my-9">
+          <figure className="my-9 min-w-0">
             <div className="rounded-xl border border-black/10 bg-white overflow-hidden">
               {value.caption && (
                 <div className="px-4 sm:px-5 py-3 border-b border-black/8 bg-nx-alt/65 text-xs font-medium text-nx-ink">
-                  {value.caption}
+                  {renderTextWithCitations(value.caption)}
                 </div>
               )}
-              <div className="overflow-x-auto">
+              <div className="w-full overflow-x-auto">
                 <table className="w-full text-left border-collapse text-sm tabular-nums">
                   <thead>
                     <tr className="border-b border-black/10 bg-nx-alt/35">
@@ -549,7 +648,7 @@ function buildComponents(
                         <th
                           key={idx}
                           scope="col"
-                          className="px-4 py-3 text-xs font-semibold text-nx-ink/80 whitespace-nowrap"
+                          className={`px-4 py-3 text-xs font-semibold text-nx-ink/80 whitespace-nowrap ${getAlignClass(idx)}`}
                         >
                           {header}
                         </th>
@@ -565,7 +664,7 @@ function buildComponents(
                         {headers.map((_, colIndex) => (
                           <td
                             key={colIndex}
-                            className="px-4 py-3 text-xs sm:text-sm text-nx-ink-2 align-top leading-relaxed"
+                            className={`px-4 py-3 text-xs sm:text-sm text-nx-ink-2 align-top leading-relaxed ${getAlignClass(colIndex)}`}
                           >
                             {row.cells?.[colIndex] ?? "—"}
                           </td>
@@ -578,7 +677,7 @@ function buildComponents(
             </div>
             {value.footnote && (
               <figcaption className="mt-2.5 text-xs text-black/60 leading-relaxed">
-                {value.footnote}
+                {renderTextWithCitations(value.footnote)}
               </figcaption>
             )}
           </figure>
@@ -623,6 +722,7 @@ function buildComponents(
         if (!imageUrl) return null
         figureCounter.current += 1
         const autoLabel = value.label?.trim() || `Figure ${figureCounter.current}`
+        const figureTitle = [autoLabel, value.title].filter(Boolean).join(" — ")
 
         return (
           <figure className="my-10 rounded-xl border border-black/10 bg-white overflow-hidden">
@@ -637,18 +737,25 @@ function buildComponents(
                 <span className="text-xs text-black/55">{value.source}</span>
               )}
             </div>
-            <div className="p-4 sm:p-6 bg-white flex justify-center">
-              <img
+            <div className="p-3 sm:p-5 bg-white flex justify-center">
+              <FigureLightbox
                 src={imageUrl}
                 alt={value.alt || value.title}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-auto max-h-[600px] object-contain rounded-lg"
-              />
+                caption={value.caption}
+                title={figureTitle}
+              >
+                <img
+                  src={imageUrl}
+                  alt={value.alt || value.title}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-auto object-contain rounded-lg"
+                />
+              </FigureLightbox>
             </div>
             {value.caption && (
               <figcaption className="px-5 py-3.5 border-t border-black/8 bg-nx-alt/35 text-xs text-black/65 leading-relaxed">
-                {value.caption}
+                {renderTextWithCitations(value.caption)}
               </figcaption>
             )}
           </figure>

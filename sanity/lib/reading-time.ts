@@ -75,6 +75,9 @@ export function calculateReadingTime(
       case "evidenceSplit":
         words += countWords(node.title) + countWords(node.evidence) + countWords(node.interpretation)
         break
+      case "mathFormula":
+        words += countWords(node.label) + countWords(node.expression) + countWords(node.note)
+        break
       case "workflowComparison":
         words += countWords(node.title) + countWords(node.outcomeNote)
         if (Array.isArray(node.beforeSteps)) {

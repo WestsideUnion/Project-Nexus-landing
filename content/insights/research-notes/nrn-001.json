@@ -1,0 +1,954 @@
+{
+  "schemaVersion": "1.0",
+  "articleId": "NRN-001",
+  "slug": "why-ai-agents-struggle-with-handoffs",
+  "series": "research-notes",
+  "contentType": "Research Note",
+  "publication": "Nexus Research",
+  "status": "published",
+  "featured": true,
+  "language": "en-CA",
+  "showAuthorBio": false,
+  "title": "Why AI Agents Struggle with Handoffs",
+  "subtitle": "An agent reads the instructions, sees exactly what went wrong and asks its colleague for the wrong thing. What happened between reading and reporting?",
+  "excerpt": "An agent reads the instructions, sees exactly what went wrong and asks its colleague for the wrong thing. What happened between reading and reporting?",
+  "publishedAt": "2026-12-17T18:15:00-05:00",
+  "updatedAt": null,
+  "readingTimeMinutes": 9,
+  "evidenceBasis": "published-research-analysis",
+  "evaluationScopeNote": "Published benchmark research and an illustrative calculation",
+  "author": {
+    "id": "author-jacky-ho",
+    "name": "Jacky Ho",
+    "slug": "jacky-ho",
+    "role": "Nexus Research"
+  },
+  "categories": [
+    {
+      "id": "cat-artificial-intelligence",
+      "title": "Artificial Intelligence",
+      "slug": "artificial-intelligence",
+      "description": "Foundational and applied artificial intelligence research, reasoning systems, and evaluation.",
+      "seriesScope": "research-notes"
+    },
+    {
+      "id": "cat-multi-agent-systems",
+      "title": "Multi-Agent Systems",
+      "slug": "multi-agent-systems",
+      "description": "Coordination protocols, handoff design, and failure analysis across collaborating AI agents.",
+      "seriesScope": "research-notes"
+    },
+    {
+      "id": "cat-engineering-reliability",
+      "title": "Engineering Reliability",
+      "slug": "engineering-reliability",
+      "description": "Verification methods, collective reliability, and robust systems engineering practices.",
+      "seriesScope": "research-notes"
+    }
+  ],
+  "tags": [
+    "Multi-agent systems",
+    "AI handoffs",
+    "MAST",
+    "agent coordination",
+    "task verification",
+    "collective reliability"
+  ],
+  "abstract": "A phone app expects a phone number. An AI agent gives it an email address. The interesting part comes next. The agent has already seen the instruction that would resolve the problem, yet asks for new credentials without mentioning the phone number.\n\nThis small exchange, documented by Mert Cemri and colleagues, raises a larger question. What does one agent need to tell another for the next decision to improve? I examine how the researchers classified coordination failures, what their numbers tell us and why a garment manufacturer might have something useful to say about AI. [1]",
+  "researchHighlights": [
+    "Researchers studied 1,642 execution traces across seven multi-agent frameworks. [1]",
+    "They identified 14 ways a system can fail, grouped into three broad categories. [1]",
+    "Inter-agent misalignment accounted for 32.3% of the reported distribution. The study did not measure the probability that a given handoff fails. [1]",
+    "A message can accurately describe an error while leaving the next agent with no useful way to fix it."
+  ],
+  "coverImage": {
+    "assetPath": "public/insights/research-notes/nrn-001/cover.webp",
+    "alt": "A pale blue beam crosses frosted glass blocks on two separated aluminium rails.",
+    "caption": "The handoff. AI-generated editorial illustration for Nexus Research."
+  },
+  "seo": {
+    "metaTitle": "Why AI Agents Struggle with Handoffs | Nexus Research",
+    "metaDescription": "Why do AI agents miss crucial details? Jacky Ho examines 1,642 traces, a failed login and what a jacket sleeve can teach us about reliable handoffs.",
+    "canonicalUrl": "https://www.nexus-research.tech/insights/research-notes/why-ai-agents-struggle-with-handoffs"
+  },
+  "references": [
+    {
+      "id": "ref-nrn-001-cemri-2025",
+      "title": "Why Do Multi-Agent LLM Systems Fail?",
+      "authorsOrOrganization": "Mert Cemri, Melissa Z. Pan, Shuyi Yang, Lakshya A. Agrawal, Bhavya Chopra, Rishabh Tiwari, Kurt Keutzer, Aditya Parameswaran, Dan Klein, Kannan Ramchandran, Matei A. Zaharia, Joseph E. Gonzalez and Ion Stoica",
+      "publishedDate": "2025",
+      "publicationStatus": "peer-reviewed",
+      "citationDetails": "Peer-reviewed conference paper, NeurIPS 2025, Datasets and Benchmarks Track",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/b1041e52d3be19f0a9bc491657488e4a-Abstract-Datasets_and_Benchmarks_Track.html",
+      "doi": "10.52202/085713-4082",
+      "pdfUrl": "https://proceedings.neurips.cc/paper_files/paper/2025/file/b1041e52d3be19f0a9bc491657488e4a-Paper-Datasets_and_Benchmarks_Track.pdf"
+    },
+    {
+      "id": "ref-nrn-001-yao-2024",
+      "title": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
+      "authorsOrOrganization": "Shunyu Yao, Noah Shinn, Pedram Razavi and Karthik Narasimhan",
+      "publishedDate": "2024-06-17",
+      "publicationStatus": "preprint",
+      "citationDetails": "Original preprint, 17 June 2024",
+      "url": "https://arxiv.org/abs/2406.12045",
+      "arxivId": "2406.12045v1",
+      "arxivUrl": "https://arxiv.org/abs/2406.12045v1",
+      "pdfUrl": "https://arxiv.org/pdf/2406.12045v1"
+    }
+  ],
+  "body": [
+    {
+      "_type": "technicalCallout",
+      "_key": "callout-limitations-caveats",
+      "variant": "warning",
+      "title": "Limitations & Caveats",
+      "body": "The research findings come from published studies. The meeting scenario and reliability calculation are illustrations. Neither reports Nexus test results or customer outcomes."
+    },
+    {
+      "_type": "block",
+      "_key": "h2-technical-context",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        { "_type": "span", "_key": "s-h2-tc", "text": "Technical Context", "marks": [] }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-tc-1",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-tc-1",
+          "text": "Put five exceptionally intelligent people in a meeting room, give them a complicated problem, and there is a reasonable chance they will come up with something brilliant.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-tc-2",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-tc-2",
+          "text": "There is also a reasonable chance they will schedule another meeting.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-tc-3",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-tc-3",
+          "text": "I find it fascinating how often, in our pursuit of building something more intelligent than ourselves, we recreate our own problems.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-tc-4",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-tc-4",
+          "text": "Imagine a team of AI agents. One researches a request, another analyses the information, a third prepares a solution and a fourth checks the result. Each agent has a job, access to certain tools and some instructions about when to pass the work along.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-tc-5",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-tc-5",
+          "text": "It sounds remarkably like an organization.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-tc-6",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-tc-6",
+          "text": "Now suppose the researcher discovers one detail that changes the recommendation. Who decides whether that detail survives the summary? And how would the person checking the work know it was ever there?",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-tc-7",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-tc-7",
+          "text": "That is the part of collaboration I want to look at here. A handoff is the moment when one agent passes information or responsibility to another. What travels across that boundary determines what the next agent can reasonably do.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2-problem-formulation",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-h2-pf",
+          "text": "Problem Formulation and Evaluation Methodology",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-pf-1",
+      "style": "normal",
+      "markDefs": [
+        { "_type": "link", "_key": "cit-pf-1", "href": "#ref-1" }
+      ],
+      "children": [
+        { "_type": "span", "_key": "s-pf-1a", "text": "In ", "marks": [] },
+        { "_type": "span", "_key": "s-pf-1b", "text": "Why Do Multi-Agent LLM Systems Fail?", "marks": ["em"] },
+        {
+          "_type": "span",
+          "_key": "s-pf-1c",
+          "text": ", Cemri and colleagues examined records of agents working through programming, mathematics and general-purpose tasks. Researchers call each record an execution trace. Think of it as the conversation, tool calls and results you can replay after something goes wrong. ",
+          "marks": []
+        },
+        { "_type": "span", "_key": "s-pf-1d", "text": "[1]", "marks": ["cit-pf-1"] }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-pf-2",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-pf-2",
+          "text": "A final score tells us whether a task succeeded. A trace lets us go back and ask when the first useful opportunity to correct the mistake appeared.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-pf-3",
+      "style": "normal",
+      "markDefs": [
+        { "_type": "link", "_key": "cit-pf-3", "href": "#ref-1" }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-pf-3a",
+          "text": "The team used 150 traces to develop a classification system called MAST, short for Multi-Agent Systems Failure Taxonomy. Human reviewers classified examples independently, compared disagreements and refined the definitions. The team then used a language model to help classify a larger collection. ",
+          "marks": []
+        },
+        { "_type": "span", "_key": "s-pf-3b", "text": "[1]", "marks": ["cit-pf-3"] }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-pf-4",
+      "style": "normal",
+      "markDefs": [
+        { "_type": "link", "_key": "cit-pf-4", "href": "#ref-1" }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-pf-4a",
+          "text": "How consistently could reviewers recognize the same problem? The researchers reported a Cohen’s kappa of 0.88 for human reviewers and 0.77 for the automated evaluator against human annotations. Kappa measures agreement after accounting for agreement expected by chance. A score of 0.77 does not mean 77% accuracy. Reviewers can agree on a label and still miss the underlying cause. ",
+          "marks": []
+        },
+        { "_type": "span", "_key": "s-pf-4b", "text": "[1]", "marks": ["cit-pf-4"] }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2-anatomy-handoff",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        { "_type": "span", "_key": "s-h2-ah", "text": "The Anatomy of a Handoff", "marks": [] }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-ah-1",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-ah-1",
+          "text": "Imagine asking an assistant to arrange a meeting with a client next Friday afternoon.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-ah-2",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-ah-2",
+          "text": "You’re in Toronto. The client is in San Francisco. Both calendars have a perfectly good opening at 2 p.m.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-ah-3",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-ah-3",
+          "text": "Unfortunately, they’re three hours apart.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-ah-4",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-ah-4",
+          "text": "If the first agent silently assumes Toronto time, a scheduling agent can find a valid opening and a third agent can send a beautifully formatted invitation. A final check may even confirm that the invitation matches the calendar entry.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-ah-5",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-ah-5",
+          "text": "Who checked what the client meant by “afternoon”?",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "figureDiagram",
+      "_key": "fig-1-handoff",
+      "label": "Figure 1",
+      "title": "Agent handoff and clarification diagram",
+      "assetPath": "public/insights/research-notes/nrn-001/handoff.svg",
+      "fallbackAssetPath": "public/insights/research-notes/nrn-001/handoff.png",
+      "alt": "Three stacked planes show a request, a blue time-zone decision and a calendar invitation, with a return path for clarification.",
+      "caption": "Figure 1. Where a scheduling assumption enters the workflow. The blue marker identifies the point at which the system can ask whose local time to use. The return arrow represents clarification. Author’s illustration.",
+      "source": "Author’s illustration"
+    },
+    {
+      "_type": "block",
+      "_key": "h3-phone-number",
+      "style": "h3",
+      "markDefs": [],
+      "children": [
+        { "_type": "span", "_key": "s-h3-pn", "text": "The phone number that disappeared", "marks": [] }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-pn-1",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-pn-1",
+          "text": "The research paper contains a much better example than my imaginary meeting.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-pn-2",
+      "style": "normal",
+      "markDefs": [
+        { "_type": "link", "_key": "cit-pn-2", "href": "#ref-1" }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-pn-2a",
+          "text": "In Figure 3, a supervising agent supplies an email address to a phone agent. The phone agent consults documentation that specifies a phone number for the username field. It tries the email address anyway. The application rejects the login. ",
+          "marks": []
+        },
+        { "_type": "span", "_key": "s-pn-2b", "text": "[1]", "marks": ["cit-pn-2"] }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-pn-3",
+      "style": "normal",
+      "markDefs": [
+        { "_type": "link", "_key": "cit-pn-3", "href": "#ref-1" }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-pn-3a",
+          "text": "The agent reports the rejection and asks for corrected credentials. It leaves out the one detail that would tell the supervisor what to change. The supervisor also misses the opportunity to ask for clarification. ",
+          "marks": []
+        },
+        { "_type": "span", "_key": "s-pn-3b", "text": "[1]", "marks": ["cit-pn-3"] }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-pn-4",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-pn-4",
+          "text": "Compare these two possible replies, paraphrased here to illustrate the difference.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "bq-reply-a",
+      "style": "blockquote",
+      "markDefs": [],
+      "children": [
+        { "_type": "span", "_key": "s-rpa-1", "text": "Reply A", "marks": ["strong"] },
+        { "_type": "span", "_key": "s-rpa-2", "text": "\nThe login failed. Can you check the credentials?", "marks": [] }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "bq-reply-b",
+      "style": "blockquote",
+      "markDefs": [],
+      "children": [
+        { "_type": "span", "_key": "s-rpb-1", "text": "Reply B", "marks": ["strong"] },
+        {
+          "_type": "span",
+          "_key": "s-rpb-2",
+          "text": "\nThis app expects a phone number in the username field. I received an email address. Which phone number should I use?",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-pn-5",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-pn-5",
+          "text": "Both replies acknowledge the failure. Only one gives the recipient a specific question to answer.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-pn-6",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-pn-6",
+          "text": "The paper calls the omission “information withholding.” I’d be careful about reading intent into that phrase. We can see which detail failed to travel. We cannot conclude from the exchange that the agent deliberately kept a secret.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2-reported-metrics",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        { "_type": "span", "_key": "s-h2-rm", "text": "Reported Metrics and Evidence Boundary", "marks": [] }
+      ]
+    },
+    {
+      "_type": "editorialTable",
+      "_key": "table-1-mast-categories",
+      "caption": "Table 1. Distribution of failure categories in MAST [1, Figure 1]",
+      "headers": ["Category", "Share", "What went wrong"],
+      "columnAlignments": ["left", "right", "left"],
+      "rows": [
+        {
+          "_key": "t1-r1",
+          "cells": ["System design", "44.2%", "Roles, instructions or task boundaries broke down."]
+        },
+        {
+          "_key": "t1-r2",
+          "cells": ["Inter-agent misalignment", "32.3%", "Agents failed to coordinate information or actions."]
+        },
+        {
+          "_key": "t1-r3",
+          "cells": ["Task verification", "23.5%", "Work ended too early or checks missed errors."]
+        }
+      ]
+    },
+    {
+      "_type": "figureDiagram",
+      "_key": "fig-2-distribution",
+      "label": "Figure 2",
+      "title": "Research failure category distribution",
+      "assetPath": "public/insights/research-notes/nrn-001/distribution.svg",
+      "fallbackAssetPath": "public/insights/research-notes/nrn-001/distribution.png",
+      "alt": "Horizontal bars compare system design at 44.2%, inter-agent misalignment at 32.3% and task verification at 23.5%.",
+      "caption": "Figure 2. The blue bar highlights the coordination category. Graphic by Nexus Research using data from Cemri et al. [1, Figure 1].",
+      "source": "Cemri et al. (2025)"
+    },
+    {
+      "_type": "block",
+      "_key": "p-rm-1",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-rm-1",
+          "text": "The 32.3% figure caught my attention. It would make a wonderfully alarming headline if we claimed that one in three handoffs failed.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-rm-2",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-rm-2",
+          "text": "It would also answer a question the researchers didn’t ask.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-rm-3",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-rm-3",
+          "text": "To estimate a handoff failure rate, I would first need to count eligible handoffs, including successful ones, and define what qualifies as failure. A distribution of failure labels gives us a different denominator. Even within the coordination category, several behaviours extend beyond passing information.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "editorialTable",
+      "_key": "table-2-coordination-modes",
+      "caption": "Table 2. Coordination failure modes as shares of the overall distribution [1, Figure 1]",
+      "headers": ["Behaviour", "Share"],
+      "columnAlignments": ["left", "right"],
+      "rows": [
+        { "_key": "t2-r1", "cells": ["Reasoning and action diverge", "13.2%"] },
+        { "_key": "t2-r2", "cells": ["Work drifts away from the task", "7.4%"] },
+        { "_key": "t2-r3", "cells": ["An agent fails to ask for clarification", "6.8%"] },
+        { "_key": "t2-r4", "cells": ["A conversation resets unexpectedly", "2.2%"] },
+        { "_key": "t2-r5", "cells": ["An agent ignores a colleague’s input", "1.9%"] },
+        { "_key": "t2-r6", "cells": ["An agent omits relevant information", "0.8%"] }
+      ],
+      "footnote": "Source note. Figure 1 reports 0.80% for information withholding. The accompanying discussion reports 0.85%. This table follows Figure 1 throughout."
+    },
+    {
+      "_type": "evidenceSplit",
+      "_key": "split-evidence-interpretation",
+      "title": "Published Evidence vs. Engineering Interpretation",
+      "basis": "published-research-analysis",
+      "evidenceHeading": "Published evidence",
+      "evidence": "The researchers distinguish between an agent omitting information and a recipient ignoring information it received. Looking only at a failed task, those two problems can appear identical. The trace helps distinguish them. [1]",
+      "interpretationHeading": "Engineering interpretation",
+      "interpretation": "Before changing the model, I would look at the message that crossed the boundary. Did the sender have the missing detail? Did it pass that detail along? Could the recipient act on it?\n\nThose questions lead to different experiments. If the sender omitted the requirement, I’d test a revised reporting format. If the receiver saw it and proceeded anyway, I’d check what the receiver was instructed to verify before acting.\n\nReplacing the model without investigating either possibility reminds me of installing a more powerful engine because the steering wheel is misaligned.\n\nYou may get somewhere faster.\n\nWhether it’s where you intended to go remains another question."
+    },
+    {
+      "_type": "block",
+      "_key": "h2-math-reliability",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-h2-mr",
+          "text": "The Mathematics of Collective Reliability",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-mr-1",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-mr-1",
+          "text": "Suppose five stages each succeed independently 95% of the time. Every stage has to work, and there are no retries or corrections. How often does the whole process succeed?",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "mathFormula",
+      "_key": "formula-collective-reliability",
+      "label": "Hypothetical Mathematical Illustration",
+      "expression": "P(all stages succeed) = 0.95^5 ≈ 77.38%"
+    },
+    {
+      "_type": "editorialTable",
+      "_key": "table-3-illustrative-reliability",
+      "caption": "Table 3. Illustrative reliability when every stage must succeed",
+      "headers": ["Stages", "Per-stage success", "End-to-end success"],
+      "columnAlignments": ["right", "right", "right"],
+      "rows": [
+        { "_key": "t3-r1", "cells": ["1", "95%", "95.00%"] },
+        { "_key": "t3-r2", "cells": ["2", "95%", "90.25%"] },
+        { "_key": "t3-r3", "cells": ["3", "95%", "85.74%"] },
+        { "_key": "t3-r4", "cells": ["5", "95%", "77.38%"] },
+        { "_key": "t3-r5", "cells": ["10", "95%", "59.87%"] },
+        { "_key": "t3-r6", "cells": ["20", "95%", "35.85%"] }
+      ],
+      "footnote": "Author’s calculation using 0.95 raised to the number of stages. All inputs are hypothetical."
+    },
+    {
+      "_type": "block",
+      "_key": "p-mr-2",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-mr-2",
+          "text": "An agent can catch another agent’s mistake. Two agents can also make the same mistake because they relied on the same faulty source. Either situation changes the calculation. Adding a reviewer can be worth the extra step if it catches enough errors.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-mr-3",
+      "style": "normal",
+      "markDefs": [
+        { "_type": "link", "_key": "cit-mr-3", "href": "#ref-2" }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-mr-3a",
+          "text": "There’s a related question about reliability over repeated attempts. In the original τ-bench study, researchers evaluated agents working with simulated customers and software tools. They checked whether the database ended up in the intended state. The authors reported a retail pass",
+          "marks": []
+        },
+        { "_type": "span", "_key": "s-mr-3b", "text": "8", "marks": ["sup"] },
+        {
+          "_type": "span",
+          "_key": "s-mr-3c",
+          "text": " score below 25% for GPT-4o in their 2024 tests. ",
+          "marks": []
+        },
+        { "_type": "span", "_key": "s-mr-3d", "text": "[2]", "marks": ["cit-mr-3"] }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-mr-4",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-mr-4",
+          "text": "Here the eight refers to repeated attempts at the same task. A task needs to succeed on all eight to count. My example above describes multiple stages within a single attempt. Those are two different ways to ask how much trust a successful demonstration has earned.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2-garment-ai",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        { "_type": "span", "_key": "s-h2-ga", "text": "What a Garment Can Teach Us About AI", "marks": [] }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-ga-1",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-ga-1",
+          "text": "My background in fashion design and textile engineering has left me with a particular fondness for a document that rarely makes it into a gallery.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-ga-2",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        { "_type": "span", "_key": "s-ga-2", "text": "The technical package.", "marks": [] }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-ga-3",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-ga-3",
+          "text": "A sketch can capture the entire character of a jacket. The proportions, the movement, the way the shoulder falls. It can be a beautiful drawing and still leave a manufacturer wondering exactly where to measure the sleeve.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-ga-4",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-ga-4",
+          "text": "“Make the sleeve 62 centimetres long” sounds precise. From the shoulder seam? From the centre back? On a dropped shoulder, that distinction matters quite a bit.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-ga-5",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-ga-5",
+          "text": "The number survived the handoff. The reference point didn’t.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-ga-6",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-ga-6",
+          "text": "A good technical package puts the measurement beside a drawing that shows where it begins and ends. It gives two people in different places a way to check whether they mean the same thing.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-ga-7",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-ga-7",
+          "text": "That’s what I would like to see tested in AI handoffs. Give one group of agents a conventional summary. Ask another group to include the constraint that shaped each decision, along with anything still unresolved. Keep the model, task set and available budget comparable.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-ga-8",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-ga-8",
+          "text": "Then measure whether the receiving agent makes fewer avoidable mistakes, how often it asks an unnecessary question and how long the task takes.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-ga-9",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-ga-9",
+          "text": "I’d be particularly interested in that second measure. An assistant that asks for clarification every thirty seconds may be exceptionally careful and exceptionally close to being turned off.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2-limitations-questions",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        { "_type": "span", "_key": "s-h2-lq", "text": "Limitations and Open Questions", "marks": [] }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-lq-1",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-lq-1",
+          "text": "MAST gives engineers a vocabulary for investigating failures. Its findings reflect the models, tasks and frameworks the team examined. A classification alone cannot tell us which intervention would work best in another setting.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-lq-2",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        { "_type": "span", "_key": "s-lq-2", "text": "Three questions remain open for me.", "marks": [] }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "li-lq-1",
+      "style": "normal",
+      "listItem": "bullet",
+      "level": 1,
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-li-lq-1",
+          "text": "How can we tell whether a recipient understood a constraint before it takes an action that is difficult to undo?",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "li-lq-2",
+      "style": "normal",
+      "listItem": "bullet",
+      "level": 1,
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-li-lq-2",
+          "text": "When does an extra reviewer catch enough mistakes to justify the added time and cost?",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "li-lq-3",
+      "style": "normal",
+      "listItem": "bullet",
+      "level": 1,
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-li-lq-3",
+          "text": "Can an agent recognize which detail another agent needs, even when that detail seems obvious from its own perspective?",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-lq-3",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        { "_type": "span", "_key": "s-lq-3", "text": "I keep coming back to the sleeve.", "marks": [] }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p-lq-4",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s-lq-4",
+          "text": "Somewhere between a sketch and a finished jacket, two people have to agree on where a measurement begins. We’ve built machines that can explain the history of tailoring in seconds. I’m curious how reliably they can pause long enough to ask, “Where did you put the tape?”",
+          "marks": []
+        }
+      ]
+    }
+  ]
+}

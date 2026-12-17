@@ -32,6 +32,7 @@ export const portableTextType = defineType({
           { title: "Underline", value: "underline" },
           { title: "Strike", value: "strike-through" },
           { title: "Inline Code", value: "code" },
+          { title: "Superscript", value: "sup" },
         ],
         annotations: [
           {
@@ -42,15 +43,26 @@ export const portableTextType = defineType({
               defineField({
                 name: "href",
                 title: "URL",
-                type: "url",
+                type: "string",
                 validation: (rule) =>
-                  rule
-                    .required()
-                    .uri({
-                      allowRelative: true,
-                      scheme: ["https", "http", "mailto"],
-                    })
-                    .error("Links must be relative paths or use https://, http://, or mailto:"),
+                  rule.required().custom((value) => {
+                    if (!value) return "A URL or anchor is required."
+                    if (value.startsWith("#") && /^#[a-zA-Z0-9_-]+$/.test(value)) return true
+                    if (value.startsWith("/") && !value.startsWith("//")) return true
+                    try {
+                      const parsed = new URL(value)
+                      if (
+                        parsed.protocol === "https:" ||
+                        parsed.protocol === "http:" ||
+                        parsed.protocol === "mailto:"
+                      ) {
+                        return true
+                      }
+                    } catch {
+                      // invalid URL
+                    }
+                    return "Links must be relative paths, #anchors, or use https://, http://, or mailto:"
+                  }),
               }),
               defineField({
                 name: "openInNewTab",
@@ -216,6 +228,24 @@ export const portableTextType = defineType({
           type: "array",
           of: [{ type: "string" }],
           validation: (rule) => rule.required().min(2).max(8),
+        }),
+        defineField({
+          name: "columnAlignments",
+          title: "Column Alignments (Optional)",
+          type: "array",
+          of: [
+            {
+              type: "string",
+              options: {
+                list: [
+                  { title: "Left", value: "left" },
+                  { title: "Right", value: "right" },
+                  { title: "Center", value: "center" },
+                ],
+              },
+            },
+          ],
+          description: "Optional per-column text alignment matching header order (e.g., right for numeric shares).",
         }),
         defineField({
           name: "rows",
@@ -489,6 +519,7 @@ export const portableTextType = defineType({
           type: "string",
           options: {
             list: [
+              { title: "Published Research Analysis", value: "published-research-analysis" },
               { title: "Real-World Deployment", value: "production-deployment" },
               { title: "Lab Testing & Benchmark", value: "lab-benchmark" },
               { title: "Simulation Study", value: "simulation" },
@@ -585,6 +616,45 @@ export const portableTextType = defineType({
           return {
             title: title || "Before & After Workflow",
             subtitle: "Workflow Illustration",
+          }
+        },
+      },
+    }),
+
+    // Mathematical Formula / Illustrative Equation Block
+    defineArrayMember({
+      type: "object",
+      name: "mathFormula",
+      title: "Mathematical Expression",
+      description: "Displayed equation or calculation block with tabular numerals and optional scope label.",
+      fields: [
+        defineField({
+          name: "label",
+          title: "Scope Label (Optional)",
+          type: "string",
+          description: "e.g., Hypothetical Mathematical Illustration",
+          validation: (rule) => rule.max(120),
+        }),
+        defineField({
+          name: "expression",
+          title: "Mathematical Expression",
+          type: "string",
+          description: "Displayed expression (supports ^n superscripts, e.g., P(all stages succeed) = 0.95^5 ≈ 77.38%).",
+          validation: (rule) => rule.required().max(260),
+        }),
+        defineField({
+          name: "note",
+          title: "Explanatory Note (Optional)",
+          type: "string",
+          validation: (rule) => rule.max(300),
+        }),
+      ],
+      preview: {
+        select: { title: "expression", subtitle: "label" },
+        prepare({ title, subtitle }) {
+          return {
+            title: title || "Mathematical Expression",
+            subtitle: subtitle || "Formula Block",
           }
         },
       },
