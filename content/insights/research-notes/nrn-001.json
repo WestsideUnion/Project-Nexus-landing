@@ -376,8 +376,7 @@
       "_key": "fig-1-handoff",
       "label": "Figure 1",
       "title": "Agent handoff and clarification diagram",
-      "assetPath": "public/insights/research-notes/nrn-001/handoff.svg",
-      "fallbackAssetPath": "public/insights/research-notes/nrn-001/handoff.png",
+      "assetPath": "public/insights/research-notes/nrn-001/handoff.png",
       "alt": "Three stacked planes show a request, a blue time-zone decision and a calendar invitation, with a return path for clarification.",
       "caption": "Figure 1. Where a scheduling assumption enters the workflow. The blue marker identifies the point at which the system can ask whose local time to use. The return arrow represents clarification. Author’s illustration.",
       "source": "Author’s illustration"
