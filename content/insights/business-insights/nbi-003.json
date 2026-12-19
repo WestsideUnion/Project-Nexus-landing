@@ -1,0 +1,391 @@
+{
+  "schemaVersion": "1.0",
+  "articleId": "NBI-003",
+  "slug": "why-your-team-keeps-answering-the-same-questions",
+  "series": "business-insights",
+  "contentType": "Business Insight",
+  "publication": "Nexus Research",
+  "status": "scheduled",
+  "featured": false,
+  "language": "en-CA",
+  "showAuthorBio": false,
+  "title": "Why Your Team Keeps Answering the Same Questions",
+  "subtitle": "Build a small shared knowledge base before introducing an AI assistant.",
+  "excerpt": "A shared handbook is a useful first step toward AI assistance. Document the ten questions staff ask most often.",
+  "publishedAt": "2027-01-18T09:00:00-05:00",
+  "readingTimeMinutes": 3,
+  "evaluationScopeNote": "Business education; illustrative scenarios",
+  "author": {
+    "id": "author-jacky-ho",
+    "name": "Jacky Ho",
+    "slug": "jacky-ho",
+    "role": "Nexus Research"
+  },
+  "categories": [
+    {
+      "id": "cat-team-knowledge",
+      "title": "Team & Knowledge",
+      "slug": "team-knowledge",
+      "description": "Shared operational knowledge, staff onboarding, and disciplined information boundaries.",
+      "seriesScope": "business-insights"
+    }
+  ],
+  "tags": [
+    "Knowledge sharing",
+    "staff productivity"
+  ],
+  "coverImage": {
+    "assetPath": "public/insights/business-insights/nbi-003/cover.webp",
+    "alt": "Two café employees reading a binder at a counter",
+    "caption": "AI-generated conceptual editorial illustration for Nexus Research."
+  },
+  "seo": {
+    "metaTitle": "Why Your Team Keeps Answering the Same Questions | Nexus Research",
+    "metaDescription": "A shared handbook is a useful first step toward AI assistance. Document the ten questions staff ask most often.",
+    "canonicalUrl": "https://www.nexus-research.tech/insights/business-insights/why-your-team-keeps-answering-the-same-questions"
+  },
+  "references": [
+    {
+      "id": "ref-nbi-003-1",
+      "title": "Generative AI at Work",
+      "authorsOrOrganization": "Brynjolfsson, E., Li, D., Raymond, L",
+      "publicationStatus": "peer-reviewed",
+      "publishedDate": "2025",
+      "citationDetails": "Quarterly Journal of Economics 140(2), 889–942",
+      "url": "https://doi.org/10.1093/qje/qjae044",
+      "doi": "10.1093/qje/qjae044"
+    },
+    {
+      "id": "ref-nbi-003-2",
+      "title": "Principles for Responsible, Trustworthy and Privacy-Protective Generative AI Technologies",
+      "authorsOrOrganization": "Office of the Privacy Commissioner of Canada and Canadian privacy regulators",
+      "publicationStatus": "regulatory",
+      "publishedDate": "2023",
+      "url": "https://www.priv.gc.ca/en/privacy-topics/technology/artificial-intelligence/gd_principles_ai/"
+    }
+  ],
+  "body": [
+    {
+      "_type": "block",
+      "_key": "h2b-nbi-003-2",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nbi-003-1-s1",
+          "text": "The problem",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-003-4",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-003-3-s1",
+          "text": "A new employee joins a shop. During the first week, they ask how to book an appointment, what happens when a customer needs to reschedule and where to find the updated price list. Their supervisor answers each question patiently.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-003-6",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-003-5-s1",
+          "text": "The following week, another employee starts. Everyone gets to have the same conversation again.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-003-8",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-003-7-s1",
+          "text": "Questions are a healthy part of learning a job. Repeatedly searching for information that the business already has is an avoidable part of the workload. The challenge is to make reliable information easy to find even when the most experienced employee is busy.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nbi-003-10",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nbi-003-9-s1",
+          "text": "Collect the questions first",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-003-12",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-003-11-s1",
+          "text": "For one week, ask staff to note recurring questions without recording personal customer details. Group the questions into customer-facing topics and internal procedures. Start with the ten most common ones. A short approved document that staff can trust is more useful than a long folder that nobody knows how to navigate.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "editorialTable",
+      "_key": "table-1-nbi-003",
+      "headers": [
+        "Question",
+        "Approved source",
+        "Person responsible"
+      ],
+      "columnAlignments": [
+        "left",
+        "left",
+        "left"
+      ],
+      "rows": [
+        {
+          "_key": "t1-r1-nbi-003",
+          "cells": [
+            "What are the holiday hours?",
+            "Current schedule",
+            "Manager"
+          ]
+        },
+        {
+          "_key": "t1-r2-nbi-003",
+          "cells": [
+            "Can a booking be moved?",
+            "Current booking policy",
+            "Service lead"
+          ]
+        },
+        {
+          "_key": "t1-r3-nbi-003",
+          "cells": [
+            "Is this item available?",
+            "Inventory record",
+            "Stock lead"
+          ]
+        },
+        {
+          "_key": "t1-r4-nbi-003",
+          "cells": [
+            "How do I open the store?",
+            "Internal opening checklist",
+            "Shift supervisor"
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-003-14",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-003-13-s1",
+          "text": "Give each document a revision date and an owner. If something changes, update the source and remove or clearly mark the old version. Staff should know where to report incorrect information.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nbi-003-16",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nbi-003-15-s1",
+          "text": "Where AI can help",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-003-18",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-003-17-s1",
+          "text": "A business assistant could search approved information and help staff find an answer quickly. It can also draft routine responses. The useful part is the combination of reliable source material and a convenient way to access it. For questions without an approved answer, the system should identify the gap and refer the matter to an appropriate person.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-003-20",
+      "style": "normal",
+      "markDefs": [
+        {
+          "_type": "link",
+          "_key": "p-nbi-003-19-cit1",
+          "href": "#ref-1"
+        }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-003-19-s1",
+          "text": "A 2025 study by Brynjolfsson, Li and Raymond found that a conversational AI assistant improved productivity in a customer-support workforce, with differences across experience and skill levels ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "p-nbi-003-19-s2",
+          "text": "[1]",
+          "marks": [
+            "p-nbi-003-19-cit1"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "p-nbi-003-19-s3",
+          "text": ". This is evidence in one particular work setting. It does not give us a fixed expected improvement for a local shop, but it suggests testing whether an assistant helps employees find and apply existing knowledge.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nbi-003-22",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nbi-003-21-s1",
+          "text": "Make two separate information spaces",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-003-24",
+      "style": "normal",
+      "markDefs": [
+        {
+          "_type": "link",
+          "_key": "p-nbi-003-23-cit1",
+          "href": "#ref-2"
+        }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-003-23-s1",
+          "text": "Customer-facing hours, prices and general policies may be suitable for broad access. Internal information, customer records, staff matters and financial details deserve different access rules. Do not upload everything simply because it exists. Canada's privacy regulators recommend limiting personal information to specified appropriate purposes ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "p-nbi-003-23-s2",
+          "text": "[2]",
+          "marks": [
+            "p-nbi-003-23-cit1"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "p-nbi-003-23-s3",
+          "text": ". Check the privacy obligations and provider settings relevant to your business.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "figureDiagram",
+      "_key": "fig-1-nbi-003",
+      "label": "Figure 1",
+      "title": "Collect questions → Approve answers → Keep them current",
+      "assetPath": "public/insights/business-insights/nbi-003/figure-01.png",
+      "alt": "Collect questions → Approve answers → Keep them current",
+      "caption": "Figure 1. Illustrative workflow; not a measured result or product architecture.",
+      "source": "Illustrative graphic"
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nbi-003-26",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nbi-003-25-s1",
+          "text": "Try it this week",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-003-28",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-003-27-s1",
+          "text": "Write down the top ten questions, prepare approved answers and place them where staff can easily find them. Ask a new employee to test the document. Measure how many questions can be resolved without interrupting another employee, and whether the answers remain correct.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-003-30",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-003-29-s1",
+          "text": "After two weeks, update the questions that still cause confusion. If you add an AI assistant, test it against the same questions, including a few with old or incomplete answers. The assistant should direct the employee to a person when the approved source is missing.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-003-32",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-003-31-s1",
+          "text": "The best result is a team that can spend more time working with customers and less time reconstructing information. A good business gradually learns from its own questions.",
+          "marks": []
+        }
+      ]
+    }
+  ]
+}

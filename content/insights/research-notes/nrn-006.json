@@ -1,0 +1,426 @@
+{
+  "schemaVersion": "1.0",
+  "articleId": "NRN-006",
+  "slug": "human-approval-is-an-engineering-feature",
+  "series": "research-notes",
+  "contentType": "Research Note",
+  "publication": "Nexus Research",
+  "status": "scheduled",
+  "featured": false,
+  "language": "en-CA",
+  "showAuthorBio": false,
+  "title": "Human Approval Is an Engineering Feature",
+  "subtitle": "The most useful place for a person to intervene may be before an action becomes difficult to undo.",
+  "excerpt": "Measure erroneous approvals and review burden alongside speed. Human-factors research distinguishes four functions of automation.",
+  "publishedAt": "2027-01-22T09:00:00-05:00",
+  "readingTimeMinutes": 5,
+  "evidenceBasis": "published-research-analysis",
+  "evaluationScopeNote": "External research analysis; illustrative scenarios",
+  "author": {
+    "id": "author-jacky-ho",
+    "name": "Jacky Ho",
+    "slug": "jacky-ho",
+    "role": "Nexus Research"
+  },
+  "categories": [
+    {
+      "id": "cat-evaluation-safety",
+      "title": "Evaluation & Safety",
+      "slug": "evaluation-safety",
+      "description": "Human oversight, benchmark methodology, and empirical validation beyond demos.",
+      "seriesScope": "research-notes"
+    },
+    {
+      "id": "cat-engineering-reliability",
+      "title": "Engineering Reliability",
+      "slug": "engineering-reliability",
+      "description": "Verification methods, collective reliability, and robust systems engineering practices.",
+      "seriesScope": "research-notes"
+    }
+  ],
+  "tags": [
+    "Human oversight",
+    "automation",
+    "human factors"
+  ],
+  "abstract": "Human oversight is often treated as a temporary compromise on the road to autonomy. Research in human-automation interaction offers a more useful distinction: automation can support sensing, interpretation, decision selection and action at different levels [1]. The question is where human judgement can add value, and whether the person has adequate information and time to intervene.",
+  "researchHighlights": [
+    "Parasuraman, Sheridan and Wickens distinguish four functions that can have different automation levels [1].",
+    "NIST's AI risk framework organizes work around governance, mapping, measurement and management [2].",
+    "A human approval button alone does not establish meaningful oversight.",
+    "Approval quality, workload and reversibility belong in the evaluation."
+  ],
+  "coverImage": {
+    "assetPath": "public/insights/research-notes/nrn-006/cover.webp",
+    "alt": "A hand hovering over a blue button beside optical modules",
+    "caption": "AI-generated conceptual editorial illustration for Nexus Research."
+  },
+  "seo": {
+    "metaTitle": "Human Approval Is an Engineering Feature | Nexus Research",
+    "metaDescription": "Measure erroneous approvals and review burden alongside speed. Human-factors research distinguishes four functions of automation.",
+    "canonicalUrl": "https://www.nexus-research.tech/insights/research-notes/human-approval-is-an-engineering-feature"
+  },
+  "references": [
+    {
+      "id": "ref-nrn-006-1",
+      "title": "A Model for Types and Levels of Human Interaction with Automation",
+      "authorsOrOrganization": "Parasuraman, R., Sheridan, T. B., Wickens, C. D",
+      "publicationStatus": "peer-reviewed",
+      "publishedDate": "2000-05",
+      "citationDetails": "IEEE Transactions on Systems, Man, and Cybernetics Part A, 30(3), 286–297",
+      "url": "https://doi.org/10.1109/3468.844354",
+      "doi": "10.1109/3468.844354",
+      "notes": "Abstract: https://pubmed.ncbi.nlm.nih.gov/11760769/"
+    },
+    {
+      "id": "ref-nrn-006-2",
+      "title": "Artificial Intelligence Risk Management Framework (AI RMF 1.0)",
+      "authorsOrOrganization": "NIST",
+      "publicationStatus": "technical-standard",
+      "publishedDate": "2023-01",
+      "citationDetails": "Technical framework NIST AI 100-1",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "doi": "10.6028/NIST.AI.100-1",
+      "pdfUrl": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf"
+    }
+  ],
+  "body": [
+    {
+      "_type": "technicalCallout",
+      "_key": "callout-limitations-nrn-006",
+      "variant": "warning",
+      "title": "Limitations & Caveats",
+      "body": "Human factors literature and a hypothetical business workflow. This article does not specify proprietary controls or certify a system's safety."
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-006-2",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-006-1-s1",
+          "text": "Technical Context",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-006-4",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-006-3-s1",
+          "text": "There is a moment while buying groceries online when I review my basket. A substitution from one brand of pasta to another probably doesn't bother me. A substitution that changes a dietary ingredient or doubles the price is different. My preferences matter most at the point where the store is about to act.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-006-6",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-006-5-s1",
+          "text": "Automation can make many decisions easier. In a business assistant, looking up an order, suggesting a reply and actually sending a refund are different operations. Each introduces different consequences. It seems strange to assign the same amount of autonomy to all of them simply because the underlying model is capable of describing them.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-006-8",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-006-7-s1",
+          "text": "Problem Formulation and Evaluation Methodology",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-006-10",
+      "style": "normal",
+      "markDefs": [
+        {
+          "_type": "link",
+          "_key": "p-nrn-006-9-cit1",
+          "href": "#ref-1"
+        }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-006-9-s1",
+          "text": "In their 2000 IEEE paper, Parasuraman, Sheridan and Wickens propose a framework for deciding which parts of a human-machine system to automate, and to what extent ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-006-9-s2",
+          "text": "[1]",
+          "marks": [
+            "p-nrn-006-9-cit1"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-006-9-s3",
+          "text": ". They distinguish acquisition of information, analysis, decision selection and implementation. These functions can be automated at separate levels. They discuss how to choose levels based on human performance and other consequences.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-006-12",
+      "style": "normal",
+      "markDefs": [
+        {
+          "_type": "link",
+          "_key": "p-nrn-006-11-cit1",
+          "href": "#ref-2"
+        }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-006-11-s1",
+          "text": "This is a conceptual human-factors model, not a benchmark of today's language models. It offers a vocabulary for examining a new assistant. NIST's AI RMF 1.0 adds a broader risk-management perspective, including documenting and measuring AI-related risks throughout operation ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-006-11-s2",
+          "text": "[2]",
+          "marks": [
+            "p-nrn-006-11-cit1"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-006-11-s3",
+          "text": ".",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-006-14",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-006-13-s1",
+          "text": "Evidence and Engineering Interpretation",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-006-16",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-006-15-s1",
+          "text": "The four-function framework helps separate an assistant that prepares an action from one that executes it. Imagine a refund request for a retail store. Retrieving the transaction could be straightforward. Interpreting an exception to the refund policy might need judgement. Releasing funds creates a separate consequence.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "editorialTable",
+      "_key": "table-1-nrn-006",
+      "headers": [
+        "Proposed activity",
+        "Example decision boundary"
+      ],
+      "columnAlignments": [
+        "left",
+        "left"
+      ],
+      "rows": [
+        {
+          "_key": "t1-r1-nrn-006",
+          "cells": [
+            "Retrieve order",
+            "Authorized lookup"
+          ]
+        },
+        {
+          "_key": "t1-r2-nrn-006",
+          "cells": [
+            "Interpret request",
+            "Draft explanation and identify uncertainty"
+          ]
+        },
+        {
+          "_key": "t1-r3-nrn-006",
+          "cells": [
+            "Select refund",
+            "Present recommendation and supporting record"
+          ]
+        },
+        {
+          "_key": "t1-r4-nrn-006",
+          "cells": [
+            "Execute refund",
+            "Require appropriate authorization when risk warrants"
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-006-18",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-006-17-s1",
+          "text": "The table is my illustrative engineering proposal. It is not a demonstrated Nexus workflow. A useful reviewer needs the actual facts, the reason for the action, its likely impact and a genuine ability to reject or modify the decision. If a person must click approve hundreds of times with no time to inspect anything, the process can become a formality.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-006-20",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-006-19-s1",
+          "text": "A confirmation also needs to refer to the exact action. Suppose a system suggests a refund for $20 and the amount changes before execution. The earlier authorization shouldn't be treated as permission for the changed amount. I would evaluate whether the final action remains consistent with the reviewed proposal.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "figureDiagram",
+      "_key": "fig-1-nrn-006",
+      "label": "Figure 1",
+      "title": "Prepare proposal → Human review → Authorized action",
+      "assetPath": "public/insights/research-notes/nrn-006/figure-01.png",
+      "alt": "Prepare proposal → Human review → Authorized action",
+      "caption": "Figure 1. Illustrative workflow; not a measured result or product architecture.",
+      "source": "Illustrative graphic"
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-006-22",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-006-21-s1",
+          "text": "What I Would Test",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-006-24",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-006-23-s1",
+          "text": "Use a controlled set of synthetic requests of varying complexity. Some fit the policy, some contain incomplete facts, and some have conflicting evidence. Compare manual handling with assisted handling under comparable conditions. Measure verified correct outcomes, incorrect approvals, unnecessary escalations, review time and the number of cases in which a reviewer changes the proposed action.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-006-26",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-006-25-s1",
+          "text": "Test attention under realistic workload. Give reviewers enough context, then vary the amount of information or the order of presentation. Check whether an obviously wrong recommendation is detected. Include the option to abstain or request more information. A reviewer should never be forced to choose between two options when the evidence is insufficient.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-006-28",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-006-27-s1",
+          "text": "An approval can cost time. That may be worthwhile when an action is expensive, sensitive or difficult to reverse. For routine low-impact actions, repetitive approval may be wasteful. Define which actions require oversight through a documented risk assessment and revisit the decision after observing failures.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-006-30",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-006-29-s1",
+          "text": "Limitations and Open Questions",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-006-32",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-006-31-s1",
+          "text": "People can make errors independently and may defer to a confident machine. A trained reviewer and an exhausted employee at the end of a busy shift are very different test conditions. Approval in one setting is not evidence that the same workflow will work everywhere. Some decisions need specialist judgement rather than a general operator.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-006-34",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-006-33-s1",
+          "text": "I am particularly interested in how an interface communicates uncertainty without overwhelming someone. A model can produce an excellent recommendation in seconds. The person deciding whether to act deserves an equally well-designed place to think.",
+          "marks": []
+        }
+      ]
+    }
+  ]
+}

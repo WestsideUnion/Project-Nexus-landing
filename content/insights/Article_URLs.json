@@ -1,0 +1,112 @@
+[
+  {
+    "articleId": "NBI-001",
+    "title": "When Customer Requests Fall Between the Cracks",
+    "series": "Nexus Business Insights",
+    "finalUrl": "https://www.nexus-research.tech/insights/business-insights/when-customer-requests-fall-between-the-cracks",
+    "scheduledPublicationTime": "2026-12-21T09:00:00-05:00",
+    "scheduledDateToronto": "2026-12-21",
+    "scheduledTimeToronto": "09:00",
+    "timezone": "America/Toronto"
+  },
+  {
+    "articleId": "NRN-002",
+    "title": "Local AI vs. Cloud AI: The Real Tradeoffs",
+    "series": "Nexus Research Notes",
+    "finalUrl": "https://www.nexus-research.tech/insights/research-notes/local-ai-vs-cloud-ai-the-real-tradeoffs",
+    "scheduledPublicationTime": "2026-12-23T09:00:00-05:00",
+    "scheduledDateToronto": "2026-12-23",
+    "scheduledTimeToronto": "09:00",
+    "timezone": "America/Toronto"
+  },
+  {
+    "articleId": "NRN-003",
+    "title": "Physical AI Needs More Than a Sensor Reading",
+    "series": "Nexus Research Notes",
+    "finalUrl": "https://www.nexus-research.tech/insights/research-notes/physical-ai-needs-more-than-a-sensor-reading",
+    "scheduledPublicationTime": "2026-12-30T09:00:00-05:00",
+    "scheduledDateToronto": "2026-12-30",
+    "scheduledTimeToronto": "09:00",
+    "timezone": "America/Toronto"
+  },
+  {
+    "articleId": "NBI-002",
+    "title": "A Warning Is Only Useful If Someone Knows What to Do",
+    "series": "Nexus Business Insights",
+    "finalUrl": "https://www.nexus-research.tech/insights/business-insights/a-warning-is-only-useful-if-someone-knows-what-to-do",
+    "scheduledPublicationTime": "2027-01-04T09:00:00-05:00",
+    "scheduledDateToronto": "2027-01-04",
+    "scheduledTimeToronto": "09:00",
+    "timezone": "America/Toronto"
+  },
+  {
+    "articleId": "NRN-004",
+    "title": "Robots in the Real World: Autonomy vs. Reliability",
+    "series": "Nexus Research Notes",
+    "finalUrl": "https://www.nexus-research.tech/insights/research-notes/robots-in-the-real-world-autonomy-vs-reliability",
+    "scheduledPublicationTime": "2027-01-08T09:00:00-05:00",
+    "scheduledDateToronto": "2027-01-08",
+    "scheduledTimeToronto": "09:00",
+    "timezone": "America/Toronto"
+  },
+  {
+    "articleId": "NRN-005",
+    "title": "What Should Business AI Remember—and Forget?",
+    "series": "Nexus Research Notes",
+    "finalUrl": "https://www.nexus-research.tech/insights/research-notes/what-should-business-ai-remember-and-forget",
+    "scheduledPublicationTime": "2027-01-15T09:00:00-05:00",
+    "scheduledDateToronto": "2027-01-15",
+    "scheduledTimeToronto": "09:00",
+    "timezone": "America/Toronto"
+  },
+  {
+    "articleId": "NBI-003",
+    "title": "Why Your Team Keeps Answering the Same Questions",
+    "series": "Nexus Business Insights",
+    "finalUrl": "https://www.nexus-research.tech/insights/business-insights/why-your-team-keeps-answering-the-same-questions",
+    "scheduledPublicationTime": "2027-01-18T09:00:00-05:00",
+    "scheduledDateToronto": "2027-01-18",
+    "scheduledTimeToronto": "09:00",
+    "timezone": "America/Toronto"
+  },
+  {
+    "articleId": "NRN-006",
+    "title": "Human Approval Is an Engineering Feature",
+    "series": "Nexus Research Notes",
+    "finalUrl": "https://www.nexus-research.tech/insights/research-notes/human-approval-is-an-engineering-feature",
+    "scheduledPublicationTime": "2027-01-22T09:00:00-05:00",
+    "scheduledDateToronto": "2027-01-22",
+    "scheduledTimeToronto": "09:00",
+    "timezone": "America/Toronto"
+  },
+  {
+    "articleId": "NRN-007",
+    "title": "Beyond the Demo: How Do We Know an AI System Actually Works?",
+    "series": "Nexus Research Notes",
+    "finalUrl": "https://www.nexus-research.tech/insights/research-notes/beyond-the-demo-how-do-we-know-an-ai-system-actually-works",
+    "scheduledPublicationTime": "2027-01-27T09:00:00-05:00",
+    "scheduledDateToronto": "2027-01-27",
+    "scheduledTimeToronto": "09:00",
+    "timezone": "America/Toronto"
+  },
+  {
+    "articleId": "NBI-004",
+    "title": "Is AI Really Saving Your Business Time?",
+    "series": "Nexus Business Insights",
+    "finalUrl": "https://www.nexus-research.tech/insights/business-insights/is-ai-really-saving-your-business-time",
+    "scheduledPublicationTime": "2027-01-30T09:00:00-05:00",
+    "scheduledDateToronto": "2027-01-30",
+    "scheduledTimeToronto": "09:00",
+    "timezone": "America/Toronto"
+  },
+  {
+    "articleId": "NRN-008",
+    "title": "Build vs. Buy: The Hidden Costs of AI Infrastructure",
+    "series": "Nexus Research Notes",
+    "finalUrl": "https://www.nexus-research.tech/insights/research-notes/build-vs-buy-the-hidden-costs-of-ai-infrastructure",
+    "scheduledPublicationTime": "2027-01-31T09:00:00-05:00",
+    "scheduledDateToronto": "2027-01-31",
+    "scheduledTimeToronto": "09:00",
+    "timezone": "America/Toronto"
+  }
+]

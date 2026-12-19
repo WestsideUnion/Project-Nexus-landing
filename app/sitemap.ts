@@ -3,6 +3,8 @@ import { INDUSTRIES_DATA } from "@/lib/site-data"
 import { getPublishedArticleSlugs } from "@/sanity/lib/fetch"
 import { getArticlePath } from "@/sanity/env"
 
+export const revalidate = 60
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = (
     process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.nexus-research.tech"

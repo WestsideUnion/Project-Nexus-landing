@@ -3,6 +3,8 @@ import { getArticlePath, getSeriesMeta, type InsightsSeriesSlug } from "@/sanity
 import { getArticles } from "@/sanity/lib/fetch"
 import { urlForOgImage } from "@/sanity/lib/image"
 
+export const revalidate = 60
+
 function escapeXml(value: string): string {
   return value
     .replace(/&/g, "&amp;")

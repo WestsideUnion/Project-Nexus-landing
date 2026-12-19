@@ -1,0 +1,518 @@
+{
+  "schemaVersion": "1.0",
+  "articleId": "NRN-004",
+  "slug": "robots-in-the-real-world-autonomy-vs-reliability",
+  "series": "research-notes",
+  "contentType": "Research Note",
+  "publication": "Nexus Research",
+  "status": "scheduled",
+  "featured": false,
+  "language": "en-CA",
+  "showAuthorBio": false,
+  "title": "Robots in the Real World: Autonomy vs. Reliability",
+  "subtitle": "A robot that stops at the right time may be doing exactly what we asked it to do.",
+  "excerpt": "Measure recovery, safe stops and intervention effort alongside task completion. The DARPA Robotics Challenge Finals tested eight physical tasks with human supervision.",
+  "publishedAt": "2027-01-08T09:00:00-05:00",
+  "readingTimeMinutes": 5,
+  "evidenceBasis": "published-research-analysis",
+  "evaluationScopeNote": "External research analysis; illustrative scenarios",
+  "author": {
+    "id": "author-jacky-ho",
+    "name": "Jacky Ho",
+    "slug": "jacky-ho",
+    "role": "Nexus Research"
+  },
+  "categories": [
+    {
+      "id": "cat-physical-ai-robotics",
+      "title": "Physical AI & Robotics",
+      "slug": "physical-ai-robotics",
+      "description": "Sensor fusion, embodied perception, and reliability in real-world robotic systems.",
+      "seriesScope": "research-notes"
+    },
+    {
+      "id": "cat-engineering-reliability",
+      "title": "Engineering Reliability",
+      "slug": "engineering-reliability",
+      "description": "Verification methods, collective reliability, and robust systems engineering practices.",
+      "seriesScope": "research-notes"
+    }
+  ],
+  "tags": [
+    "Robotics",
+    "autonomy",
+    "reliability"
+  ],
+  "abstract": "Physical tasks require perception, movement and recovery under changing conditions. The DARPA Robotics Challenge Finals provide a historical example of evaluating human-supervised robots under constrained communication. This note examines what repeatability, fallback behaviours and intervention metrics reveal about useful autonomy.",
+  "researchHighlights": [
+    "The 2015 DRC Finals challenged robots with eight physical disaster-response tasks [1].",
+    "Communication degradation encouraged supervised autonomy [1].",
+    "A competition is a structured trial, not routine field deployment.",
+    "Completion, recovery time and intervention demand measure different aspects of reliability."
+  ],
+  "coverImage": {
+    "assetPath": "public/insights/research-notes/nrn-004/cover.webp",
+    "alt": "White conceptual mobile robot beside a step",
+    "caption": "AI-generated conceptual editorial illustration for Nexus Research."
+  },
+  "seo": {
+    "metaTitle": "Robots in the Real World: Autonomy vs. Reliability | Nexus Research",
+    "metaDescription": "Measure recovery, safe stops and intervention effort alongside task completion. The DARPA Robotics Challenge Finals tested eight physical tasks with human supervision.",
+    "canonicalUrl": "https://www.nexus-research.tech/insights/research-notes/robots-in-the-real-world-autonomy-vs-reliability"
+  },
+  "references": [
+    {
+      "id": "ref-nrn-004-1",
+      "title": "The DARPA Robotics Challenge Finals: Results and Perspectives",
+      "authorsOrOrganization": "Krotkov, E., Hackett, D., Jackel, L., Perschbacher, M., Pippine, J., Strauss, J., Pratt, G., Orlowski, C",
+      "publicationStatus": "peer-reviewed",
+      "publishedDate": "2017",
+      "citationDetails": "Journal of Field Robotics 34(2), 229–240",
+      "url": "https://doi.org/10.1002/rob.21683",
+      "doi": "10.1002/rob.21683"
+    },
+    {
+      "id": "ref-nrn-004-2",
+      "title": "DARPA Robotics Challenge (DRC)",
+      "authorsOrOrganization": "DARPA",
+      "publicationStatus": "technical-doc",
+      "citationDetails": "Official programme description",
+      "url": "https://www.darpa.mil/research/programs/darpa-robotics-challenge-a"
+    }
+  ],
+  "body": [
+    {
+      "_type": "technicalCallout",
+      "_key": "callout-limitations-nrn-004",
+      "variant": "warning",
+      "title": "Limitations & Caveats",
+      "body": "Historical physical competition evidence and proposed evaluation measures. No commercial robot capability or safety certification is implied."
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-004-2",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-004-1-s1",
+          "text": "Technical Context",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-004-4",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-004-3-s1",
+          "text": "A grocery cart with one stubborn wheel can make a perfectly ordinary shopping trip feel like a robotics experiment. The direction I want to go is clear. The wheel has other plans.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-004-6",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-004-5-s1",
+          "text": "A mobile robot faces a similar difference between intention and execution. A command to follow a route is incomplete unless the machine can tell whether the route is traversable, whether the environment changed and whether it has enough power and traction to complete the job. The plan is a representation. The wheels, people, floor and surrounding objects belong to the physical world.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-004-8",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-004-7-s1",
+          "text": "Autonomy describes the degree to which a system can act without continuous direction. Reliability describes whether it carries out its intended function consistently under defined conditions. A machine might be highly autonomous and unreliable. Another might need occasional supervision but accomplish the useful work with predictable results.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-004-10",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-004-9-s1",
+          "text": "Problem Formulation and Evaluation Methodology",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-004-12",
+      "style": "normal",
+      "markDefs": [
+        {
+          "_type": "link",
+          "_key": "p-nrn-004-11-cit1",
+          "href": "#ref-1"
+        },
+        {
+          "_type": "link",
+          "_key": "p-nrn-004-11-cit2",
+          "href": "#ref-2"
+        }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-004-11-s1",
+          "text": "Krotkov and colleagues' official account of the DARPA Robotics Challenge Finals documents a 2015 event designed to evaluate robot capabilities for disaster response ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-004-11-s2",
+          "text": "[1]",
+          "marks": [
+            "p-nrn-004-11-cit1"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-004-11-s3",
+          "text": ". The challenge included activities such as moving through doors, working with valves and navigating obstacles and stairs. Operators supervised the robots. The communication channel was deliberately constrained to test operation when continuous remote guidance was difficult. DARPA's official programme description stresses human-supervised technology ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-004-11-s4",
+          "text": "[2]",
+          "marks": [
+            "p-nrn-004-11-cit2"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-004-11-s5",
+          "text": ".",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-004-14",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-004-13-s1",
+          "text": "The tasks test more than an isolated motor or a perception algorithm. A robot has to combine decisions, physical interaction, changes in its environment and operator input. A task score can reveal progress, but observing a failed attempt offers information about how the machine and its supervisors work together.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-004-16",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-004-15-s1",
+          "text": "Reported Metrics and Evidence Boundary",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "editorialTable",
+      "_key": "table-1-nrn-004",
+      "headers": [
+        "Study detail",
+        "Reported condition"
+      ],
+      "columnAlignments": [
+        "left",
+        "left"
+      ],
+      "rows": [
+        {
+          "_key": "t1-r1-nrn-004",
+          "cells": [
+            "Event",
+            "DRC Finals, June 2015"
+          ]
+        },
+        {
+          "_key": "t1-r2-nrn-004",
+          "cells": [
+            "Physical tasks",
+            "8"
+          ]
+        },
+        {
+          "_key": "t1-r3-nrn-004",
+          "cells": [
+            "Operator arrangement",
+            "Human supervision"
+          ]
+        },
+        {
+          "_key": "t1-r4-nrn-004",
+          "cells": [
+            "Evaluation environment",
+            "Structured competition with deliberately constrained communications"
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-004-18",
+      "style": "normal",
+      "markDefs": [
+        {
+          "_type": "link",
+          "_key": "p-nrn-004-17-cit1",
+          "href": "#ref-1"
+        }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-004-17-s1",
+          "text": "The study reports strengths and weaknesses observed in competition ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-004-17-s2",
+          "text": "[1]",
+          "marks": [
+            "p-nrn-004-17-cit1"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-004-17-s3",
+          "text": ". Twenty-three teams actually competed on a course with eight tasks. The official account also describes informal pre-event trials in which a person completed the course in about two minutes, around twenty times faster than the winning team. That comparison is informal, not a matched human-versus-robot benchmark. The authors identify both operator situational awareness and the physical execution of tasks as contributors to the slow operation. It does not measure reliability in a retail shop. Robots, environments and criteria have changed since 2015; the paper's value here is in its evaluation design.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h3b-nrn-004-20",
+      "style": "h3",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h3-nrn-004-19-s1",
+          "text": "Engineering interpretation",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-004-22",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-004-21-s1",
+          "text": "Suppose an indoor robot makes 100 hypothetical journeys. It completes 85 without assistance, completes 12 after a staff intervention and abandons three safely. We can describe this trial as 97% completion and 85% unassisted completion. Those numbers have different meanings. A manager might still be spending too much time helping it.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "editorialTable",
+      "_key": "table-2-nrn-004",
+      "headers": [
+        "Illustrative metric",
+        "Result"
+      ],
+      "columnAlignments": [
+        "left",
+        "right"
+      ],
+      "rows": [
+        {
+          "_key": "t2-r1-nrn-004",
+          "cells": [
+            "Complete, unassisted",
+            "85/100"
+          ]
+        },
+        {
+          "_key": "t2-r2-nrn-004",
+          "cells": [
+            "Complete, assisted",
+            "12/100"
+          ]
+        },
+        {
+          "_key": "t2-r3-nrn-004",
+          "cells": [
+            "Safely abandoned",
+            "3/100"
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-004-24",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-004-23-s1",
+          "text": "Even those figures leave questions. Was there one intervention lasting a second or a person spending several minutes retrieving a stranded machine? How many times did it narrowly avoid an unsafe situation? Did it stop whenever its view was obstructed?",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-004-26",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-004-25-s1",
+          "text": "A machine that reports uncertainty and waits may be doing the right thing. A stop counts differently from a collision. We need an evaluation that records the outcome and the reason.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "figureDiagram",
+      "_key": "fig-1-nrn-004",
+      "label": "Figure 1",
+      "title": "Plan movement → Test conditions → Complete or safely stop",
+      "assetPath": "public/insights/research-notes/nrn-004/figure-01.png",
+      "alt": "Plan movement → Test conditions → Complete or safely stop",
+      "caption": "Figure 1. Illustrative workflow; not a measured result or product architecture.",
+      "source": "Illustrative graphic"
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-004-28",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-004-27-s1",
+          "text": "What I Would Test",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-004-30",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-004-29-s1",
+          "text": "Begin with a bounded environment and a narrow task. Establish safe operation and appropriate physical safety review before any trial with the public. During controlled tests, vary floor transitions, obstruction placement, illumination, network quality and starting battery state. Include repeated attempts under the same conditions and attempts with unexpected but permitted changes. Record task completion, interventions per journey, downtime, recovery time and incidents separately.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-004-32",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-004-31-s1",
+          "text": "An intervention log can tell us what to improve. The robot may need better sensing at a reflective surface, a clearer route when an obstacle appears, or a safer way to act when its connection drops. Precisely recording how a test ended helps avoid trying to solve every problem with a bigger model.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-004-34",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-004-33-s1",
+          "text": "I would also evaluate the human interface. If the operator receives a vague message that something went wrong, the burden shifts back to them. A useful message should identify the obstacle or uncertainty, the current safely stopped state and the action a person can take. The supervisor needs enough information to make a decision.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-004-36",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-004-35-s1",
+          "text": "Limitations and Open Questions",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-004-38",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-004-37-s1",
+          "text": "A competition with designed tasks cannot capture every condition of daily operation. Testing many journeys still cannot prove safety. Risks near people require specialist evaluation and appropriate standards. Network interruption, sensor confusion and physical wear may interact, and maintaining hardware takes time.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-004-40",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-004-39-s1",
+          "text": "What I want to know is how often a machine can recover without adding new risks or asking a busy person to solve another problem. The further we move from the laboratory, the more useful that question becomes.",
+          "marks": []
+        }
+      ]
+    }
+  ]
+}

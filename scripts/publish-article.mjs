@@ -231,10 +231,14 @@ async function run() {
       canonicalUrl: spec.seo?.canonicalUrl,
     },
     editorialWorkflow: {
-      workflowStage: "ready-for-distribution",
+      workflowStage:
+        spec.status === "scheduled"
+          ? "founder-approved"
+          : "ready-for-distribution",
       origin: "human-editor",
+      targetPublishDate: spec.publishedAt ? spec.publishedAt.slice(0, 10) : undefined,
       approvedBy: "Jacky Ho",
-      approvedAt: spec.publishedAt,
+      approvedAt: spec.approvedAt || new Date().toISOString(),
     },
   }
 

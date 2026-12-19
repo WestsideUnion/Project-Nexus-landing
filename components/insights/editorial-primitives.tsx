@@ -267,7 +267,23 @@ export function ReferencesBibliography({
                     .join(" · ")}
                 </div>
                 {ref.notes && (
-                  <p className="text-xs text-black/60 leading-relaxed">{ref.notes}</p>
+                  <p className="text-xs text-black/60 leading-relaxed">
+                    {ref.notes.split(/(https?:\/\/[^\s·]+)/g).map((part, pIdx) =>
+                      /^https?:\/\//.test(part) ? (
+                        <a
+                          key={pIdx}
+                          href={part}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-nx-accent hover:underline underline-offset-4 break-all"
+                        >
+                          {part}
+                        </a>
+                      ) : (
+                        <React.Fragment key={pIdx}>{part}</React.Fragment>
+                      )
+                    )}
+                  </p>
                 )}
                 {(ref.url || doiHref || arxivHref || ref.pdfUrl) && (
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-xs">

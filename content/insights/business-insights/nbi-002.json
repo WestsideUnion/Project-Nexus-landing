@@ -1,0 +1,415 @@
+{
+  "schemaVersion": "1.0",
+  "articleId": "NBI-002",
+  "slug": "a-warning-is-only-useful-if-someone-knows-what-to-do",
+  "series": "business-insights",
+  "contentType": "Business Insight",
+  "publication": "Nexus Research",
+  "status": "scheduled",
+  "featured": false,
+  "language": "en-CA",
+  "showAuthorBio": false,
+  "title": "A Warning Is Only Useful If Someone Knows What to Do",
+  "subtitle": "Turn operational notifications into small, clearly owned tasks.",
+  "excerpt": "Start with one issue and a clear response process. Choose who responds, what they do and how the task closes.",
+  "publishedAt": "2027-01-04T09:00:00-05:00",
+  "readingTimeMinutes": 3,
+  "evaluationScopeNote": "Business education; illustrative scenarios",
+  "author": {
+    "id": "author-jacky-ho",
+    "name": "Jacky Ho",
+    "slug": "jacky-ho",
+    "role": "Nexus Research"
+  },
+  "categories": [
+    {
+      "id": "cat-customer-operations",
+      "title": "Customer Operations",
+      "slug": "customer-operations",
+      "description": "Response workflows, enquiry ownership, and practical alert design for service businesses.",
+      "seriesScope": "business-insights"
+    }
+  ],
+  "tags": [
+    "Operations",
+    "business alerts"
+  ],
+  "coverImage": {
+    "assetPath": "public/insights/business-insights/nbi-002/cover.webp",
+    "alt": "Café counter with a tablet and small blue indicator",
+    "caption": "AI-generated conceptual editorial illustration for Nexus Research."
+  },
+  "seo": {
+    "metaTitle": "A Warning Is Only Useful If Someone Knows What to Do | Nexus Research",
+    "metaDescription": "Start with one issue and a clear response process. Choose who responds, what they do and how the task closes.",
+    "canonicalUrl": "https://www.nexus-research.tech/insights/business-insights/a-warning-is-only-useful-if-someone-knows-what-to-do"
+  },
+  "references": [
+    {
+      "id": "ref-nbi-002-1",
+      "title": "Outdoor Siren Systems: A Review of Technology, Usage, and Public Response During Emergencies",
+      "authorsOrOrganization": "NIST",
+      "publicationStatus": "technical-doc",
+      "publishedDate": "2017",
+      "citationDetails": "NIST Technical Note 1950",
+      "url": "https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.1950.pdf",
+      "pdfUrl": "https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.1950.pdf"
+    },
+    {
+      "id": "ref-nbi-002-2",
+      "title": "Principles for Responsible, Trustworthy and Privacy-Protective Generative AI Technologies",
+      "authorsOrOrganization": "Office of the Privacy Commissioner of Canada",
+      "publicationStatus": "regulatory",
+      "url": "https://www.priv.gc.ca/en/privacy-topics/technology/artificial-intelligence/gd_principles_ai/"
+    }
+  ],
+  "body": [
+    {
+      "_type": "block",
+      "_key": "h2b-nbi-002-2",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nbi-002-1-s1",
+          "text": "The problem",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-002-4",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-002-3-s1",
+          "text": "Imagine a restaurant during the dinner rush. A table has been cleared by the departing customers, but nobody has wiped it down yet. New guests are waiting. The server assumes someone else is preparing the table. An alert could help, provided somebody knows who is supposed to respond.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-002-6",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-002-5-s1",
+          "text": "Now imagine receiving a message every time someone walks past the table. By the twentieth notification, the team has learned to ignore the messages.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-002-8",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-002-7-s1",
+          "text": "Small businesses need useful information at the right time. More information can create work of its own.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nbi-002-10",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nbi-002-9-s1",
+          "text": "Design the action before adding the alert",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-002-12",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-002-11-s1",
+          "text": "Before connecting cameras, booking software or other information sources, choose one simple problem that staff want to notice sooner. For example, an unattended enquiry at a salon, a low-stock item at a retail shop, or an available table that still needs preparation.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-002-14",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-002-13-s1",
+          "text": "Ask what action should follow, and which team member will own it. Define the conditions under which the alert is genuinely useful. One notification to a responsible person can be more useful than five notifications to an entire team.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "editorialTable",
+      "_key": "table-1-nbi-002",
+      "headers": [
+        "Event",
+        "Owner",
+        "Next action",
+        "Close when"
+      ],
+      "columnAlignments": [
+        "left",
+        "left",
+        "left",
+        "left"
+      ],
+      "rows": [
+        {
+          "_key": "t1-r1-nbi-002",
+          "cells": [
+            "Table may need cleaning",
+            "Assigned floor staff",
+            "Inspect and clean if needed",
+            "Table ready"
+          ]
+        },
+        {
+          "_key": "t1-r2-nbi-002",
+          "cells": [
+            "Enquiry overdue",
+            "Shift lead",
+            "Check and assign",
+            "Useful reply sent"
+          ]
+        },
+        {
+          "_key": "t1-r3-nbi-002",
+          "cells": [
+            "Stock appears low",
+            "Inventory lead",
+            "Confirm stock count",
+            "Order or update stock record"
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-002-16",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-002-15-s1",
+          "text": "These are illustrative workflows. They should be adapted to staffing arrangements and current tools.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nbi-002-18",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nbi-002-17-s1",
+          "text": "Where AI can help",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-002-20",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-002-19-s1",
+          "text": "Signals from a system may indicate a potential issue. Automated monitoring can organize those signals and route them to the person who can act. Confidence and context matter. An empty table might be ready, or it might not. A person can inspect the situation before marking the task complete.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-002-22",
+      "style": "normal",
+      "markDefs": [
+        {
+          "_type": "link",
+          "_key": "p-nbi-002-21-cit1",
+          "href": "#ref-1"
+        }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-002-21-s1",
+          "text": "A NIST technical review on alarms discusses how response and trust are affected when alerts frequently occur without a real issue or fail to occur when needed ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "p-nbi-002-21-s2",
+          "text": "[1]",
+          "marks": [
+            "p-nbi-002-21-cit1"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "p-nbi-002-21-s3",
+          "text": ". The report is about emergency sirens, not restaurants. The practical lesson I draw is to measure useful and unnecessary notifications in the conditions of our own business.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nbi-002-24",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nbi-002-23-s1",
+          "text": "A one-week notification review",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-002-26",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-002-25-s1",
+          "text": "Imagine a café receives 40 notifications over a week. Staff confirm that 28 correspond to actual tasks, eight are unnecessary and four cannot be checked from available information. These are example figures only. A count of 40 alerts shows activity. A count of 28 confirmed tasks shows something closer to utility. It still doesn't tell us how many genuine events were missed.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-002-28",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-002-27-s1",
+          "text": "Track missed tasks by periodic independent checks and record how long it took someone to act. Talk to staff about interruptions. If an alert never produces an action, investigate why before introducing another one. If useful notifications arrive at the wrong person, correct the assignment.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-002-30",
+      "style": "normal",
+      "markDefs": [
+        {
+          "_type": "link",
+          "_key": "p-nbi-002-29-cit1",
+          "href": "#ref-2"
+        }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-002-29-s1",
+          "text": "When cameras or personal information are involved, consider less intrusive signals first, document why the information is needed and consult appropriate privacy guidance before implementation ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "p-nbi-002-29-s2",
+          "text": "[2]",
+          "marks": [
+            "p-nbi-002-29-cit1"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "p-nbi-002-29-s3",
+          "text": ". Avoid using staff or customer monitoring as a shortcut around good process design.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "figureDiagram",
+      "_key": "fig-1-nbi-002",
+      "label": "Figure 1",
+      "title": "Notice issue → Assign an action → Confirm completion",
+      "assetPath": "public/insights/business-insights/nbi-002/figure-01.png",
+      "alt": "Notice issue → Assign an action → Confirm completion",
+      "caption": "Figure 1. Illustrative workflow; not a measured result or product architecture.",
+      "source": "Illustrative graphic"
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nbi-002-32",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nbi-002-31-s1",
+          "text": "Try it this week",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-002-34",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-002-33-s1",
+          "text": "Pick one recurring issue. Write a short rule describing what needs attention, who is responsible, what they should do and when the task closes. Try the process manually during one shift. Ask staff whether it helps, then decide if technology can reduce the checking or coordination effort.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-002-36",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-002-35-s1",
+          "text": "Good automation makes the next useful action easier to see. A notification without an owner is just another thing making noise in an already busy room.",
+          "marks": []
+        }
+      ]
+    }
+  ]
+}

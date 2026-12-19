@@ -4,6 +4,8 @@ import { draftMode } from "next/headers"
 import { getArticles, getCategories } from "@/sanity/lib/fetch"
 import { InsightsHubView } from "@/components/insights/insights-hub-view"
 
+export const revalidate = 60
+
 export const metadata: Metadata = {
   title: "Nexus Insights | Research Notes & Business Insights",
   description:

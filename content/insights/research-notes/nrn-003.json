@@ -1,0 +1,544 @@
+{
+  "schemaVersion": "1.0",
+  "articleId": "NRN-003",
+  "slug": "physical-ai-needs-more-than-a-sensor-reading",
+  "series": "research-notes",
+  "contentType": "Research Note",
+  "publication": "Nexus Research",
+  "status": "scheduled",
+  "featured": false,
+  "language": "en-CA",
+  "showAuthorBio": false,
+  "title": "Physical AI Needs More Than a Sensor Reading",
+  "subtitle": "Seeing a signal is only the beginning of understanding what is happening.",
+  "excerpt": "Evaluate missing and stale inputs before trusting a fused estimate. MetaBEV tested six corruption types and two missing-sensor conditions on nuScenes.",
+  "publishedAt": "2026-12-30T09:00:00-05:00",
+  "readingTimeMinutes": 5,
+  "evidenceBasis": "published-research-analysis",
+  "evaluationScopeNote": "External research analysis; illustrative scenarios",
+  "author": {
+    "id": "author-jacky-ho",
+    "name": "Jacky Ho",
+    "slug": "jacky-ho",
+    "role": "Nexus Research"
+  },
+  "categories": [
+    {
+      "id": "cat-physical-ai-robotics",
+      "title": "Physical AI & Robotics",
+      "slug": "physical-ai-robotics",
+      "description": "Sensor fusion, embodied perception, and reliability in real-world robotic systems.",
+      "seriesScope": "research-notes"
+    },
+    {
+      "id": "cat-engineering-reliability",
+      "title": "Engineering Reliability",
+      "slug": "engineering-reliability",
+      "description": "Verification methods, collective reliability, and robust systems engineering practices.",
+      "seriesScope": "research-notes"
+    }
+  ],
+  "tags": [
+    "Sensor fusion",
+    "physical AI",
+    "uncertainty"
+  ],
+  "abstract": "Physical AI connects computation to a changing environment. Measurements are incomplete and may disagree. Research into multisensor fusion and robust vehicle perception illustrates why combining signals requires explicit attention to failures, uncertainty and the time at which each reading was made.",
+  "researchHighlights": [
+    "Hall and Llinas describe multisensor fusion across applications including equipment monitoring and smart buildings [1].",
+    "MetaBEV investigates six forms of sensor corruption and two complete sensor-absence conditions on the nuScenes dataset [2].",
+    "Two agreeing sensors may share the same blind spot.",
+    "A useful system needs an observable response to missing or stale evidence."
+  ],
+  "coverImage": {
+    "assetPath": "public/insights/research-notes/nrn-003/cover.webp",
+    "alt": "Two optical sensors illuminating a glass cube",
+    "caption": "AI-generated conceptual editorial illustration for Nexus Research."
+  },
+  "seo": {
+    "metaTitle": "Physical AI Needs More Than a Sensor Reading | Nexus Research",
+    "metaDescription": "Evaluate missing and stale inputs before trusting a fused estimate. MetaBEV tested six corruption types and two missing-sensor conditions on nuScenes.",
+    "canonicalUrl": "https://www.nexus-research.tech/insights/research-notes/physical-ai-needs-more-than-a-sensor-reading"
+  },
+  "references": [
+    {
+      "id": "ref-nrn-003-1",
+      "title": "An Introduction to Multisensor Data Fusion",
+      "authorsOrOrganization": "Hall, D. L., Llinas, J",
+      "publicationStatus": "peer-reviewed",
+      "publishedDate": "1997-01",
+      "citationDetails": "Proceedings of the IEEE, 85(1)",
+      "url": "https://ieeexplore.ieee.org/document/554205/"
+    },
+    {
+      "id": "ref-nrn-003-2",
+      "title": "MetaBEV: Solving Sensor Failures for 3D Detection and Map Segmentation",
+      "authorsOrOrganization": "Ge, et al",
+      "publicationStatus": "peer-reviewed",
+      "publishedDate": "2023",
+      "citationDetails": "ICCV 2023, peer-reviewed conference paper",
+      "url": "https://openaccess.thecvf.com/content/ICCV2023/papers/Ge_MetaBEV_Solving_Sensor_Failures_for_3D_Detection_and_Map_Segmentation_ICCV_2023_paper.pdf",
+      "doi": "10.1109/ICCV51070.2023.00801",
+      "pdfUrl": "https://openaccess.thecvf.com/content/ICCV2023/papers/Ge_MetaBEV_Solving_Sensor_Failures_for_3D_Detection_and_Map_Segmentation_ICCV_2023_paper.pdf"
+    }
+  ],
+  "body": [
+    {
+      "_type": "technicalCallout",
+      "_key": "callout-limitations-nrn-003",
+      "variant": "warning",
+      "title": "Limitations & Caveats",
+      "body": "The cited perception work is dataset-based evaluation. The café example and decisions are illustrative; they are not measured Nexus results or deployment claims."
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-003-2",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-003-1-s1",
+          "text": "Technical Context",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-003-4",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-003-3-s1",
+          "text": "A pot of water begins to make noise, steam rises and the lid starts rattling. Depending on where I'm standing, I may hear it before I see it. If somebody turns on the kitchen extractor, the sound is less useful. If I move the lid, the visual evidence changes. I still have to decide what to do.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-003-6",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-003-5-s1",
+          "text": "Machines encounter a comparable problem. A camera measures light, a microphone picks up pressure changes and a range sensor estimates distance. None of them directly measures concepts like a customer waiting for assistance or a completed task. That interpretation requires context.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-003-8",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-003-7-s1",
+          "text": "A measurement can be accurate while the conclusion drawn from it is wrong. A door opening is a real event. It doesn't necessarily mean someone entered. The person may be holding it open, or the wind may have moved it.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-003-10",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-003-9-s1",
+          "text": "Problem Formulation and Evaluation Methodology",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-003-12",
+      "style": "normal",
+      "markDefs": [
+        {
+          "_type": "link",
+          "_key": "p-nrn-003-11-cit1",
+          "href": "#ref-1"
+        }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-003-11-s1",
+          "text": "Hall and Llinas' foundational 1997 article discusses combining information from multiple sources to obtain a more useful estimate of the world ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-003-11-s2",
+          "text": "[1]",
+          "marks": [
+            "p-nrn-003-11-cit1"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-003-11-s3",
+          "text": ". Today the same problem appears in systems using learned representations, especially when devices fail or conditions change.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-003-14",
+      "style": "normal",
+      "markDefs": [
+        {
+          "_type": "link",
+          "_key": "p-nrn-003-13-cit1",
+          "href": "#ref-2"
+        }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-003-13-s1",
+          "text": "MetaBEV, presented at ICCV 2023, is a useful concrete study ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-003-13-s2",
+          "text": "[2]",
+          "marks": [
+            "p-nrn-003-13-cit1"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-003-13-s3",
+          "text": ". It investigates camera and LiDAR inputs for object detection and map segmentation in a bird's-eye coordinate representation. A common coordinate frame makes it possible to combine observations about the same physical space. The framework is evaluated using nuScenes and experiments that corrupt or remove one or more sensor modalities. The authors compare behaviour under normal and degraded inputs to existing fusion methods.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-003-16",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-003-15-s1",
+          "text": "The interesting question is how a system responds when information that usually helps it is no longer available. An average detection score with every sensor present says little about that condition.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-003-18",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-003-17-s1",
+          "text": "Reported Metrics and Evidence Boundary",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-003-20",
+      "style": "normal",
+      "markDefs": [
+        {
+          "_type": "link",
+          "_key": "p-nrn-003-19-cit1",
+          "href": "#ref-2"
+        }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-003-19-s1",
+          "text": "MetaBEV examines six corruption types and two missing-modality cases. Its evaluation considers detection and segmentation quality separately. The authors report improved robustness compared with baseline fusion systems in the sensor-absence experiments ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-003-19-s2",
+          "text": "[2]",
+          "marks": [
+            "p-nrn-003-19-cit1"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-003-19-s3",
+          "text": ". Table 2 reports the following detection mean average precision (mAP, points) for the complete-input and missing-LiDAR conditions.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "editorialTable",
+      "_key": "table-1-nrn-003",
+      "headers": [
+        "Model",
+        "Camera + LiDAR mAP",
+        "Missing LiDAR mAP"
+      ],
+      "columnAlignments": [
+        "left",
+        "right",
+        "right"
+      ],
+      "rows": [
+        {
+          "_key": "t1-r1-nrn-003",
+          "cells": [
+            "BEVFusion",
+            "68.5",
+            "0.5"
+          ]
+        },
+        {
+          "_key": "t1-r2-nrn-003",
+          "cells": [
+            "MetaBEV",
+            "68.0",
+            "39.0"
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-003-22",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-003-21-s1",
+          "text": "The researchers substituted zero-valued features for missing input in the baseline where needed. mAP summarizes detection precision across recall thresholds. The large difference in missing-LiDAR performance is meaningful within the authors' evaluation, even while complete-input performance remains comparable. Notice that 39.0 is still much lower than 68.0. A robust model can degrade rather than collapse; neither figure implies perfect performance. The published benchmark addresses specific data and tasks. It cannot establish that a camera-plus-distance-sensor installation in a café will have similar accuracy.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h3b-nrn-003-24",
+      "style": "h3",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h3-nrn-003-23-s1",
+          "text": "Engineering interpretation",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-003-26",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-003-25-s1",
+          "text": "Suppose an operations system is trying to infer whether a table is occupied. Consider this proposed decision table, which is a conceptual example rather than a tested classifier.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "editorialTable",
+      "_key": "table-2-nrn-003",
+      "headers": [
+        "Camera evidence",
+        "Independent occupancy cue",
+        "Possible interpretation",
+        "Action"
+      ],
+      "columnAlignments": [
+        "left",
+        "left",
+        "left",
+        "left"
+      ],
+      "rows": [
+        {
+          "_key": "t2-r1-nrn-003",
+          "cells": [
+            "Person present",
+            "Occupied",
+            "Likely occupied",
+            "No alert"
+          ]
+        },
+        {
+          "_key": "t2-r2-nrn-003",
+          "cells": [
+            "Empty",
+            "Empty",
+            "Potentially available",
+            "Check recency"
+          ]
+        },
+        {
+          "_key": "t2-r3-nrn-003",
+          "cells": [
+            "Empty",
+            "Occupied",
+            "Occlusion or disagreement",
+            "Defer and inspect"
+          ]
+        },
+        {
+          "_key": "t2-r4-nrn-003",
+          "cells": [
+            "Unavailable",
+            "Unknown",
+            "No adequate evidence",
+            "Mark status unknown"
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-003-28",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-003-27-s1",
+          "text": "We could ask two sensors to vote, but disagreement may contain the most valuable information. If a table is hidden by someone walking past the camera, an empty image is weak evidence. If both sensors rely on the same obstructed view, their agreement may be misleading.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-003-30",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-003-29-s1",
+          "text": "Timing is another source of confusion. A camera frame recorded five seconds ago and a current distance reading are observations of different moments. Fusing them as if they occurred simultaneously can create a state that never existed.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "figureDiagram",
+      "_key": "fig-1-nrn-003",
+      "label": "Figure 1",
+      "title": "Observe signals → Check agreement and recency → Act or defer",
+      "assetPath": "public/insights/research-notes/nrn-003/figure-01.png",
+      "alt": "Observe signals → Check agreement and recency → Act or defer",
+      "caption": "Figure 1. Illustrative workflow; not a measured result or product architecture.",
+      "source": "Illustrative graphic"
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-003-32",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-003-31-s1",
+          "text": "What I Would Test",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-003-34",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-003-33-s1",
+          "text": "Start by defining the event of interest. Is the system identifying people, tables, the absence of objects or the completion of a service? Those are different labels. Then collect representative observations in different lighting, positions and traffic patterns, using appropriate consent and privacy safeguards. Hold entire sessions out of the development set so near-identical video frames do not leak into testing.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-003-36",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-003-35-s1",
+          "text": "Measure false alerts, missed events, delay until detection and the frequency with which the system declares uncertainty. Now deliberately remove or delay each channel. Track how the system behaves. A sensible response might be suppressing an alert until another observation arrives, or asking a staff member to inspect the area. The threshold is a business and engineering choice based on the relative cost of missing versus falsely reporting an event.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-003-38",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-003-37-s1",
+          "text": "Limitations and Open Questions",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-003-40",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-003-39-s1",
+          "text": "Additional hardware adds calibration, maintenance and data handling obligations. Two sensors can fail together if they share power or a network. A useful uncertainty score must be validated against real outcomes, especially after the room layout changes. A dataset benchmark cannot tell us whether an installation is appropriate in a particular shop.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-003-42",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-003-41-s1",
+          "text": "I keep returning to the kettle. Steam, sound and vibration help me decide what is happening. Their disappearance is information too. A machine that knows what it cannot currently observe may be more useful than one that is always ready with an answer.",
+          "marks": []
+        }
+      ]
+    }
+  ]
+}

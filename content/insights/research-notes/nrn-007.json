@@ -1,0 +1,529 @@
+{
+  "schemaVersion": "1.0",
+  "articleId": "NRN-007",
+  "slug": "beyond-the-demo-how-do-we-know-an-ai-system-actually-works",
+  "series": "research-notes",
+  "contentType": "Research Note",
+  "publication": "Nexus Research",
+  "status": "scheduled",
+  "featured": false,
+  "language": "en-CA",
+  "showAuthorBio": false,
+  "title": "Beyond the Demo: How Do We Know an AI System Actually Works?",
+  "subtitle": "An impressive answer is useful evidence of possibility. Repeatable outcomes tell us something else.",
+  "excerpt": "A fluent reply can conceal an unsuccessful tool operation. AgentBench compared 29 models across eight interactive environments.",
+  "publishedAt": "2027-01-27T09:00:00-05:00",
+  "readingTimeMinutes": 5,
+  "evidenceBasis": "published-research-analysis",
+  "evaluationScopeNote": "External research analysis; illustrative scenarios",
+  "author": {
+    "id": "author-jacky-ho",
+    "name": "Jacky Ho",
+    "slug": "jacky-ho",
+    "role": "Nexus Research"
+  },
+  "categories": [
+    {
+      "id": "cat-evaluation-safety",
+      "title": "Evaluation & Safety",
+      "slug": "evaluation-safety",
+      "description": "Human oversight, benchmark methodology, and empirical validation beyond demos.",
+      "seriesScope": "research-notes"
+    },
+    {
+      "id": "cat-engineering-reliability",
+      "title": "Engineering Reliability",
+      "slug": "engineering-reliability",
+      "description": "Verification methods, collective reliability, and robust systems engineering practices.",
+      "seriesScope": "research-notes"
+    }
+  ],
+  "tags": [
+    "Agent evaluation",
+    "benchmarks",
+    "reliability"
+  ],
+  "abstract": "Interactive AI systems need evaluation that considers the entire task rather than the fluency of a single response. AgentBench evaluates agents in multiple environments [1]. NIST's AI risk framework emphasizes measurement across deployment and operation [2]. This note proposes an outcome-focused approach to measuring routine performance, failure recovery and the cost of mistakes.",
+  "researchHighlights": [
+    "AgentBench evaluates 29 models across eight interactive environments [1].",
+    "Its authors identify instruction following, long-horizon reasoning and decision-making as recurring challenges.",
+    "Benchmark results depend on task and model versions.",
+    "Repeated outcome tests, human effort and error costs provide a more useful operational view."
+  ],
+  "coverImage": {
+    "assetPath": "public/insights/research-notes/nrn-007/cover.webp",
+    "alt": "Precision machined blocks and measuring gauges",
+    "caption": "AI-generated conceptual editorial illustration for Nexus Research."
+  },
+  "seo": {
+    "metaTitle": "Beyond the Demo: How Do We Know an AI System Actually Works? | Nexus Research",
+    "metaDescription": "A fluent reply can conceal an unsuccessful tool operation. AgentBench compared 29 models across eight interactive environments.",
+    "canonicalUrl": "https://www.nexus-research.tech/insights/research-notes/beyond-the-demo-how-do-we-know-an-ai-system-actually-works"
+  },
+  "references": [
+    {
+      "id": "ref-nrn-007-1",
+      "title": "AgentBench: Evaluating LLMs as Agents",
+      "authorsOrOrganization": "Liu, X., et al",
+      "publicationStatus": "peer-reviewed",
+      "publishedDate": "2024",
+      "citationDetails": "ICLR 2024, peer-reviewed conference paper",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/e9df36b21ff4ee211a8b71ee8b7e9f57-Abstract-Conference.html",
+      "arxivId": "2308.03688",
+      "arxivUrl": "https://arxiv.org/abs/2308.03688"
+    },
+    {
+      "id": "ref-nrn-007-2",
+      "title": "Artificial Intelligence Risk Management Framework (AI RMF 1.0)",
+      "authorsOrOrganization": "NIST",
+      "publicationStatus": "technical-standard",
+      "publishedDate": "2023-01",
+      "url": "https://doi.org/10.6028/NIST.AI.100-1",
+      "doi": "10.6028/NIST.AI.100-1"
+    }
+  ],
+  "body": [
+    {
+      "_type": "technicalCallout",
+      "_key": "callout-limitations-nrn-007",
+      "variant": "warning",
+      "title": "Limitations & Caveats",
+      "body": "Published benchmark methodology and illustrative calculations. No Nexus comparative performance results are claimed."
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-007-2",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-007-1-s1",
+          "text": "Technical Context",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-007-4",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-007-3-s1",
+          "text": "Consider a new recipe. The first time I make it, I follow every instruction, carefully arrange the ingredients and take a lovely photograph. A week later, I try to prepare it while talking to somebody, discover I am missing an ingredient and burn the garlic.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-007-6",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-007-5-s1",
+          "text": "The photograph is real. It says rather little about whether the recipe fits my everyday kitchen.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-007-8",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-007-7-s1",
+          "text": "A demonstration of an AI system has similar value. It shows that something can happen under a particular set of circumstances. The hard part begins when we want it to happen reliably across circumstances the demo did not cover.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-007-10",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-007-9-s1",
+          "text": "An agent is especially interesting because it may call tools, read intermediate results and change its plan. Its final message can be persuasive while the external state remains incorrect. A booking assistant might say an appointment is confirmed even though the calendar operation failed. Evaluating only the message would miss the real problem.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-007-12",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-007-11-s1",
+          "text": "Problem Formulation and Evaluation Methodology",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-007-14",
+      "style": "normal",
+      "markDefs": [
+        {
+          "_type": "link",
+          "_key": "p-nrn-007-13-cit1",
+          "href": "#ref-1"
+        }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-007-13-s1",
+          "text": "Liu and colleagues' AgentBench paper, presented at ICLR 2024, tests language models as agents across eight environments ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-007-13-s2",
+          "text": "[1]",
+          "marks": [
+            "p-nrn-007-13-cit1"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-007-13-s3",
+          "text": ". These are interactive tasks rather than solely static questions. The study examines 29 commercial and open models and discusses recurring factors behind failures, including maintaining decisions over long sequences and following instructions.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-007-16",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-007-15-s1",
+          "text": "Their comparisons are tied to the models and test harnesses of the study. I wouldn't use the historical ranking to choose a current model without retesting. The enduring lesson is that the environment needs to be part of the evaluation.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-007-18",
+      "style": "normal",
+      "markDefs": [
+        {
+          "_type": "link",
+          "_key": "p-nrn-007-17-cit1",
+          "href": "#ref-2"
+        }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-007-17-s1",
+          "text": "The NIST AI Risk Management Framework ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-007-17-s2",
+          "text": "[2]",
+          "marks": [
+            "p-nrn-007-17-cit1"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-007-17-s3",
+          "text": " similarly describes measurement before and during deployment. For applied systems, I would use that principle to build tests that reflect both intended outcomes and risks.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-007-20",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-007-19-s1",
+          "text": "Reported Metrics and Evidence Boundary",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "editorialTable",
+      "_key": "table-1-nrn-007",
+      "headers": [
+        "Study feature",
+        "AgentBench [1]"
+      ],
+      "columnAlignments": [
+        "left",
+        "left"
+      ],
+      "rows": [
+        {
+          "_key": "t1-r1-nrn-007",
+          "cells": [
+            "Models compared",
+            "29"
+          ]
+        },
+        {
+          "_key": "t1-r2-nrn-007",
+          "cells": [
+            "Interactive environments",
+            "8"
+          ]
+        },
+        {
+          "_key": "t1-r3-nrn-007",
+          "cells": [
+            "Publication",
+            "ICLR 2024"
+          ]
+        },
+        {
+          "_key": "t1-r4-nrn-007",
+          "cells": [
+            "Main evidence",
+            "Controlled benchmark performance and failure analysis"
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-007-22",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-007-21-s1",
+          "text": "The tasks use different outcome metrics. For example, the database environment includes 300 test queries with estimated five interaction rounds per query; the household environment contains 50 test tasks with an estimated 35 rounds per task [1, Table 2]. A single accuracy number would hide the difference between these interactions. A practical evaluation should make clear whether a test scores final success, intermediate steps or another measure.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h3b-nrn-007-24",
+      "style": "h3",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h3-nrn-007-23-s1",
+          "text": "Engineering interpretation",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-007-26",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-007-25-s1",
+          "text": "Suppose a booking assistant is tested against 100 invented requests. In 90 cases the final message looks correct. Verification of the booking database reveals that only 82 actually produced the correct record. Of those, seven required human corrections before completion.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "editorialTable",
+      "_key": "table-2-nrn-007",
+      "headers": [
+        "Illustrative measure",
+        "Result"
+      ],
+      "columnAlignments": [
+        "left",
+        "right"
+      ],
+      "rows": [
+        {
+          "_key": "t2-r1-nrn-007",
+          "cells": [
+            "Apparently correct messages",
+            "90/100"
+          ]
+        },
+        {
+          "_key": "t2-r2-nrn-007",
+          "cells": [
+            "Verified completed tasks",
+            "82/100"
+          ]
+        },
+        {
+          "_key": "t2-r3-nrn-007",
+          "cells": [
+            "Correct without correction",
+            "75/100"
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-007-28",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-007-27-s1",
+          "text": "These are hypothetical numbers. I use them to show why metric definitions matter. A team reporting 90% conversational success can be looking at exactly the same trial as a team reporting 75% unassisted verified success.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "figureDiagram",
+      "_key": "fig-1-nrn-007",
+      "label": "Figure 1",
+      "title": "Define outcome → Run representative tests → Verify external result",
+      "assetPath": "public/insights/research-notes/nrn-007/figure-01.png",
+      "alt": "Define outcome → Run representative tests → Verify external result",
+      "caption": "Figure 1. Illustrative workflow; not a measured result or product architecture.",
+      "source": "Illustrative graphic"
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-007-30",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-007-29-s1",
+          "text": "What I Would Test",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-007-32",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-007-31-s1",
+          "text": "Choose a representative set of routine and unusual tasks. Record a versioned expected outcome for each. For tool use, inspect the relevant system record after execution. Confirm that unrelated records were not affected, and distinguish refusing an inappropriate request from failing a valid one.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-007-34",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-007-33-s1",
+          "text": "Repeat tasks under slightly different wordings, incomplete information and realistic service interruptions. Keep records of model versions, data and tool configurations. Compare each proposed change to a stable baseline. Include failed cases in the next regression suite so an improvement in one dimension does not quietly undo earlier progress.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-007-36",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-007-35-s1",
+          "text": "Record the time people spend reviewing and correcting answers. A system that resolves more requests but needs twice as much staff attention may underperform the previous workflow. Report latency distribution, failure categories, completion, escalation and adverse outcomes separately rather than combining every measure into one attractive score.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-007-38",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-007-37-s1",
+          "text": "Finally, monitor the deployed process with proportionate privacy protection. The kinds of requests a business receives can change according to season, staff and customer expectations. The test suite needs to reflect those changes.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-007-40",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-007-39-s1",
+          "text": "Limitations and Open Questions",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-007-42",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-007-41-s1",
+          "text": "A benchmark can be gamed, overfit or made obsolete. Testing a controlled tool environment may not capture unexpected live data or changing permissions. Even careful test coverage cannot prove the absence of errors. A model that fails less frequently could still produce more serious errors. The cost of a mistake depends on what the system is allowed to do.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-007-44",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-007-43-s1",
+          "text": "The question I want to ask after the next impressive demo is simple. Can we run it again with a different request, on a different day, and observe the actual outcome? I have nothing against the photograph of the finished meal. I would just like to eat dinner tomorrow too.",
+          "marks": []
+        }
+      ]
+    }
+  ]
+}

@@ -666,7 +666,7 @@ function buildComponents(
                             key={colIndex}
                             className={`px-4 py-3 text-xs sm:text-sm text-nx-ink-2 align-top leading-relaxed ${getAlignClass(colIndex)}`}
                           >
-                            {row.cells?.[colIndex] ?? "—"}
+                            {renderTextWithCitations(row.cells?.[colIndex] ?? "—")}
                           </td>
                         ))}
                       </tr>

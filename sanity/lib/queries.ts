@@ -50,7 +50,8 @@ const ARTICLE_SUMMARY_FIELDS = /* groq */ `
 `
 
 /**
- * Strictly published articles (defense-in-depth exclusion of drafts.*).
+ * Strictly published & live articles (defense-in-depth exclusion of drafts.*
+ * and future-scheduled articles whose publishedAt timestamp is still ahead).
  */
 export const PUBLISHED_ARTICLES_QUERY = defineQuery(/* groq */ `
   *[
@@ -58,6 +59,8 @@ export const PUBLISHED_ARTICLES_QUERY = defineQuery(/* groq */ `
     !(_id in path("drafts.**")) &&
     defined(slug.current) &&
     defined(series) &&
+    defined(publishedAt) &&
+    dateTime(publishedAt) <= dateTime(now()) &&
     ($series == "" || series == $series) &&
     ($category == "" || $category in categories[]->slug.current)
   ] | order(coalesce(featured, false) desc, publishedAt desc) {
@@ -150,7 +153,11 @@ const ARTICLE_DETAIL_FIELDS = /* groq */ `
     citationDetails,
     notes
   },
-  "relatedArticles": relatedArticles[!(_id in path("drafts.**"))]->{
+  "relatedArticles": relatedArticles[
+    !(_id in path("drafts.**")) &&
+    defined(publishedAt) &&
+    dateTime(publishedAt) <= dateTime(now())
+  ]->{
     _id,
     title,
     "slug": slug.current,
@@ -189,6 +196,8 @@ export const PUBLISHED_ARTICLE_BY_SLUG_QUERY = defineQuery(/* groq */ `
   *[
     _type == "article" &&
     !(_id in path("drafts.**")) &&
+    defined(publishedAt) &&
+    dateTime(publishedAt) <= dateTime(now()) &&
     series == $series &&
     slug.current == $slug
   ][0] {
@@ -207,15 +216,17 @@ export const PREVIEW_ARTICLE_BY_SLUG_QUERY = defineQuery(/* groq */ `
 `)
 
 /**
- * Strictly published slugs for static generation and sitemap.xml.
- * Never returns draft documents.
+ * Strictly published & live slugs for static generation and sitemap.xml.
+ * Never returns draft documents or future-scheduled articles.
  */
 export const PUBLISHED_ARTICLE_SLUGS_QUERY = defineQuery(/* groq */ `
   *[
     _type == "article" &&
     !(_id in path("drafts.**")) &&
     defined(slug.current) &&
-    defined(series)
+    defined(series) &&
+    defined(publishedAt) &&
+    dateTime(publishedAt) <= dateTime(now())
   ] | order(publishedAt desc) {
     "slug": slug.current,
     series,
@@ -233,6 +244,8 @@ export const PUBLISHED_CATEGORIES_QUERY = defineQuery(/* groq */ `
     count(*[
       _type == "article" &&
       !(_id in path("drafts.**")) &&
+      defined(publishedAt) &&
+      dateTime(publishedAt) <= dateTime(now()) &&
       ($series == "" || series == $series) &&
       references(^._id)
     ]) > 0

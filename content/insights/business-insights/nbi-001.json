@@ -1,0 +1,448 @@
+{
+  "schemaVersion": "1.0",
+  "articleId": "NBI-001",
+  "slug": "when-customer-requests-fall-between-the-cracks",
+  "series": "business-insights",
+  "contentType": "Business Insight",
+  "publication": "Nexus Research",
+  "status": "scheduled",
+  "featured": false,
+  "language": "en-CA",
+  "showAuthorBio": false,
+  "title": "When Customer Requests Fall Between the Cracks",
+  "subtitle": "How a small business can recover opportunities hiding in unanswered calls, messages and emails.",
+  "excerpt": "Audit one week of requests before investing in new tools. Give every enquiry an owner, a next step and a clear status.",
+  "publishedAt": "2026-12-21T09:00:00-05:00",
+  "readingTimeMinutes": 4,
+  "evaluationScopeNote": "Business education; illustrative scenarios",
+  "author": {
+    "id": "author-jacky-ho",
+    "name": "Jacky Ho",
+    "slug": "jacky-ho",
+    "role": "Nexus Research"
+  },
+  "categories": [
+    {
+      "id": "cat-customer-operations",
+      "title": "Customer Operations",
+      "slug": "customer-operations",
+      "description": "Response workflows, enquiry ownership, and practical alert design for service businesses.",
+      "seriesScope": "business-insights"
+    }
+  ],
+  "tags": [
+    "Customer service",
+    "appointment follow-up"
+  ],
+  "coverImage": {
+    "assetPath": "public/insights/business-insights/nbi-001/cover.webp",
+    "alt": "Café checkout with a phone and notebook",
+    "caption": "AI-generated conceptual editorial illustration for Nexus Research."
+  },
+  "seo": {
+    "metaTitle": "When Customer Requests Fall Between the Cracks | Nexus Research",
+    "metaDescription": "Audit one week of requests before investing in new tools. Give every enquiry an owner, a next step and a clear status.",
+    "canonicalUrl": "https://www.nexus-research.tech/insights/business-insights/when-customer-requests-fall-between-the-cracks"
+  },
+  "references": [
+    {
+      "id": "ref-nbi-001-1",
+      "title": "Generative AI at Work",
+      "authorsOrOrganization": "Brynjolfsson, E., Li, D., Raymond, L",
+      "publicationStatus": "peer-reviewed",
+      "publishedDate": "2025",
+      "citationDetails": "Quarterly Journal of Economics 140(2), 889–942",
+      "url": "https://doi.org/10.1093/qje/qjae044",
+      "doi": "10.1093/qje/qjae044"
+    },
+    {
+      "id": "ref-nbi-001-2",
+      "title": "Principles for Responsible, Trustworthy and Privacy-Protective Generative AI Technologies",
+      "authorsOrOrganization": "Office of the Privacy Commissioner of Canada and Canadian privacy regulators",
+      "publicationStatus": "regulatory",
+      "publishedDate": "2023",
+      "url": "https://www.priv.gc.ca/en/privacy-topics/technology/artificial-intelligence/gd_principles_ai/"
+    }
+  ],
+  "body": [
+    {
+      "_type": "block",
+      "_key": "h2b-nbi-001-2",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nbi-001-1-s1",
+          "text": "The problem",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-001-4",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-001-3-s1",
+          "text": "Picture a café during Saturday rush. Two employees are making drinks, a third is taking orders, and somebody sends a message asking whether the shop hosts private events. The owner intends to reply after lunch. By Monday, the message has disappeared beneath a week of conversations.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-001-6",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-001-5-s1",
+          "text": "The business may have lost an opportunity before anyone had a chance to make an offer.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-001-8",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-001-7-s1",
+          "text": "The same thing can happen to a barber receiving appointment enquiries, a retailer answering stock questions or a dealership following up with someone interested in a vehicle. The customer has a question and needs a clear answer. The team is trying to manage several communication channels while actually serving people.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nbi-001-10",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nbi-001-9-s1",
+          "text": "Start with the enquiries you already receive",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-001-12",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-001-11-s1",
+          "text": "Before buying another tool, look at one week of inbound communication across phone calls, messages, email and website forms. Make a simple list of what customers ask, where they ask it and when they receive a useful reply. Acknowledging a message is a start. The important measurement is whether the customer's question was eventually answered or an agreed next step was completed.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "editorialTable",
+      "_key": "table-1-nbi-001",
+      "headers": [
+        "Record",
+        "Example"
+      ],
+      "columnAlignments": [
+        "left",
+        "left"
+      ],
+      "rows": [
+        {
+          "_key": "t1-r1-nbi-001",
+          "cells": [
+            "Channel",
+            "Instagram message"
+          ]
+        },
+        {
+          "_key": "t1-r2-nbi-001",
+          "cells": [
+            "Request",
+            "Private event enquiry"
+          ]
+        },
+        {
+          "_key": "t1-r3-nbi-001",
+          "cells": [
+            "Owner",
+            "Shift manager"
+          ]
+        },
+        {
+          "_key": "t1-r4-nbi-001",
+          "cells": [
+            "Status",
+            "Waiting for confirmation"
+          ]
+        },
+        {
+          "_key": "t1-r5-nbi-001",
+          "cells": [
+            "Next action",
+            "Send available dates tomorrow"
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-001-14",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-001-13-s1",
+          "text": "These are hypothetical entries. Keep only information needed for the business purpose, and restrict access to customer details.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nbi-001-16",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nbi-001-15-s1",
+          "text": "Where AI can help",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-001-18",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-001-17-s1",
+          "text": "An appropriately configured assistant could collect routine questions in one place, suggest replies based on current business information and flag unresolved enquiries. An employee can handle unusual requests, confirm availability or approve a commitment. The important part is the assignment of responsibility. If everyone receives a notification and nobody owns it, we have simply created another inbox.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-001-20",
+      "style": "normal",
+      "markDefs": [
+        {
+          "_type": "link",
+          "_key": "p-nbi-001-19-cit1",
+          "href": "#ref-1"
+        }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-001-19-s1",
+          "text": "In a 2025 study of 5,172 customer support workers, researchers found that an AI conversational assistant increased the number of issues resolved per hour by an average of 15%. The effect differed among workers ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "p-nbi-001-19-s2",
+          "text": "[1]",
+          "marks": [
+            "p-nbi-001-19-cit1"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "p-nbi-001-19-s3",
+          "text": ". That was a particular customer-support environment, not a measurement of independent shops. It gives us a reason to test assistance in our own workflows, with realistic expectations.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nbi-001-22",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nbi-001-21-s1",
+          "text": "A simple opportunity audit",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-001-24",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-001-23-s1",
+          "text": "Suppose a shop logs 80 enquiries over a week. Twelve lack a confirmed outcome. Staff contact eight of them, and two become appointments. This example doesn't mean every overdue message would have produced a sale. It helps the owner see which matters need follow-up.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "editorialTable",
+      "_key": "table-2-nbi-001",
+      "headers": [
+        "Weekly indicator",
+        "What to track"
+      ],
+      "columnAlignments": [
+        "left",
+        "left"
+      ],
+      "rows": [
+        {
+          "_key": "t2-r1-nbi-001",
+          "cells": [
+            "First useful response",
+            "Time from enquiry to useful answer"
+          ]
+        },
+        {
+          "_key": "t2-r2-nbi-001",
+          "cells": [
+            "Outstanding requests",
+            "Requests without a responsible owner or outcome"
+          ]
+        },
+        {
+          "_key": "t2-r3-nbi-001",
+          "cells": [
+            "Follow-up completed",
+            "Number actually contacted"
+          ]
+        },
+        {
+          "_key": "t2-r4-nbi-001",
+          "cells": [
+            "Verified conversion",
+            "Confirmed appointment or sale"
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-001-26",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-001-25-s1",
+          "text": "Avoid counting everything twice. A customer who messages and calls may represent one enquiry. Check actual bookings rather than relying on the number of automated replies.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "figureDiagram",
+      "_key": "fig-1-nbi-001",
+      "label": "Figure 1",
+      "title": "Log the enquiry → Assign a person → Confirm the outcome",
+      "assetPath": "public/insights/business-insights/nbi-001/figure-01.png",
+      "alt": "Log the enquiry → Assign a person → Confirm the outcome",
+      "caption": "Figure 1. Illustrative workflow; not a measured result or product architecture.",
+      "source": "Illustrative graphic"
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nbi-001-28",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nbi-001-27-s1",
+          "text": "Try it this week",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-001-30",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-001-29-s1",
+          "text": "Choose one channel and one common question. Assign an owner, agree a response target and document the current information that staff should use. Review unanswered messages at closing. After two weeks, compare the outcomes with the original week and ask whether staff spend less time searching for messages.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-001-32",
+      "style": "normal",
+      "markDefs": [
+        {
+          "_type": "link",
+          "_key": "p-nbi-001-31-cit1",
+          "href": "#ref-2"
+        }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-001-31-s1",
+          "text": "If AI is introduced, check how the provider handles business and customer information. Canadian privacy regulators recommend collecting and using only information needed for appropriate identified purposes ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "p-nbi-001-31-s2",
+          "text": "[2]",
+          "marks": [
+            "p-nbi-001-31-cit1"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "p-nbi-001-31-s3",
+          "text": ".",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-001-34",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-001-33-s1",
+          "text": "A business does not always need to attract more people before it can grow. Sometimes its next opportunity is sitting quietly in an inbox.",
+          "marks": []
+        }
+      ]
+    }
+  ]
+}

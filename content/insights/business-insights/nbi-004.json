@@ -1,0 +1,393 @@
+{
+  "schemaVersion": "1.0",
+  "articleId": "NBI-004",
+  "slug": "is-ai-really-saving-your-business-time",
+  "series": "business-insights",
+  "contentType": "Business Insight",
+  "publication": "Nexus Research",
+  "status": "scheduled",
+  "featured": false,
+  "language": "en-CA",
+  "showAuthorBio": false,
+  "title": "Is AI Really Saving Your Business Time?",
+  "subtitle": "A simple way to measure whether a new tool is helping your team or giving it extra work.",
+  "excerpt": "Start with one task and measure the before-and-after difference. Measure the whole task, including review and correction.",
+  "publishedAt": "2027-01-30T09:00:00-05:00",
+  "readingTimeMinutes": 3,
+  "evaluationScopeNote": "Business education; illustrative scenarios",
+  "author": {
+    "id": "author-jacky-ho",
+    "name": "Jacky Ho",
+    "slug": "jacky-ho",
+    "role": "Nexus Research"
+  },
+  "categories": [
+    {
+      "id": "cat-ai-measurement",
+      "title": "Productivity & ROI",
+      "slug": "productivity-roi",
+      "description": "Measuring real time savings, rework, and business outcomes from AI adoption.",
+      "seriesScope": "business-insights"
+    }
+  ],
+  "tags": [
+    "Productivity",
+    "small business",
+    "measurement"
+  ],
+  "coverImage": {
+    "assetPath": "public/insights/business-insights/nbi-004/cover.webp",
+    "alt": "Stopwatch, blank worksheet and coffee on a desk",
+    "caption": "AI-generated conceptual editorial illustration for Nexus Research."
+  },
+  "seo": {
+    "metaTitle": "Is AI Really Saving Your Business Time? | Nexus Research",
+    "metaDescription": "Start with one task and measure the before-and-after difference. Measure the whole task, including review and correction.",
+    "canonicalUrl": "https://www.nexus-research.tech/insights/business-insights/is-ai-really-saving-your-business-time"
+  },
+  "references": [
+    {
+      "id": "ref-nbi-004-1",
+      "title": "Generative AI at Work",
+      "authorsOrOrganization": "Brynjolfsson, E., Li, D., Raymond, L",
+      "publicationStatus": "peer-reviewed",
+      "publishedDate": "2025",
+      "citationDetails": "Quarterly Journal of Economics 140(2), 889–942",
+      "url": "https://doi.org/10.1093/qje/qjae044",
+      "doi": "10.1093/qje/qjae044"
+    },
+    {
+      "id": "ref-nbi-004-2",
+      "title": "Analysis on Planned Use of Artificial Intelligence by Businesses in Canada, Third Quarter of 2026",
+      "authorsOrOrganization": "Statistics Canada",
+      "publicationStatus": "industry-report",
+      "publishedDate": "2026",
+      "citationDetails": "Canadian Survey on Business Conditions",
+      "url": "https://www150.statcan.gc.ca/n1/pub/11-621-m/11-621-m2026013-eng.htm"
+    }
+  ],
+  "body": [
+    {
+      "_type": "block",
+      "_key": "h2b-nbi-004-2",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nbi-004-1-s1",
+          "text": "The problem",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-004-4",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-004-3-s1",
+          "text": "Suppose you introduce an assistant that drafts a response in ten seconds. That seems promising. Now imagine an employee has to spend several minutes checking the draft, correcting the price and rewriting the greeting. How much time was actually saved?",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-004-6",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-004-5-s1",
+          "text": "This is a particularly important question for small businesses. Resources are limited, and even an inexpensive tool has a cost if it takes time away from serving customers.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nbi-004-8",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nbi-004-7-s1",
+          "text": "Start with the work you want to improve",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-004-10",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-004-9-s1",
+          "text": "Choose one recurring task that has a clear beginning and end. It could be replying to an appointment enquiry, preparing a daily summary or confirming stock availability. Observe the current process before introducing the technology. Include time spent looking up information, communicating with colleagues and correcting mistakes.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-004-12",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-004-11-s1",
+          "text": "Then test the new process on a comparable set of tasks. Measure the end-to-end time and check the quality of the result. A reply that arrives faster but contains the wrong opening hours has created another problem.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nbi-004-14",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nbi-004-13-s1",
+          "text": "Where AI can help",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-004-16",
+      "style": "normal",
+      "markDefs": [
+        {
+          "_type": "link",
+          "_key": "p-nbi-004-15-cit1",
+          "href": "#ref-1"
+        }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-004-15-s1",
+          "text": "Researchers studying a customer-support workforce of 5,172 agents reported a 15% average increase in issues resolved per hour with assistance ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "p-nbi-004-15-s2",
+          "text": "[1]",
+          "marks": [
+            "p-nbi-004-15-cit1"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "p-nbi-004-15-s3",
+          "text": ". The improvement varied by worker, making it particularly useful evidence for designing a local evaluation. We would not expect the same outcome automatically in a café, salon or retail store.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-004-18",
+      "style": "normal",
+      "markDefs": [
+        {
+          "_type": "link",
+          "_key": "p-nbi-004-17-cit1",
+          "href": "#ref-2"
+        }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-004-17-s1",
+          "text": "Statistics Canada's business conditions research also examines adoption and planned use of AI ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "p-nbi-004-17-s2",
+          "text": "[2]",
+          "marks": [
+            "p-nbi-004-17-cit1"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "p-nbi-004-17-s3",
+          "text": ". For an individual owner, the practical question remains whether a specific task benefits from the investment under the conditions of that business.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nbi-004-20",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nbi-004-19-s1",
+          "text": "A simple time-saving worksheet",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-004-22",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-004-21-s1",
+          "text": "Suppose your staff completes 40 comparable enquiries in each of two weeks. During the first week they average six minutes of staff time each. During the second week, they average four minutes, including review and correction. Time saved is 40 × (6 - 4) = 80 minutes. All figures here are hypothetical.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "editorialTable",
+      "_key": "table-1-nbi-004",
+      "headers": [
+        "Measure",
+        "Before",
+        "After"
+      ],
+      "columnAlignments": [
+        "left",
+        "right",
+        "right"
+      ],
+      "rows": [
+        {
+          "_key": "t1-r1-nbi-004",
+          "cells": [
+            "Verified completed enquiries",
+            "40",
+            "40"
+          ]
+        },
+        {
+          "_key": "t1-r2-nbi-004",
+          "cells": [
+            "Average staff time",
+            "6 min",
+            "4 min"
+          ]
+        },
+        {
+          "_key": "t1-r3-nbi-004",
+          "cells": [
+            "Total staff time",
+            "240 min",
+            "160 min"
+          ]
+        },
+        {
+          "_key": "t1-r4-nbi-004",
+          "cells": [
+            "Net staff time released",
+            "—",
+            "80 min"
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-004-24",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-004-23-s1",
+          "text": "Now account for setup and maintenance. If configuration took two hours and the same benefit continued weekly, it would take a week and a half to recover that time, before considering recurring work or fees. Compare the fees with actual business value, and avoid treating released time as cash saved unless costs really decrease. A shift hour used to serve more customers can still be valuable; verify its effect through outcomes rather than guessing.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "figureDiagram",
+      "_key": "fig-1-nbi-004",
+      "label": "Figure 1",
+      "title": "Measure baseline → Test assistance → Compare verified results",
+      "assetPath": "public/insights/business-insights/nbi-004/figure-01.png",
+      "alt": "Measure baseline → Test assistance → Compare verified results",
+      "caption": "Figure 1. Illustrative workflow; not a measured result or product architecture.",
+      "source": "Illustrative graphic"
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nbi-004-26",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nbi-004-25-s1",
+          "text": "Try it this week",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-004-28",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-004-27-s1",
+          "text": "Pick a single task and record a small baseline. Test the new process in a limited way. Ask staff whether it creates interruptions and check the final outcomes for accuracy. If results are uncertain, continue measuring rather than expanding immediately. Consider differences in demand, staff and task difficulty across the weeks.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-004-30",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-004-29-s1",
+          "text": "Create a short monthly review: time spent, errors, completed tasks, customer feedback and recurring tool cost. Keep the measures that help you decide what to change.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nbi-004-32",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nbi-004-31-s1",
+          "text": "The point of technology is to release attention for the work that matters. A software subscription can be purchased in a minute. Finding out whether it improves a business deserves a little longer.",
+          "marks": []
+        }
+      ]
+    }
+  ]
+}

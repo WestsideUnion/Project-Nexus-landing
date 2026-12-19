@@ -14,6 +14,7 @@ import {
   ReferencesBibliography,
   RelatedReadingSection,
 } from "./editorial-primitives"
+import { FigureLightbox } from "./figure-lightbox"
 import { PortableTextRenderer } from "./portable-text-renderer"
 import { ShareActions } from "./share-actions"
 
@@ -48,9 +49,10 @@ export function BusinessArticleView({
         "@context": "https://schema.org",
         "@graph": [
           {
-            "@type": "BlogPosting",
-            headline: article.seo?.metaTitle || article.title,
+            "@type": ["Article", "BlogPosting"],
+            headline: article.title,
             description: article.seo?.metaDescription || article.excerpt,
+            inLanguage: article.language || "en-CA",
             articleSection: "Nexus Business Insights",
             datePublished: article.publishedAt,
             dateModified: article.updatedAt || article.publishedAt,
@@ -70,9 +72,21 @@ export function BusinessArticleView({
               : { "@type": "Organization", name: "Nexus Research" },
             publisher: {
               "@type": "Organization",
-              name: "Nexus Research — Westside Union",
+              name: "Nexus Research",
               url: siteUrl,
+              logo: {
+                "@type": "ImageObject",
+                url: `${siteUrl}/nexus-logo.png`,
+              },
             },
+            citation: article.references?.map((ref) => ({
+              "@type": "CreativeWork",
+              name: ref.title,
+              author: ref.authorsOrOrganization,
+              datePublished: ref.publishedDate,
+              url: ref.url || (ref.doi ? `https://doi.org/${ref.doi}` : undefined),
+              identifier: ref.doi ? `https://doi.org/${ref.doi}` : undefined,
+            })),
           },
           {
             "@type": "BreadcrumbList",
@@ -135,6 +149,11 @@ export function BusinessArticleView({
               </Link>
 
               <div className="flex flex-wrap items-center gap-2">
+                {article.articleId && (
+                  <span className="font-mono text-[11px] font-semibold tabular-nums tracking-tight px-2 py-0.5 rounded bg-nx-alt border border-black/10 text-nx-ink">
+                    {article.articleId}
+                  </span>
+                )}
                 <span className="inline-flex items-center gap-1.5 text-xs font-medium text-nx-accent">
                   <TrendingUp className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Business Insights</span>
@@ -160,7 +179,7 @@ export function BusinessArticleView({
                 {article.title}
               </h1>
               <p className="text-base sm:text-xl text-nx-ink-2 font-light leading-relaxed max-w-[58ch] sm:mx-auto">
-                {article.excerpt}
+                {article.subtitle || article.excerpt}
               </p>
             </div>
 
@@ -213,11 +232,18 @@ export function BusinessArticleView({
           <div className="px-4 sm:px-8 md:px-12 lg:px-20 pb-12 bg-white">
             <figure className="max-w-5xl mx-auto">
               <div className="overflow-hidden rounded-3xl border border-black/8 bg-nx-alt aspect-[16/9]">
-                <img
+                <FigureLightbox
                   src={coverUrl}
                   alt={article.coverImage?.alt || article.title}
-                  className="w-full h-full object-cover"
-                />
+                  caption={article.coverImage?.caption}
+                  title={article.title}
+                >
+                  <img
+                    src={coverUrl}
+                    alt={article.coverImage?.alt || article.title}
+                    className="w-full h-full object-cover"
+                  />
+                </FigureLightbox>
               </div>
               {(article.coverImage?.caption || article.coverImage?.credit) && (
                 <figcaption className="mt-3 px-1 flex flex-wrap items-baseline justify-between gap-2 text-xs text-black/55">
@@ -290,8 +316,8 @@ export function BusinessArticleView({
               <ReferencesBibliography references={article.references} />
             )}
 
-            {/* Author Profile */}
-            {article.author && (
+            {/* Optional Author Profile (omitted by default; byline remains in header) */}
+            {article.showAuthorBio && article.author && (
               <AuthorProfileCard author={article.author} variant="business" />
             )}
 

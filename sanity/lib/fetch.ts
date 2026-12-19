@@ -21,7 +21,15 @@ import type {
   PublishedArticleSlugRecord,
 } from "./types"
 
-const DEFAULT_REVALIDATE_SECONDS = 300
+// Short revalidation window ensures scheduled articles go live automatically
+// within ~60 seconds of their America/Toronto publication time.
+const DEFAULT_REVALIDATE_SECONDS = 60
+
+function isLiveNow(publishedAt?: string | null, nowMs = Date.now()): boolean {
+  if (!publishedAt) return false
+  const ms = new Date(publishedAt).getTime()
+  return Number.isFinite(ms) && ms <= nowMs
+}
 
 interface RawArticleSummary extends Omit<InsightsArticleSummary, "readingTimeMinutes"> {
   readingTimeOverride?: number | null
@@ -81,7 +89,11 @@ export async function getArticles(options?: {
         ? { cache: "no-store" }
         : { next: { revalidate: DEFAULT_REVALIDATE_SECONDS, tags } }
     )
+    const nowMs = Date.now()
     let hydrated = Array.isArray(rows) ? rows.map(hydrateSummary) : []
+    if (!isPreview) {
+      hydrated = hydrated.filter((a) => isLiveNow(a.publishedAt, nowMs))
+    }
     if (options?.orderByDateOnly) {
       hydrated = [...hydrated].sort(
         (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
@@ -127,6 +139,10 @@ export async function getArticleBySlug(options: {
     )
 
     if (!raw) return null
+    const nowMs = Date.now()
+    if (!isPreview && !isLiveNow(raw.publishedAt, nowMs)) {
+      return null
+    }
 
     const { readingTimeOverride, relatedArticles, ...rest } = raw
     return {
@@ -136,7 +152,10 @@ export async function getArticleBySlug(options: {
       tags: Array.isArray(rest.tags) ? rest.tags.filter(Boolean) : [],
       references: Array.isArray(rest.references) ? rest.references.filter(Boolean) : [],
       relatedArticles: Array.isArray(relatedArticles)
-        ? relatedArticles.filter(Boolean).map(hydrateSummary)
+        ? relatedArticles
+            .filter(Boolean)
+            .map(hydrateSummary)
+            .filter((rel) => isPreview || isLiveNow(rel.publishedAt, nowMs))
         : [],
       readingTimeMinutes: calculateReadingTime(rest.body, readingTimeOverride),
     }
@@ -166,7 +185,9 @@ export async function getPublishedArticleSlugs(
       { next: { revalidate: DEFAULT_REVALIDATE_SECONDS, tags: ["insights", "article"] } }
     )
     if (!Array.isArray(rows)) return []
-    return series ? rows.filter((r) => r.series === series) : rows
+    const nowMs = Date.now()
+    const live = rows.filter((r) => isLiveNow(r.publishedAt, nowMs))
+    return series ? live.filter((r) => r.series === series) : live
   } catch (error) {
     console.error("[Nexus Insights] Failed to fetch published article slugs:", error)
     return []

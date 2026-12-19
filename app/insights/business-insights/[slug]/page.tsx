@@ -6,6 +6,9 @@ import { getArticleBySlug, getPublishedArticleSlugs } from "@/sanity/lib/fetch"
 import { buildArticleMetadata } from "@/sanity/lib/metadata"
 import { BusinessArticleView } from "@/components/insights/business-article-view"
 
+export const revalidate = 60
+export const dynamicParams = true
+
 export async function generateStaticParams() {
   const slugs = await getPublishedArticleSlugs("business-insights")
   return slugs.map((item) => ({ slug: item.slug }))

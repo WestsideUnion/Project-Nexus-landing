@@ -1,0 +1,502 @@
+{
+  "schemaVersion": "1.0",
+  "articleId": "NRN-008",
+  "slug": "build-vs-buy-the-hidden-costs-of-ai-infrastructure",
+  "series": "research-notes",
+  "contentType": "Research Note",
+  "publication": "Nexus Research",
+  "status": "scheduled",
+  "featured": false,
+  "language": "en-CA",
+  "showAuthorBio": false,
+  "title": "Build vs. Buy: The Hidden Costs of AI Infrastructure",
+  "subtitle": "The cheapest machine and the cheapest completed task can be two very different purchases.",
+  "excerpt": "Compare cost at equivalent quality, capacity and operating conditions. MLPerf uses standardized workloads and quality rules for inference comparisons.",
+  "publishedAt": "2027-01-31T09:00:00-05:00",
+  "readingTimeMinutes": 5,
+  "evidenceBasis": "published-research-analysis",
+  "evaluationScopeNote": "External research analysis; illustrative scenarios",
+  "author": {
+    "id": "author-jacky-ho",
+    "name": "Jacky Ho",
+    "slug": "jacky-ho",
+    "role": "Nexus Research"
+  },
+  "categories": [
+    {
+      "id": "cat-systems-infrastructure",
+      "title": "Systems & Infrastructure",
+      "slug": "systems-infrastructure",
+      "description": "Model routing, local vs. cloud inference, memory architectures, and operational infrastructure.",
+      "seriesScope": "research-notes"
+    },
+    {
+      "id": "cat-engineering-reliability",
+      "title": "Engineering Reliability",
+      "slug": "engineering-reliability",
+      "description": "Verification methods, collective reliability, and robust systems engineering practices.",
+      "seriesScope": "research-notes"
+    }
+  ],
+  "tags": [
+    "AI infrastructure",
+    "inference",
+    "cost"
+  ],
+  "abstract": "AI infrastructure decisions depend on workload, utilization, measured energy consumption, quality targets and ongoing maintenance. MLPerf offers a published approach to standardized inference comparison [1]. Cost-aware model-selection research provides a separate lens on inference expenditure [2]. This note develops a transparent hypothetical cost calculation and discusses how to compare ownership and hosted services fairly.",
+  "researchHighlights": [
+    "MLPerf Inference uses defined models, quality criteria, workloads and run rules [1].",
+    "MLCommons differentiates measured system power from hardware power ratings [3].",
+    "Hardware ownership shifts some variable expenses into fixed and maintenance costs.",
+    "Useful output, including errors and rework, should be the denominator in an economic comparison."
+  ],
+  "coverImage": {
+    "assetPath": "public/insights/research-notes/nrn-008/cover.webp",
+    "alt": "Aluminium server enclosure alongside layered glass sheets",
+    "caption": "AI-generated conceptual editorial illustration for Nexus Research."
+  },
+  "seo": {
+    "metaTitle": "Build vs. Buy: The Hidden Costs of AI Infrastructure | Nexus Research",
+    "metaDescription": "Compare cost at equivalent quality, capacity and operating conditions. MLPerf uses standardized workloads and quality rules for inference comparisons.",
+    "canonicalUrl": "https://www.nexus-research.tech/insights/research-notes/build-vs-buy-the-hidden-costs-of-ai-infrastructure"
+  },
+  "references": [
+    {
+      "id": "ref-nrn-008-1",
+      "title": "MLPerf Inference Benchmark",
+      "authorsOrOrganization": "Reddi, V. J., et al",
+      "publicationStatus": "preprint",
+      "publishedDate": "2019",
+      "citationDetails": "2019 preprint version",
+      "url": "https://arxiv.org/abs/1911.02549",
+      "arxivId": "1911.02549",
+      "arxivUrl": "https://arxiv.org/abs/1911.02549"
+    },
+    {
+      "id": "ref-nrn-008-2",
+      "title": "FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance",
+      "authorsOrOrganization": "Chen, L., Zaharia, M., Zou, J",
+      "publicationStatus": "peer-reviewed",
+      "publishedDate": "2024",
+      "citationDetails": "Transactions on Machine Learning Research",
+      "url": "https://arxiv.org/abs/2305.05176",
+      "arxivId": "2305.05176",
+      "arxivUrl": "https://arxiv.org/abs/2305.05176"
+    },
+    {
+      "id": "ref-nrn-008-3",
+      "title": "MLPerf Inference: Datacenter and Power Working Group",
+      "authorsOrOrganization": "MLCommons",
+      "publicationStatus": "technical-standard",
+      "citationDetails": "Living technical benchmark documentation",
+      "url": "https://mlcommons.org/benchmarks/inference-datacenter/",
+      "notes": "Power methodology: https://mlcommons.org/working-groups/benchmarks/power/"
+    }
+  ],
+  "body": [
+    {
+      "_type": "technicalCallout",
+      "_key": "callout-limitations-nrn-008",
+      "variant": "warning",
+      "title": "Limitations & Caveats",
+      "body": "Benchmark methodology and illustrative Canadian-dollar assumptions; not current market quotes, financial advice or Nexus pricing."
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-008-2",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-008-1-s1",
+          "text": "Technical Context",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-008-4",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-008-3-s1",
+          "text": "Imagine considering the economics of an espresso machine in the simplest possible way. How many coffees would it take before it saves money? Then come the grinder, filters, cleaning, maintenance and the surprisingly large number of cups made badly.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-008-6",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-008-5-s1",
+          "text": "Owning a machine and owning a capability are slightly different things.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-008-8",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-008-7-s1",
+          "text": "The same distinction appears in AI. Buying a computer gives an organization control over hardware. Running a reliable service requires model deployment, updates, monitoring, security, backups and someone able to investigate problems. Hosted services charge for access and may handle parts of this work. They can also introduce variable bills, external dependencies and constraints on data handling.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-008-10",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-008-9-s1",
+          "text": "An apples-to-apples comparison starts with a task and a target level of quality. A smaller system that cannot perform the relevant work is not cheaper merely because its hardware costs less.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-008-12",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-008-11-s1",
+          "text": "Problem Formulation and Evaluation Methodology",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-008-14",
+      "style": "normal",
+      "markDefs": [
+        {
+          "_type": "link",
+          "_key": "p-nrn-008-13-cit1",
+          "href": "#ref-1"
+        },
+        {
+          "_type": "link",
+          "_key": "p-nrn-008-13-cit2",
+          "href": "#ref-3"
+        }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-008-13-s1",
+          "text": "The MLPerf Inference Benchmark paper introduces standardized comparisons for deployed machine-learning inference ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-008-13-s2",
+          "text": "[1]",
+          "marks": [
+            "p-nrn-008-13-cit1"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-008-13-s3",
+          "text": ". MLCommons publishes results for different classes of systems, with rules defining workloads and quality requirements. Its power methodology measures whole-system consumption during benchmark runs when a valid power result is reported ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-008-13-s4",
+          "text": "[3]",
+          "marks": [
+            "p-nrn-008-13-cit2"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-008-13-s5",
+          "text": ". The electrical rating printed on a component is not an observation of operating energy.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-008-16",
+      "style": "normal",
+      "markDefs": [
+        {
+          "_type": "link",
+          "_key": "p-nrn-008-15-cit1",
+          "href": "#ref-2"
+        }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-008-15-s1",
+          "text": "The FrugalGPT research ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-008-15-s2",
+          "text": "[2]",
+          "marks": [
+            "p-nrn-008-15-cit1"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-008-15-s3",
+          "text": " addresses cost from another direction: selecting among language models for a query. This shows why workload allocation matters in addition to the price of a single model. Neither source provides a current Canadian operating budget for a particular business.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-008-18",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-008-17-s1",
+          "text": "Reported Metrics and Evidence Boundary",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h3b-nrn-008-20",
+      "style": "h3",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h3-nrn-008-19-s1",
+          "text": "Engineering interpretation",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-008-22",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-008-21-s1",
+          "text": "Let's create a deliberately simple illustration. Imagine a machine costing CAD $2,400, allocated across 36 months, plus CAD $60 for energy and CAD $150 for monthly maintenance effort. Its illustrative monthly cost is $276.67. Assume an alternative hosted service charges $0.02 per verified completed task, with no additional cost for this simplified calculation.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "editorialTable",
+      "_key": "table-1-nrn-008",
+      "headers": [
+        "Verified tasks per month",
+        "Illustrative owned cost",
+        "Illustrative hosted cost"
+      ],
+      "columnAlignments": [
+        "right",
+        "right",
+        "right"
+      ],
+      "rows": [
+        {
+          "_key": "t1-r1-nrn-008",
+          "cells": [
+            "5,000",
+            "$276.67",
+            "$100"
+          ]
+        },
+        {
+          "_key": "t1-r2-nrn-008",
+          "cells": [
+            "10,000",
+            "$276.67",
+            "$200"
+          ]
+        },
+        {
+          "_key": "t1-r3-nrn-008",
+          "cells": [
+            "20,000",
+            "$276.67",
+            "$400"
+          ]
+        },
+        {
+          "_key": "t1-r4-nrn-008",
+          "cells": [
+            "40,000",
+            "$276.67",
+            "$800"
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-008-24",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-008-23-s1",
+          "text": "At those invented inputs, the curves cross near 13,834 verified tasks per month. The fixed-cost model assumes the machine can handle that volume at comparable quality. It treats the purchase as a straight-line allocation, omits financing, taxes, downtime, replacement risk and integration costs, and uses illustrative energy and labour values. It is arithmetic, not a purchasing recommendation.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-008-26",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-008-25-s1",
+          "text": "Actual consumption changes with utilization. The hypothetical hosted charge might be billed per token, model call or subscription; it may include a minimum fee and exclude integration effort. Errors or retries may be billed. For a fair comparison, calculate the full cost divided by the count of verified outcomes.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "figureDiagram",
+      "_key": "fig-1-nrn-008",
+      "label": "Figure 1",
+      "title": "Measure task demand → Compare full costs → Test assumptions",
+      "assetPath": "public/insights/research-notes/nrn-008/figure-01.png",
+      "alt": "Measure task demand → Compare full costs → Test assumptions",
+      "caption": "Figure 1. Illustrative workflow; not a measured result or product architecture.",
+      "source": "Illustrative graphic"
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-008-28",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-008-27-s1",
+          "text": "What I Would Test",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-008-30",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-008-29-s1",
+          "text": "Collect the anticipated request mix and volume over time. Separate ordinary requests from peak periods. Measure task quality on a representative dataset for each eligible system, then throughput and end-to-end latency at realistic concurrency. Record wall-power measurements over representative idle and busy periods. For a hosted option, track actual billed usage on equivalent tasks.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-008-32",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-008-31-s1",
+          "text": "Estimate ongoing human time, update work, incident response and expected hardware refresh. Compare service continuity when the internet goes down, when request volume spikes, or when a model is discontinued. Data handling and contractual commitments can determine whether an option is suitable before a price comparison begins.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-008-34",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-008-33-s1",
+          "text": "Finally, change the assumptions. If volume doubles, if maintenance takes longer, or if a hosted price changes, does the decision remain sensible? A spreadsheet that only works at one exact projection is a rather fragile foundation.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-008-36",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-008-35-s1",
+          "text": "Limitations and Open Questions",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-008-38",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-008-37-s1",
+          "text": "Public inference benchmarks cannot represent every custom language model application. Device cost and cloud pricing vary over time and region. Hardware utilization is difficult to predict for small, seasonal businesses. A financial model needs current quotes, realistic workloads and careful treatment of tax and accounting where relevant.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-008-40",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-008-39-s1",
+          "text": "The reason I like examining the full cost is that the answer can be different from the initial instinct. Sometimes the café around the corner is the best way to get coffee. Sometimes having a machine at home genuinely makes sense. The deciding factor is the useful service I need and the work involved in keeping it available.",
+          "marks": []
+        }
+      ]
+    }
+  ]
+}

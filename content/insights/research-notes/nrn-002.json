@@ -1,0 +1,470 @@
+{
+  "schemaVersion": "1.0",
+  "articleId": "NRN-002",
+  "slug": "local-ai-vs-cloud-ai-the-real-tradeoffs",
+  "series": "research-notes",
+  "contentType": "Research Note",
+  "publication": "Nexus Research",
+  "status": "scheduled",
+  "featured": false,
+  "language": "en-CA",
+  "showAuthorBio": false,
+  "title": "Local AI vs. Cloud AI: The Real Tradeoffs",
+  "subtitle": "Where intelligence runs changes how it behaves when the network, budget or workload changes.",
+  "excerpt": "Compare verified task completion and tail latency; model location alone cannot settle the tradeoff. A hybrid system can save average time while extending the slowest requests.",
+  "publishedAt": "2026-12-23T09:00:00-05:00",
+  "readingTimeMinutes": 5,
+  "evidenceBasis": "published-research-analysis",
+  "evaluationScopeNote": "External research analysis; illustrative scenarios",
+  "author": {
+    "id": "author-jacky-ho",
+    "name": "Jacky Ho",
+    "slug": "jacky-ho",
+    "role": "Nexus Research"
+  },
+  "categories": [
+    {
+      "id": "cat-artificial-intelligence",
+      "title": "Artificial Intelligence",
+      "slug": "artificial-intelligence",
+      "description": "Foundational and applied artificial intelligence research, reasoning systems, and evaluation.",
+      "seriesScope": "research-notes"
+    },
+    {
+      "id": "cat-systems-infrastructure",
+      "title": "Systems & Infrastructure",
+      "slug": "systems-infrastructure",
+      "description": "Model routing, local vs. cloud inference, memory architectures, and operational infrastructure.",
+      "seriesScope": "research-notes"
+    },
+    {
+      "id": "cat-engineering-reliability",
+      "title": "Engineering Reliability",
+      "slug": "engineering-reliability",
+      "description": "Verification methods, collective reliability, and robust systems engineering practices.",
+      "seriesScope": "research-notes"
+    }
+  ],
+  "tags": [
+    "Model routing",
+    "edge AI",
+    "latency"
+  ],
+  "abstract": "Running an AI model close to the user can reduce dependence on a connection. Accessing a remote model can make more compute available on demand. Neither choice settles whether a complete task will be fast, accurate or economical. Research on model selection provides a useful starting point for exploring the additional engineering decisions that arise at the edge.",
+  "researchHighlights": [
+    "FrugalGPT tested model cascades that select among paid language-model APIs.",
+    "The 2024 journal paper reports cost reductions of up to 98% at matched performance in evaluated tasks [1].",
+    "A separate routing study reports cost reductions exceeding twofold in certain benchmark settings [2].",
+    "Neither study establishes the latency or savings of a local/cloud installation."
+  ],
+  "coverImage": {
+    "assetPath": "public/insights/research-notes/nrn-002/cover.webp",
+    "alt": "Two glass compute enclosures linked by a blue optical ray",
+    "caption": "AI-generated conceptual editorial illustration for Nexus Research."
+  },
+  "seo": {
+    "metaTitle": "Local AI vs. Cloud AI: The Real Tradeoffs | Nexus Research",
+    "metaDescription": "Compare verified task completion and tail latency; model location alone cannot settle the tradeoff. A hybrid system can save average time while extending the slowest requests.",
+    "canonicalUrl": "https://www.nexus-research.tech/insights/research-notes/local-ai-vs-cloud-ai-the-real-tradeoffs"
+  },
+  "references": [
+    {
+      "id": "ref-nrn-002-1",
+      "title": "FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance",
+      "authorsOrOrganization": "Chen, L., Zaharia, M., Zou, J",
+      "publicationStatus": "peer-reviewed",
+      "publishedDate": "2024",
+      "citationDetails": "Transactions on Machine Learning Research, December 2024",
+      "url": "https://arxiv.org/abs/2305.05176",
+      "arxivId": "2305.05176",
+      "arxivUrl": "https://arxiv.org/abs/2305.05176",
+      "pdfUrl": "https://openreview.net/pdf/3bc37598b9fc1a12afe49c84e43e6beb9d8e2c6a.pdf"
+    },
+    {
+      "id": "ref-nrn-002-2",
+      "title": "RouteLLM: Learning to Route LLMs with Preference Data",
+      "authorsOrOrganization": "Ong, I., et al",
+      "publicationStatus": "preprint",
+      "publishedDate": "2024-06-26",
+      "citationDetails": "arXiv preprint version referenced",
+      "url": "https://arxiv.org/abs/2406.18665",
+      "arxivId": "2406.18665",
+      "arxivUrl": "https://arxiv.org/abs/2406.18665"
+    }
+  ],
+  "body": [
+    {
+      "_type": "technicalCallout",
+      "_key": "callout-limitations-nrn-002",
+      "variant": "warning",
+      "title": "Limitations & Caveats",
+      "body": "External benchmark studies and illustrative arithmetic. No Nexus deployment or product performance is reported."
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-002-2",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-002-1-s1",
+          "text": "Technical Context",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-002-4",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-002-3-s1",
+          "text": "I think about this problem whenever I make coffee. If I need a single cup, I can make it in my kitchen. If I need fifty coffees in ten minutes, I would probably ask a café with the right equipment. The coffee machine at home hasn't become less useful. The workload has changed.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-002-6",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-002-5-s1",
+          "text": "A local language model typically runs on hardware controlled by the user or business. A remote model runs on another machine reached over a network. A hybrid system might allocate different work to each. It sounds obvious when described that way, yet a surprisingly large portion of the decision depends on what happens outside the model.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-002-8",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-002-7-s1",
+          "text": "If a request needs an external booking system, running the language model locally does not make the booking offline-capable. If a remote model runs far faster but waits for a congested network, the first token can arrive later than expected. A response that begins quickly can still take too long to complete.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-002-10",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-002-9-s1",
+          "text": "Problem Formulation and Evaluation Methodology",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-002-12",
+      "style": "normal",
+      "markDefs": [
+        {
+          "_type": "link",
+          "_key": "p-nrn-002-11-cit1",
+          "href": "#ref-1"
+        }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-002-11-s1",
+          "text": "The FrugalGPT paper by Chen, Zaharia and Zou explores using multiple models at different price and performance points ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-002-11-s2",
+          "text": "[1]",
+          "marks": [
+            "p-nrn-002-11-cit1"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-002-11-s3",
+          "text": ". A cascade can start with a less expensive model and consult a stronger alternative when the first answer is inadequate. The authors evaluate natural-language tasks, including classification and question answering. They compare cost and task performance against individual model use. This is a model API cost study, rather than a local hardware comparison.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-002-14",
+      "style": "normal",
+      "markDefs": [
+        {
+          "_type": "link",
+          "_key": "p-nrn-002-13-cit1",
+          "href": "#ref-2"
+        }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-002-13-s1",
+          "text": "Ong and colleagues explore another approach in RouteLLM ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-002-13-s2",
+          "text": "[2]",
+          "marks": [
+            "p-nrn-002-13-cit1"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-002-13-s3",
+          "text": ". A learned router selects between weaker and stronger models based on a prompt. The authors use preference information and evaluate routing across benchmarks. Its decision is made before the chosen model generates an answer, unlike a cascade that may pay for multiple attempts.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-002-16",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-002-15-s1",
+          "text": "Reported Metrics and Evidence Boundary",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "editorialTable",
+      "_key": "table-1-nrn-002",
+      "headers": [
+        "Source",
+        "Comparison",
+        "Reported finding"
+      ],
+      "columnAlignments": [
+        "left",
+        "left",
+        "left"
+      ],
+      "rows": [
+        {
+          "_key": "t1-r1-nrn-002",
+          "cells": [
+            "FrugalGPT [1]",
+            "Selected model combinations vs. a best individual model",
+            "Up to 98% lower model cost at matched performance in evaluated settings"
+          ]
+        },
+        {
+          "_key": "t1-r2-nrn-002",
+          "cells": [
+            "RouteLLM [2]",
+            "Routing between models vs. stronger model use",
+            "Over twofold cost reduction in certain cases without measured quality loss"
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-002-18",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-002-17-s1",
+          "text": "The results depend on task mix, model prices and evaluation criteria at the time. I would use them as evidence that allocation matters, then measure the actual hardware and network separately.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h3b-nrn-002-20",
+      "style": "h3",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h3-nrn-002-19-s1",
+          "text": "Engineering interpretation",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-002-22",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-002-21-s1",
+          "text": "Imagine 100 hypothetical requests. A local answer takes 0.4 seconds; if escalation is needed, a remote answer adds 1.6 seconds including network delay. If 25 requests escalate, the mean is 0.4 + 0.25 × 1.6 = 0.8 seconds. In this simple model the remaining 25 requests each take two seconds. A remote-only baseline could be 1.6 seconds for every request.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "editorialTable",
+      "_key": "table-2-nrn-002",
+      "headers": [
+        "Illustrative policy",
+        "Mean duration",
+        "Slow path"
+      ],
+      "columnAlignments": [
+        "left",
+        "right",
+        "right"
+      ],
+      "rows": [
+        {
+          "_key": "t2-r1-nrn-002",
+          "cells": [
+            "Remote only",
+            "1.6 s",
+            "1.6 s"
+          ]
+        },
+        {
+          "_key": "t2-r2-nrn-002",
+          "cells": [
+            "Local then remote",
+            "0.8 s",
+            "2.0 s"
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-002-24",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-002-23-s1",
+          "text": "This is arithmetic with deliberately invented inputs, not a benchmark. It reveals why an impressive average can conceal a frustrating minority of requests. The 95th percentile, or p95, asks how long all but the slowest five percent take. I would watch that alongside accuracy, failures, energy and the rate of escalation. A slow confirmation at closing time may matter more than a quick greeting.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "figureDiagram",
+      "_key": "fig-1-nrn-002",
+      "label": "Figure 1",
+      "title": "Local inference → Remote inference → Verify outcome",
+      "assetPath": "public/insights/research-notes/nrn-002/figure-01.png",
+      "alt": "Local inference → Remote inference → Verify outcome",
+      "caption": "Figure 1. Illustrative workflow; not a measured result or product architecture.",
+      "source": "Illustrative graphic"
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-002-26",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-002-25-s1",
+          "text": "What I Would Test",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-002-28",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-002-27-s1",
+          "text": "Freeze the dataset and measure the same tasks on each candidate system. Include short lookups, ambiguous instructions and longer multi-step requests. Repeat with both stable and degraded network conditions, cold and warm model starts and competing requests. Record total elapsed time to a verified outcome, not simply model generation speed. Track cases routed to the wrong model and cases where a remote service is unavailable.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-002-30",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-002-29-s1",
+          "text": "The data path deserves the same attention. Local inference can limit transmission for some requests, but logs, external tools, backups and monitoring may still disclose information. Remote processing needs careful access and data handling choices as well. I would document those flows rather than assuming the machine's location alone answers the privacy question.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-002-32",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-002-31-s1",
+          "text": "Limitations and Open Questions",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-002-34",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-002-33-s1",
+          "text": "Models and prices evolve quickly. A router tuned to today's workload can become unsuitable after a holiday promotion or a change in the model. Cascades may improve average cost while increasing tail latency. Local machines require maintenance and have finite memory and throughput. I would revisit the decision as usage changes.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-002-36",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-002-35-s1",
+          "text": "Perhaps the question isn't how much intelligence fits in a machine. It's how much of the task really needs it, and where that task can be completed reliably.",
+          "marks": []
+        }
+      ]
+    }
+  ]
+}

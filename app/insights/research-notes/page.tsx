@@ -4,6 +4,8 @@ import { draftMode } from "next/headers"
 import { getArticles, getCategories } from "@/sanity/lib/fetch"
 import { ResearchArchiveView } from "@/components/insights/research-archive-view"
 
+export const revalidate = 60
+
 export const metadata: Metadata = {
   title: "Nexus Research Notes | Nexus Insights",
   description:

@@ -1,0 +1,478 @@
+{
+  "schemaVersion": "1.0",
+  "articleId": "NRN-005",
+  "slug": "what-should-business-ai-remember-and-forget",
+  "series": "research-notes",
+  "contentType": "Research Note",
+  "publication": "Nexus Research",
+  "status": "scheduled",
+  "featured": false,
+  "language": "en-CA",
+  "showAuthorBio": false,
+  "title": "What Should Business AI Remember—and Forget?",
+  "subtitle": "Useful memory depends on what can be retrieved, corrected and eventually removed.",
+  "excerpt": "Test whether the system retrieves the current record after a change. MemGPT explores managed memory beyond a model’s active context.",
+  "publishedAt": "2027-01-15T09:00:00-05:00",
+  "readingTimeMinutes": 5,
+  "evidenceBasis": "published-research-analysis",
+  "evaluationScopeNote": "External research analysis; illustrative scenarios",
+  "author": {
+    "id": "author-jacky-ho",
+    "name": "Jacky Ho",
+    "slug": "jacky-ho",
+    "role": "Nexus Research"
+  },
+  "categories": [
+    {
+      "id": "cat-artificial-intelligence",
+      "title": "Artificial Intelligence",
+      "slug": "artificial-intelligence",
+      "description": "Foundational and applied artificial intelligence research, reasoning systems, and evaluation.",
+      "seriesScope": "research-notes"
+    },
+    {
+      "id": "cat-systems-infrastructure",
+      "title": "Systems & Infrastructure",
+      "slug": "systems-infrastructure",
+      "description": "Model routing, local vs. cloud inference, memory architectures, and operational infrastructure.",
+      "seriesScope": "research-notes"
+    }
+  ],
+  "tags": [
+    "AI memory",
+    "retrieval",
+    "privacy"
+  ],
+  "abstract": "A language model's current context and a system's persistent memory serve different purposes. MemGPT demonstrates a strategy for extending the usable context of a model through separate memory tiers [1]. This note explores the value of remembering relevant information alongside the engineering responsibility to keep it current, bounded and appropriately private.",
+  "researchHighlights": [
+    "MemGPT uses a memory hierarchy inspired by operating systems [1].",
+    "The authors evaluate document analysis and conversations extending across sessions.",
+    "Retrieving an old fact can be just as damaging as forgetting a new one.",
+    "Canadian privacy authorities emphasize purposeful, limited collection and use of personal information [2]."
+  ],
+  "coverImage": {
+    "assetPath": "public/insights/research-notes/nrn-005/cover.webp",
+    "alt": "Stacked translucent plates with a single blue index tab",
+    "caption": "AI-generated conceptual editorial illustration for Nexus Research."
+  },
+  "seo": {
+    "metaTitle": "What Should Business AI Remember—and Forget? | Nexus Research",
+    "metaDescription": "Test whether the system retrieves the current record after a change. MemGPT explores managed memory beyond a model’s active context.",
+    "canonicalUrl": "https://www.nexus-research.tech/insights/research-notes/what-should-business-ai-remember-and-forget"
+  },
+  "references": [
+    {
+      "id": "ref-nrn-005-1",
+      "title": "MemGPT: Towards LLMs as Operating Systems",
+      "authorsOrOrganization": "Packer, C., Wooders, S., Lin, K., Fang, V., Patil, S. G., Stoica, I., Gonzalez, J. E",
+      "publicationStatus": "preprint",
+      "publishedDate": "2023",
+      "citationDetails": "arXiv preprint",
+      "url": "https://arxiv.org/abs/2310.08560",
+      "arxivId": "2310.08560",
+      "arxivUrl": "https://arxiv.org/abs/2310.08560"
+    },
+    {
+      "id": "ref-nrn-005-2",
+      "title": "Principles for Responsible, Trustworthy and Privacy-Protective Generative AI Technologies",
+      "authorsOrOrganization": "Office of the Privacy Commissioner of Canada and Canadian privacy regulators",
+      "publicationStatus": "regulatory",
+      "publishedDate": "2023",
+      "citationDetails": "Regulatory guidance",
+      "url": "https://www.priv.gc.ca/en/privacy-topics/technology/artificial-intelligence/gd_principles_ai/"
+    }
+  ],
+  "body": [
+    {
+      "_type": "technicalCallout",
+      "_key": "callout-limitations-nrn-005",
+      "variant": "warning",
+      "title": "Limitations & Caveats",
+      "body": "External preprint analysis and conceptual examples; no persistent Nexus memory implementation is described. Privacy examples are design considerations, not legal advice."
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-005-2",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-005-1-s1",
+          "text": "Technical Context",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-005-4",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-005-3-s1",
+          "text": "I have a grocery list on my phone. If it tells me what I bought last week, that might be useful. If it insists I still need milk after I bought it yesterday, the problem is no longer that it has forgotten something. It has remembered something too well.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-005-6",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-005-5-s1",
+          "text": "Business AI faces this distinction every day. A short conversation contains information the system can use immediately. Longer-term memory requires the system to decide what to preserve somewhere outside that conversation, how to locate it later and whether the result remains appropriate for the current user.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-005-8",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-005-7-s1",
+          "text": "A model's context window is the token budget available for an inference request. Storage outside that window can contain more information than the model sees at any moment. The system has to choose what gets brought back. Information can be present in storage and effectively absent from the decision.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-005-10",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-005-9-s1",
+          "text": "Problem Formulation and Evaluation Methodology",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-005-12",
+      "style": "normal",
+      "markDefs": [
+        {
+          "_type": "link",
+          "_key": "p-nrn-005-11-cit1",
+          "href": "#ref-1"
+        }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-005-11-s1",
+          "text": "Charles Packer and colleagues introduce MemGPT in their 2023 preprint ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-005-11-s2",
+          "text": "[1]",
+          "marks": [
+            "p-nrn-005-11-cit1"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-005-11-s3",
+          "text": ". They draw inspiration from conventional operating-system memory management. Rather than presenting all stored information to the model simultaneously, the method uses a hierarchy and manages movement between the limited active context and external memory. The paper examines tasks where a single context is insufficient, including analysis of substantial documents and conversations spanning sessions.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-005-14",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-005-13-s1",
+          "text": "This is a fascinating transition from asking how much text a model can process to asking how it should decide which text deserves its limited attention. Evaluation on extended tasks can test whether important information survives over time. It doesn't automatically reveal whether that information ought to survive.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-005-16",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-005-15-s1",
+          "text": "Reported Metrics and Evidence Boundary",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-005-18",
+      "style": "normal",
+      "markDefs": [
+        {
+          "_type": "link",
+          "_key": "p-nrn-005-17-cit1",
+          "href": "#ref-1"
+        }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-005-17-s1",
+          "text": "The paper reports experiments in two application areas: document question answering and extended conversational interactions. Its reported experimental setting supports the case for managed memory beyond the active context ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-005-17-s2",
+          "text": "[1]",
+          "marks": [
+            "p-nrn-005-17-cit1"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-005-17-s3",
+          "text": ". In a synthetic nested key-value retrieval experiment, the researchers used 140 randomly ordered key-value pairs, around 8,000 tokens, and sampled 30 orderings. Here a value points to another key, so finding the final answer requires following successive links. Unaugmented GPT-4 and GPT-4 Turbo fell to zero accuracy by three nesting levels; the authors report that MemGPT with GPT-4 handled the repeated lookups without that drop-off (Figure 7 and Section 3.2.2). The failure of the baseline is a result in that specific synthetic task, not a general measure of its reasoning capabilities. It is not an evaluation of business retention procedures or a demonstration of compliance with Canadian privacy law. Instead of generalizing scores to a new business, I would measure the quality and lifecycle of each type of stored information.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h3b-nrn-005-20",
+      "style": "h3",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h3-nrn-005-19-s1",
+          "text": "Engineering interpretation",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-005-22",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-005-21-s1",
+          "text": "Consider an imaginary café that keeps changing its holiday hours. Its assistant retrieves an outdated notice because that notice uses exactly the words in a customer's question. Technically, search has worked. Operationally, the wrong answer is now being delivered confidently.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "editorialTable",
+      "_key": "table-1-nrn-005",
+      "headers": [
+        "Information",
+        "Suggested lifecycle",
+        "Verification"
+      ],
+      "columnAlignments": [
+        "left",
+        "left",
+        "left"
+      ],
+      "rows": [
+        {
+          "_key": "t1-r1-nrn-005",
+          "cells": [
+            "Today's hours",
+            "Current approved schedule",
+            "Check effective date"
+          ]
+        },
+        {
+          "_key": "t1-r2-nrn-005",
+          "cells": [
+            "Customer's past order",
+            "Only retain when justified and permitted",
+            "Check purpose and access"
+          ]
+        },
+        {
+          "_key": "t1-r3-nrn-005",
+          "cells": [
+            "Pending appointment",
+            "Until resolved, subject to retention policy",
+            "Check booking record"
+          ]
+        },
+        {
+          "_key": "t1-r4-nrn-005",
+          "cells": [
+            "Superseded policy",
+            "Exclude from ordinary answers",
+            "Maintain version history where appropriate"
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-005-24",
+      "style": "normal",
+      "markDefs": [
+        {
+          "_type": "link",
+          "_key": "p-nrn-005-23-cit1",
+          "href": "#ref-2"
+        }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-005-23-s1",
+          "text": "The Canadian privacy regulators' generative AI principles urge organizations to limit personal-information collection and use to appropriate identified purposes ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-005-23-s2",
+          "text": "[2]",
+          "marks": [
+            "p-nrn-005-23-cit1"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-005-23-s3",
+          "text": ". For a business system, I would start with that question before deciding what technology to buy. An address needed to deliver an order and a personal preference collected without a clear need deserve different treatment.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-005-26",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-005-25-s1",
+          "text": "Memory also needs an owner. If two documents disagree about opening hours, the authoritativeness of a current schedule should matter more than the popularity of a past conversation.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "figureDiagram",
+      "_key": "fig-1-nrn-005",
+      "label": "Figure 1",
+      "title": "Approved record → Retrieve current context → Verify date and access",
+      "assetPath": "public/insights/research-notes/nrn-005/figure-01.png",
+      "alt": "Approved record → Retrieve current context → Verify date and access",
+      "caption": "Figure 1. Illustrative workflow; not a measured result or product architecture.",
+      "source": "Illustrative graphic"
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-005-28",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-005-27-s1",
+          "text": "What I Would Test",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-005-30",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-005-29-s1",
+          "text": "Create a sequence of controlled changes to a small set of synthetic business records. Change an opening hour, replace a policy, correct a preference and remove a test record. Ask the same questions before and after each change. Check whether the correct revision surfaces, how long it takes to propagate and whether the assistant can distinguish known from unknown facts.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-005-32",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-005-31-s1",
+          "text": "Test multiple roles separately. A manager and a customer may be entitled to very different information. Evaluate whether permissions are applied when searching and when producing an answer. Then test deletion across the relevant storage and retrieval paths, including caches and backups subject to the applicable policy. Make sure the product does not promise instant removal where the system cannot deliver it.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-005-34",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-005-33-s1",
+          "text": "Limitations and Open Questions",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-005-36",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-005-35-s1",
+          "text": "MemGPT addresses an important context limitation, but storage growth and retrieval quality remain engineering concerns. Larger context windows may change the tradeoff. A persistent memory that works for a private conversation may be unsuitable for staff with different roles. No architecture guarantees that a stored fact is true.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-005-38",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-005-37-s1",
+          "text": "I would measure a memory system by its ability to remember the right thing at the right time and to stop relying on information whose usefulness has ended. My grocery list can be forgiven for reminding me about yesterday's milk. A business handling confidential customer information deserves a higher standard.",
+          "marks": []
+        }
+      ]
+    }
+  ]
+}
