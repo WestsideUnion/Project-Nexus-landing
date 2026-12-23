@@ -32,6 +32,27 @@ export function renderTextWithCitations(text: string): React.ReactNode {
   if (parts.length === 1) return text
 
   return parts.map((part, idx) => {
+    const multiMatch = part.match(/^\[(\d+(?:\s*,\s*\d+)+)\]$/)
+    if (multiMatch) {
+      const nums = multiMatch[1].split(",").map((n) => n.trim())
+      return (
+        <span key={idx} className="font-mono text-[0.88em] tabular-nums">
+          [
+          {nums.map((num, nIdx) => (
+            <React.Fragment key={num}>
+              {nIdx > 0 && ","}
+              <a
+                href={`#ref-${num}`}
+                className="text-nx-accent hover:underline underline-offset-2"
+              >
+                {num}
+              </a>
+            </React.Fragment>
+          ))}
+          ]
+        </span>
+      )
+    }
     const match = part.match(/^\[(\d+)(?:,\s*[^\]]+)?\]$/)
     if (!match) return <React.Fragment key={idx}>{part}</React.Fragment>
     const refNumber = match[1]

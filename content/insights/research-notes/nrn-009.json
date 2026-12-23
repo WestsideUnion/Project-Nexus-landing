@@ -1,0 +1,864 @@
+{
+  "schemaVersion": "1.0",
+  "articleId": "NRN-009",
+  "slug": "beyond-the-chatbox",
+  "series": "research-notes",
+  "contentType": "Research Note",
+  "publication": "Nexus Research",
+  "status": "scheduled",
+  "featured": false,
+  "language": "en-CA",
+  "showAuthorBio": false,
+  "title": "Beyond the Chatbox",
+  "subtitle": "FlashCUA, Freefall and Skydive: the engineering race toward real-time computer-use agents.",
+  "excerpt": "A comparative engineering review of FlashCUA, Freefall and Skydive, examining reaction speed, task accuracy and operational reliability.",
+  "publishedAt": "2026-12-23T19:00:00-05:00",
+  "readingTimeMinutes": 7,
+  "evidenceBasis": "published-research-analysis",
+  "evaluationScopeNote": "Public-source comparison; no independent tests",
+  "author": {
+    "id": "author-jacky-ho",
+    "name": "Jacky Ho",
+    "slug": "jacky-ho",
+    "role": "Nexus Research"
+  },
+  "categories": [
+    {
+      "id": "cat-artificial-intelligence",
+      "title": "Artificial Intelligence",
+      "slug": "artificial-intelligence",
+      "description": "Foundational and applied artificial intelligence research, reasoning systems, and evaluation.",
+      "seriesScope": "research-notes"
+    },
+    {
+      "id": "cat-systems-infrastructure",
+      "title": "Systems & Infrastructure",
+      "slug": "systems-infrastructure",
+      "description": "Model routing, local vs. cloud inference, memory architectures, and operational infrastructure.",
+      "seriesScope": "research-notes"
+    },
+    {
+      "id": "cat-evaluation-safety",
+      "title": "Evaluation & Safety",
+      "slug": "evaluation-safety",
+      "description": "Human oversight, benchmark methodology, and empirical validation beyond demos.",
+      "seriesScope": "research-notes"
+    }
+  ],
+  "tags": [
+    "Computer use agents",
+    "AI agents",
+    "FlashCUA",
+    "Freefall",
+    "Skydive"
+  ],
+  "abstract": "Computer-use agents are moving from intermittent screenshot-based automation toward continuous interaction. Three recent projects illustrate different priorities: FlashCUA optimizes the execution stack, Freefall separates desktop interaction from model choice, and Skydive integrates real-time assistance into a commercial interface. This note examines their published evidence, distinguishing reaction latency from task completion and operational trust. The central question is not simply how quickly an agent can act, but how reliably it can decide whether to act at all.",
+  "researchHighlights": [
+    "CMU reports a roughly 100 ms short-turn latency for FlashCUA on one NVIDIA B300, but browser-inclusive reaction time is longer [1].",
+    "On the same OSWorld-50 harness, the fastest median FlashCUA configuration discussed below trades accuracy for speed relative to Skydive [1].",
+    "Freefall provides a model-independent desktop architecture and its own instrumentation; its simulator results are not equivalent to the CMU reaction test [2,3].",
+    "OpenAI reports a substantial task-duration improvement over its previous computer-use implementation on a separate benchmark [4]."
+  ],
+  "coverImage": {
+    "assetPath": "public/insights/research-notes/nrn-009/cover.webp",
+    "alt": "Conceptual illustration of three paths through a computer interaction loop",
+    "caption": "Original conceptual editorial illustration; not a product photograph."
+  },
+  "seo": {
+    "metaTitle": "Beyond the Chatbox | Nexus Research",
+    "metaDescription": "A comparative engineering review of FlashCUA, Freefall and Skydive, examining reaction speed, task accuracy and operational reliability.",
+    "canonicalUrl": "https://www.nexus-research.tech/insights/research-notes/beyond-the-chatbox"
+  },
+  "references": [
+    {
+      "id": "ref-nrn-009-1",
+      "title": "Turning Open-Source VLMs into Real-Time Computer-Use",
+      "authorsOrOrganization": "Aggarwal, P., & Welleck, S.",
+      "publishedDate": "2026-12-22",
+      "publicationStatus": "technical-doc",
+      "citationDetails": "Carnegie Mellon University technical report",
+      "url": "https://cmu-l3.github.io/blog/2026/flashcua/"
+    },
+    {
+      "id": "ref-nrn-009-2",
+      "title": "Freefall repository and README",
+      "authorsOrOrganization": "Freefall contributors",
+      "publishedDate": "2026-12-17",
+      "publicationStatus": "technical-doc",
+      "citationDetails": "v0.3.0 release described December 17, 2026",
+      "url": "https://github.com/walidboulanouar/freefall"
+    },
+    {
+      "id": "ref-nrn-009-3",
+      "title": "BENCHMARKS.md",
+      "authorsOrOrganization": "Freefall contributors",
+      "publicationStatus": "technical-doc",
+      "citationDetails": "Simulator and fixture results",
+      "url": "https://github.com/walidboulanouar/freefall/blob/main/BENCHMARKS.md"
+    },
+    {
+      "id": "ref-nrn-009-4",
+      "title": "Meet Skydive",
+      "authorsOrOrganization": "OpenAI",
+      "publishedDate": "2026-12-14",
+      "publicationStatus": "technical-doc",
+      "citationDetails": "Updated December 18, 2026",
+      "url": "https://openai.com/index/meet-skydive/"
+    }
+  ],
+  "body": [
+    {
+      "_type": "technicalCallout",
+      "_key": "callout-limitations-nrn-009",
+      "variant": "warning",
+      "title": "Limitations & Caveats",
+      "body": "This is a comparative reading of public technical documentation, not an independent Nexus experiment. No production integration, security certification or universal performance ranking is claimed."
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-009-2",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-009-1-s1",
+          "text": "Technical Context",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-009-4",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-009-3-s1",
+          "text": "Learning to drive and learning to drive fast are two entirely different things. Knowing when to slow down is arguably a third.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-009-6",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-009-5-s1",
+          "text": "For decades, we have designed computers around human interaction: keyboards, menus, windows and buttons. Now we are teaching machines to use the interfaces we originally designed for ourselves. There is something beautifully circular about that.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-009-8",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-009-7-s1",
+          "text": "A computer-use agent observes a screen, interprets the user's intent, selects an action, executes it and observes the result. Unlike a chatbot, its output can alter the environment. A wrong answer can be corrected in another message; a wrong click might send a message to a customer or overwrite a file. The distinction changes what we should optimize.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-009-10",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-009-9-s1",
+          "text": "Problem Formulation and Evaluation Methodology",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-009-12",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-009-11-s1",
+          "text": "I would separate three clocks. Reaction latency measures how long it takes to respond to new visual information. Task duration measures the time required to reach an end state. Verification latency measures how long it takes to establish that the end state is correct. The last is a proposed engineering metric, not a published benchmark in this comparison.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-009-14",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-009-13-s1",
+          "text": "The CMU report uses a sequential target-clicking experiment and a 50-task OSWorld subset via CUA-Speedrun. The target test prevents overlapping successive observations because the next target appears only after a click. OpenAI separately evaluates Skydive on OSWorld 2.1. Freefall publishes fixture and simulator measurements with explicit timing assumptions. These experiments answer different questions; their numbers cannot be pooled into a leaderboard.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-009-16",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-009-15-s1",
+          "text": "Three architectures",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h3b-nrn-009-18",
+      "style": "h3",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h3-nrn-009-17-s1",
+          "text": "FlashCUA: optimizing the loop",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-009-20",
+      "style": "normal",
+      "markDefs": [
+        {
+          "_type": "link",
+          "_key": "p-nrn-009-19-cit1",
+          "href": "#ref-1"
+        }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-009-19-s1",
+          "text": "Aggarwal and Welleck's December 22 technical report describes a stack using existing vision-language checkpoints. It reduces inference overhead through low-precision computation, fused GPU operations and speculative generation. Compact commands, incremental screen transport, persistent networking, overlapping work and proactive context compression reduce overhead outside the model ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-009-19-s2",
+          "text": "[1]",
+          "marks": [
+            "p-nrn-009-19-cit1"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-009-19-s3",
+          "text": ".",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-009-22",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-009-21-s1",
+          "text": "The important insight is systemic: improving a single component can expose another bottleneck. If screen transfer takes longer than inference, a faster GPU may produce little practical benefit. Pipelining can increase the frequency of actions without reducing the latency of an individual observation. A high action rate is therefore not proof that an agent is reacting to fresh information.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h3b-nrn-009-24",
+      "style": "h3",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h3-nrn-009-23-s1",
+          "text": "Freefall: separating the interface from the model",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-009-26",
+      "style": "normal",
+      "markDefs": [
+        {
+          "_type": "link",
+          "_key": "p-nrn-009-25-cit1",
+          "href": "#ref-2"
+        }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-009-25-s1",
+          "text": "Freefall's MIT-licensed repository describes a desktop client and a planner/decision/execution architecture. Its v0.3.0 release targets Apple Silicon macOS, with Windows and Linux previews. The planner can use local or hosted providers, while a decision component handles bounded judgments. It documents preview-only, background, direct-control and guidance modes, plus confirmation rules and interruption mechanisms ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-009-25-s2",
+          "text": "[2]",
+          "marks": [
+            "p-nrn-009-25-cit1"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-009-25-s3",
+          "text": ".",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-009-28",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-009-27-s1",
+          "text": "This is appealing for teams that want to change models without rebuilding the interaction layer. But a local client is not automatically a local AI system: screenshots and speech may be sent to selected providers. Model quality, network conditions and permission configuration remain part of the system. Open code also makes inspection possible, not automatic proof of security.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h3b-nrn-009-30",
+      "style": "h3",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h3-nrn-009-29-s1",
+          "text": "Skydive: integrating the experience",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-009-32",
+      "style": "normal",
+      "markDefs": [
+        {
+          "_type": "link",
+          "_key": "p-nrn-009-31-cit1",
+          "href": "#ref-4"
+        }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-009-31-s1",
+          "text": "OpenAI introduced Skydive on December 14, adding Windows availability on December 18. Its product description emphasizes continuous desktop observation, spoken or typed instructions, and interactive user steering. OpenAI describes a rebuilt inference and client stack, action safeguards, and user input taking precedence over agent input ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-009-31-s2",
+          "text": "[4]",
+          "marks": [
+            "p-nrn-009-31-cit1"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-009-31-s3",
+          "text": ".",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-009-34",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-009-33-s1",
+          "text": "An integrated interface can reduce the friction of coordinating speech, vision and execution. Its trade-off is that the underlying infrastructure is not exposed as an interchangeable open-source stack. The public product documentation cannot establish the full internal cost or latency breakdown.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-009-36",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-009-35-s1",
+          "text": "Reported Metrics and Evidence Boundary",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "editorialTable",
+      "_key": "table-1-nrn-009",
+      "caption": "Table 1. OSWorld-50 benchmark comparison (CUA-Speedrun harness)",
+      "headers": [
+        "System / configuration",
+        "OSWorld-50 score",
+        "Median task time",
+        "Mean task time"
+      ],
+      "columnAlignments": [
+        "left",
+        "right",
+        "right",
+        "right"
+      ],
+      "rows": [
+        {
+          "_key": "t1-r1-nrn-009",
+          "cells": [
+            "FlashCUA / Qwen4-35B-A3B",
+            "75.8%",
+            "6.36 s",
+            "16.1 s"
+          ]
+        },
+        {
+          "_key": "t1-r2-nrn-009",
+          "cells": [
+            "FlashCUA / Muse-Glimmer-30B (low)",
+            "71.6%",
+            "6.50 s",
+            "14.3 s"
+          ]
+        },
+        {
+          "_key": "t1-r3-nrn-009",
+          "cells": [
+            "Skydive / Fastest",
+            "88.3%",
+            "7.98 s",
+            "13.0 s"
+          ]
+        },
+        {
+          "_key": "t1-r4-nrn-009",
+          "cells": [
+            "Skydive / Default",
+            "87.6%",
+            "13.4 s",
+            "20.7 s"
+          ]
+        },
+        {
+          "_key": "t1-r5-nrn-009",
+          "cells": [
+            "Freefall",
+            "Not established",
+            "Not established",
+            "Not established"
+          ]
+        }
+      ],
+      "footnote": "Source: CMU report, Figure 9 and accompanying text [1]. Scores are reported averages, not necessarily binary pass rates. The report gives 37/50 passed for Qwen and 34/50 for Muse; these are not identical to the average scores. The Qwen configuration has a shorter median but a longer mean than Skydive Fastest. The higher Skydive score matters as much as the timing difference."
+    },
+    {
+      "_type": "figureDiagram",
+      "_key": "fig-1-nrn-009",
+      "label": "Figure 1",
+      "title": "Two different measurements of computer use",
+      "assetPath": "public/insights/research-notes/nrn-009/figure-01.png",
+      "alt": "Two benchmark panels comparing reaction time and OSWorld-50 scores",
+      "caption": "Figure 1. Original chart of CMU-reported results [1]. Reaction test: 30 sequential targets. Task score: separate OSWorld-50 experiment. Freefall is omitted from both panels because equivalent measurements were not established.",
+      "source": "CMU FlashCUA report (Dec 22, 2026)"
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-009-38",
+      "style": "normal",
+      "markDefs": [
+        {
+          "_type": "link",
+          "_key": "p-nrn-009-37-cit1",
+          "href": "#ref-3"
+        }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-009-37-s1",
+          "text": "Freefall's December 17 simulator uses stubbed planner and decision components with fixed delays informed by fixture measurements. Across 20 runs per scenario, the median click action was 1,660 ms after speech release with those delays, versus 26 ms with immediate stub responses ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-009-37-s2",
+          "text": "[3]",
+          "marks": [
+            "p-nrn-009-37-cit1"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-009-37-s3",
+          "text": ". These are useful engineering diagnostics, not live model reaction results. The difference illustrates why selecting a provider can dominate the experience.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-009-40",
+      "style": "normal",
+      "markDefs": [
+        {
+          "_type": "link",
+          "_key": "p-nrn-009-39-cit1",
+          "href": "#ref-4"
+        }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-009-39-s1",
+          "text": "OpenAI's separate OSWorld 2.1 evaluation reports approximately two minutes per task versus eleven minutes for its earlier computer-use feature, at similar accuracy ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-009-39-s2",
+          "text": "[4]",
+          "marks": [
+            "p-nrn-009-39-cit1"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "p-nrn-009-39-s3",
+          "text": ". That is roughly a 5.5-fold improvement in duration within that evaluation, not a comparison with FlashCUA or Freefall.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-009-42",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-009-41-s1",
+          "text": "Engineering Interpretation",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-009-44",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-009-43-s1",
+          "text": "Imagine a restaurant booking system that takes one second to confirm a reservation. An agent capable of ten decisions per second could attempt the same booking repeatedly before the confirmation appears. Faster perception has not solved the problem; it has created a new one.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-009-46",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-009-45-s1",
+          "text": "The CMU report describes this kind of mismatch between agent and application timing. In my view, the right abstraction is a stateful action lifecycle: propose, authorize, dispatch, observe, verify, then commit or recover. An agent should distinguish an action that is pending from one that failed. A timeout should trigger inspection rather than an automatic repeat of a potentially irreversible operation.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "figureDiagram",
+      "_key": "fig-2-nrn-009",
+      "label": "Figure 2",
+      "title": "Conceptual action lifecycle with verification and recovery",
+      "assetPath": "public/insights/research-notes/nrn-009/figure-02.png",
+      "alt": "Conceptual action lifecycle with verification and recovery",
+      "caption": "Figure 2. Proposed engineering pattern, not a diagram of any of the three products.",
+      "source": "Proposed engineering pattern"
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-009-48",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-009-47-s1",
+          "text": "Comparative Analysis",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "editorialTable",
+      "_key": "table-2-nrn-009",
+      "caption": "Table 2. Architectural comparison across engineering layers",
+      "headers": [
+        "Dimension",
+        "FlashCUA",
+        "Freefall",
+        "Skydive"
+      ],
+      "columnAlignments": [
+        "left",
+        "left",
+        "left",
+        "left"
+      ],
+      "rows": [
+        {
+          "_key": "t2-r1-nrn-009",
+          "cells": [
+            "Primary layer",
+            "Research serving stack",
+            "Desktop agent and provider abstraction",
+            "Integrated commercial experience"
+          ]
+        },
+        {
+          "_key": "t2-r2-nrn-009",
+          "cells": [
+            "Model choice",
+            "Multiple demonstrated open-weight VLMs",
+            "Local or hosted planner options",
+            "Provider-managed"
+          ]
+        },
+        {
+          "_key": "t2-r3-nrn-009",
+          "cells": [
+            "Deployment",
+            "GPU-backed experimental setup",
+            "Desktop client; inference varies",
+            "ChatGPT desktop application"
+          ]
+        },
+        {
+          "_key": "t2-r4-nrn-009",
+          "cells": [
+            "Evidence",
+            "Reaction and task benchmarks",
+            "Fixture/simulator diagnostics",
+            "Product evaluation and CMU comparison"
+          ]
+        },
+        {
+          "_key": "t2-r5-nrn-009",
+          "cells": [
+            "Key evaluation need",
+            "Reliability and hardware economics",
+            "Cross-provider consistency and security",
+            "Independent reproducibility and control boundaries"
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-009-50",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-009-49-s1",
+          "text": "These are different engineering layers, not necessarily mutually exclusive alternatives. An organization might want the speed of an optimized inference engine, the portability of a replaceable planner and the usability of an integrated interface. Achieving all three without compromising safety is the difficult part.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-009-52",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-009-51-s1",
+          "text": "Privacy, Safety and Operational Governance",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-009-54",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-009-53-s1",
+          "text": "Screen access can expose information unrelated to the current task. A malicious instruction displayed in a document or website may also be mistaken for a legitimate command. I would require least-privilege access, explicit authorization for irreversible actions, a reliable stop mechanism, and a record of what was attempted and verified. An action gate should be enforced outside the planner wherever practical.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-009-56",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-009-55-s1",
+          "text": "For a business, a sensible first deployment is a restricted environment using synthetic data. Measure successful outcomes before permitting access to live customer records or payment systems. An agent should not be rewarded for completing a task by circumventing a confirmation step.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-009-58",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-009-57-s1",
+          "text": "This is where the research connects with Nexus: an orchestration layer could select an execution backend according to workload, risk and privacy requirements. That is a proposed direction, not a claim that Nexus currently integrates these three systems. The same principle applies to robotics, where a fast perception-action loop still needs independent safety constraints.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-009-60",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-009-59-s1",
+          "text": "Limitations and Open Questions",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-009-62",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-009-61-s1",
+          "text": "A useful follow-up would run identical tasks on all three systems, with fixed application versions, network conditions and permissions. Record median and 95th-percentile task duration, verified completion, duplicate actions, recovery attempts, intervention frequency and cost per verified success. Include delayed application responses, changing interfaces and interrupted sessions. Use repeated trials and publish failures alongside successes.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-009-64",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-009-63-s1",
+          "text": "The present evidence cannot determine which system is cheapest, safest or most reliable across everyday business tasks. Nor does it establish that the GPU-backed FlashCUA results transfer to ordinary desktop hardware. Freefall's provider flexibility is not a guarantee of consistent performance, and Skydive's published improvements are not independent validation of all its capabilities.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "h2b-nrn-009-66",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h2-nrn-009-65-s1",
+          "text": "Conclusion",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-009-68",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-009-67-s1",
+          "text": "For years, we have measured computers by how quickly they respond to us. Now we must also measure how responsibly they respond on our behalf.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "pb-nrn-009-70",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "p-nrn-009-69-s1",
+          "text": "Teaching a machine to click faster is an engineering achievement. Teaching it to recognize when it shouldn't click might be an even greater one.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "technicalCallout",
+      "_key": "callout-disclosure-nrn-009",
+      "variant": "note",
+      "title": "Editorial Disclosure",
+      "body": "Sources reviewed December 23, 2026. AI-assisted editorial drafting; original charts and conceptual illustrations. No independent experiments conducted."
+    }
+  ]
+}

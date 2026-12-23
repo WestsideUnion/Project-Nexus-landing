@@ -3,7 +3,8 @@ import { INDUSTRIES_DATA } from "@/lib/site-data"
 import { getPublishedArticleSlugs } from "@/sanity/lib/fetch"
 import { getArticlePath } from "@/sanity/env"
 
-export const revalidate = 60
+export const dynamic = "force-dynamic"
+export const revalidate = 0
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = (

@@ -108,5 +108,15 @@
     "scheduledDateToronto": "2027-01-31",
     "scheduledTimeToronto": "09:00",
     "timezone": "America/Toronto"
+  },
+  {
+    "articleId": "NRN-009",
+    "title": "Beyond the Chatbox",
+    "series": "Nexus Research Notes",
+    "finalUrl": "https://www.nexus-research.tech/insights/research-notes/beyond-the-chatbox",
+    "scheduledPublicationTime": "2026-12-23T19:00:00-05:00",
+    "scheduledDateToronto": "2026-12-23",
+    "scheduledTimeToronto": "19:00",
+    "timezone": "America/Toronto"
   }
 ]
